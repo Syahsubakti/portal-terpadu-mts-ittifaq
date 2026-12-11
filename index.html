@@ -32,6 +32,10 @@
       --danger: #dc2626;
       --violet: #6d28d9;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      /* Penyeimbang optik logo (mengatasi ruang transparan bawaan file PNG) */
+      --logo-geser-x: 0px;
+      --logo-geser-y: -2px;
+      --logo-skala: 1.04;
     }
 
     * {
@@ -75,7 +79,6 @@
       border-bottom-right-radius: 26px;
     }
 
-    /* Cahaya atmosfer lembut di belakang kubah masjid */
     .hero-header::before {
       content: '';
       position: absolute;
@@ -115,12 +118,15 @@
       flex: 1;
     }
 
+    /* PERBAIKAN SIMETRI LOGO: Pusat Optik Presisi di Tengah Lingkaran */
     .school-logo-ring {
-      width: 52px;
-      height: 52px;
+      position: relative;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: #ffffff;
-      padding: 4px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -129,10 +135,12 @@
     }
 
     .school-logo-ring img {
-      width: 100%;
-      height: 100%;
+      display: block;
+      width: 86%;
+      height: 86%;
       object-fit: contain;
-      border-radius: 50%;
+      object-position: center center;
+      transform: translate(var(--logo-geser-x), var(--logo-geser-y)) scale(var(--logo-skala));
     }
 
     .school-info {
@@ -229,13 +237,14 @@
 
     .avatar-wrap {
       position: relative;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
       padding: 2.5px;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(6, 95, 70, 0.14);
+      cursor: pointer;
     }
 
     .avatar-inner {
@@ -254,9 +263,11 @@
     }
 
     .avatar-inner img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
     }
 
     .profile-text {
@@ -316,6 +327,12 @@
     .role-pill:active {
       transform: scale(0.94);
       background: #bbf7d0;
+    }
+
+    .role-pill.belum-taut {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #b45309;
     }
 
     /* ============================================================
@@ -405,11 +422,8 @@
       cursor: pointer;
     }
 
-    .cbt-hero-banner:active {
-      transform: scale(0.98);
-    }
+    .cbt-hero-banner:active { transform: scale(0.98); }
 
-    /* Kilau kaca halus menyapu secara berkala */
     .cbt-hero-banner::after {
       content: '';
       position: absolute;
@@ -466,10 +480,7 @@
       pointer-events: none;
     }
 
-    .cbt-text-wrap {
-      min-width: 0;
-      flex: 1;
-    }
+    .cbt-text-wrap { min-width: 0; flex: 1; }
 
     .cbt-live-chip {
       display: inline-flex;
@@ -567,7 +578,6 @@
       color: inherit;
     }
 
-    /* Wadah Squircle 3D Mengilap (Glossy Clay / Glass) */
     .squircle-3d {
       position: relative;
       width: 58px;
@@ -580,11 +590,8 @@
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
     }
 
-    .menu-tile:active .squircle-3d {
-      transform: scale(0.9);
-    }
+    .menu-tile:active .squircle-3d { transform: scale(0.9); }
 
-    /* Efek pantulan kaca lengkung di puncak kiri atas (khas ikon 3D modern) */
     .squircle-3d::before {
       content: '';
       position: absolute;
@@ -598,7 +605,6 @@
       z-index: 1;
     }
 
-    /* Pantulan rim cahaya lembut di bagian bawah dalam */
     .squircle-3d::after {
       content: '';
       position: absolute;
@@ -619,7 +625,6 @@
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
     }
 
-    /* 8 Palet Gradien 3D Persis Referensi */
     .sq-blue {
       background: linear-gradient(155deg, #60a5fa 0%, #3b82f6 48%, #1d4ed8 100%);
       box-shadow: 0 11px 18px -6px rgba(37, 99, 235, 0.52);
@@ -901,7 +906,6 @@
     .tag-belum { background: #fee2e2; color: #dc2626; }
     .tag-info  { background: #e0f2fe; color: #0369a1; }
 
-    /* Kartu Menu Tambahan di Tab Lainnya */
     .more-list-btn {
       width: 100%;
       display: flex;
@@ -977,10 +981,7 @@
       font-weight: 800;
     }
 
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-    }
+    .nav-btn svg { width: 21px; height: 21px; }
 
     /* ============================================================
        9. MODAL BOTTOM SHEET & KEYPAD PIN OPERATOR
@@ -1100,6 +1101,46 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 20px -6px rgba(4, 120, 87, 0.45);
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+    .btn-primary-full:disabled { opacity: 0.65; cursor: wait; }
+
+    .btn-danger-outline {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 14px;
+      border: 1.5px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .err-box-sync {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .profil-tertaut-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      margin-bottom: 12px;
     }
 
     /* Keypad PIN Operator */
@@ -1201,7 +1242,6 @@
 
     <!-- ================= 1. HEADER HIJAU ZAMRUD + MASJID ================= -->
     <header class="hero-header">
-      <!-- Ilustrasi Siluet Masjid Berlapis (Halus & Tajam) -->
       <svg class="mosque-bg" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="mDomeMain" x1="130" y1="22" x2="130" y2="145" gradientUnits="userSpaceOnUse">
@@ -1217,29 +1257,23 @@
             <stop offset="100%" stop-color="#f59e0b"/>
           </linearGradient>
         </defs>
-        <!-- Menara Kiri & Kanan -->
         <rect x="64" y="54" width="14" height="96" rx="3" fill="url(#mDomeMain)" opacity="0.72"/>
         <path d="M62 56 C62 42, 80 42, 80 56 Z" fill="url(#mDomeGreen)"/>
         <rect x="70" y="34" width="2" height="10" fill="url(#mGold)"/>
         <rect x="208" y="48" width="15" height="102" rx="3" fill="url(#mDomeMain)" opacity="0.78"/>
         <path d="M206 50 C206 35, 225 35, 225 50 Z" fill="url(#mDomeGreen)"/>
         <rect x="214.5" y="27" width="2" height="10" fill="url(#mGold)"/>
-        <!-- Kubah Utama -->
         <path d="M102 82 C102 44, 182 44, 182 82 Z" fill="url(#mDomeGreen)"/>
         <rect x="141" y="26" width="2.4" height="19" fill="url(#mGold)"/>
         <circle cx="142.2" cy="24" r="3" fill="url(#mGold)"/>
-        <!-- Kubah Pendamping -->
         <path d="M84 94 C84 74, 118 74, 118 94 Z" fill="url(#mDomeGreen)" opacity="0.9"/>
         <path d="M168 94 C168 74, 202 74, 202 94 Z" fill="url(#mDomeGreen)" opacity="0.9"/>
-        <!-- Badan Masjid -->
         <rect x="76" y="82" width="134" height="68" rx="6" fill="url(#mDomeMain)"/>
-        <!-- Lengkungan Pintu & Jendela Cahaya Emas -->
         <path d="M128 150 V116 C128 106, 156 106, 156 116 V150 Z" fill="url(#mGold)" opacity="0.78"/>
         <path d="M96 150 V124 C96 117, 112 117, 112 124 V150 Z" fill="#065f46" opacity="0.45"/>
         <path d="M172 150 V124 C172 117, 188 117, 188 124 V150 Z" fill="#065f46" opacity="0.45"/>
         <circle cx="104" cy="100" r="4" fill="#047857" opacity="0.4"/>
         <circle cx="180" cy="100" r="4" fill="#047857" opacity="0.4"/>
-        <!-- Awan / Dedauan Halus di Kanan Bawah -->
         <circle cx="242" cy="138" r="24" fill="#16a34a" opacity="0.48"/>
         <circle cx="218" cy="144" r="18" fill="#22c55e" opacity="0.4"/>
         <circle cx="52" cy="142" r="20" fill="#15803d" opacity="0.38"/>
@@ -1277,14 +1311,14 @@
     <!-- ================= KONTEN UTAMA ================= -->
     <main class="main-container">
 
-      <!-- 2. KARTU PROFIL SISWA (TAMPIL DI SEMUA TAB) -->
+      <!-- 2. KARTU PROFIL SISWA (OTOMATIS TAMPILKAN FOTO SHEET PESERTA KOLOM G) -->
       <section class="profile-card">
-        <div class="avatar-wrap">
-          <div class="avatar-inner" id="avatarSiswa">SA</div>
+        <div class="avatar-wrap" onclick="bukaModalTautkanAkun()" title="Ketuk untuk tautkan / sinkronkan akun siswa">
+          <div class="avatar-inner" id="avatarSiswa">MT</div>
         </div>
         <div class="profile-text">
           <div class="profile-greet">Assalamu'alaikum,</div>
-          <div class="profile-name" id="namaSiswaUI">Siti Aisyah Rahma</div>
+          <div class="profile-name" id="namaSiswaUI">Belum Ditautkan</div>
           <div class="profile-meta">
             <span class="profile-meta-icon">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
@@ -1294,15 +1328,15 @@
                 <path d="M16.5 14.8c2.2.3 4 1.6 4.5 4.2h-3.8c-.2-1.6-.9-3-1.9-3.9.4-.2.8-.3 1.2-.3z" opacity="0.65"/>
               </svg>
             </span>
-            <span id="metaSiswaUI">VIII-A &nbsp;|&nbsp; NISN: 0123456789</span>
+            <span id="metaSiswaUI">Ketuk tombol Tautkan di kanan</span>
           </div>
         </div>
-        <button type="button" class="role-pill" onclick="bukaModalTautkanAkun()">
+        <button type="button" class="role-pill belum-taut" id="btnRolePill" onclick="bukaModalTautkanAkun()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 3L1 8.5l11 5.5 9-4.5V16h2V8.5L12 3z"/>
             <path d="M5 12.2V16c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-3.8l-7 3.5-7-3.5z" opacity="0.82"/>
           </svg>
-          <span id="labelPeranUI">Siswa</span>
+          <span id="labelPeranUI">Tautkan</span>
         </button>
       </section>
 
@@ -1311,11 +1345,10 @@
            ======================================================== -->
       <div id="view-beranda" class="tab-view active">
 
-        <!-- 3. TIGA KARTU RINGKASAN (IKON 3D DUOTONE MODERN) -->
+        <!-- 3. TIGA KARTU RINGKASAN -->
         <section class="summary-grid">
           <div class="summary-card s-red" onclick="pindahTab('tunggakan')">
             <div class="summary-icon-box">
-              <!-- Ikon 3D Tagihan Merah -->
               <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
                 <defs>
                   <linearGradient id="gSumRed" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
@@ -1331,12 +1364,11 @@
               </svg>
             </div>
             <div class="summary-label">Tunggakan</div>
-            <div class="summary-val val-danger" id="valTunggakan">Rp 100.000</div>
+            <div class="summary-val val-danger" id="valTunggakan">Rp 0</div>
           </div>
 
           <div class="summary-card s-amber" onclick="bukaSheetInfo('pelanggaran')">
             <div class="summary-icon-box">
-              <!-- Ikon 3D Peringatan Poin -->
               <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
                 <defs>
                   <linearGradient id="gSumWarn" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
@@ -1351,12 +1383,11 @@
               </svg>
             </div>
             <div class="summary-label">Pelanggaran</div>
-            <div class="summary-val val-danger" id="valPelanggaran">15 Poin</div>
+            <div class="summary-val val-danger" id="valPelanggaran">0 Poin</div>
           </div>
 
           <div class="summary-card s-violet" onclick="bukaSheetInfo('tabungan')">
             <div class="summary-icon-box">
-              <!-- Ikon 3D Celengan Tabungan -->
               <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
                 <defs>
                   <linearGradient id="gSumPig" x1="5" y1="6" x2="31" y2="30" gradientUnits="userSpaceOnUse">
@@ -1375,7 +1406,7 @@
               </svg>
             </div>
             <div class="summary-label">Tabungan</div>
-            <div class="summary-val val-violet" id="valTabungan">Rp 416.820</div>
+            <div class="summary-val val-violet" id="valTabungan">Rp 0</div>
           </div>
         </section>
 
@@ -1383,7 +1414,6 @@
         <a href="javascript:void(0)" onclick="bukaPortalCBT()" class="cbt-hero-banner">
           <div class="cbt-banner-left">
             <div class="cbt-3d-badge">
-              <!-- Ikon 3D Perisai & Lembar Ujian CBT -->
               <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
                 <defs>
                   <linearGradient id="gCbtWhite" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse">
@@ -1427,16 +1457,11 @@
                       <stop offset="100%" stop-color="#dbeafe"/>
                     </linearGradient>
                   </defs>
-                  <!-- Kartu Kaca Belakang -->
                   <rect x="7" y="6" width="22" height="22" rx="5.5" fill="#ffffff" opacity="0.32" transform="rotate(-5 18 18)"/>
-                  <!-- Badan Kalender 3D -->
                   <rect x="6" y="8.5" width="24" height="21.5" rx="5.5" fill="url(#gCalBody)"/>
-                  <!-- Kepala Kalender Transparan -->
                   <path d="M6 14C6 10.96 8.46 8.5 11.5 8.5H24.5C27.54 8.5 30 10.96 30 14V15.5H6V14Z" fill="#93c5fd" opacity="0.55"/>
-                  <!-- Ring Pengait Atas -->
                   <rect x="11.5" y="5" width="3.2" height="6.5" rx="1.6" fill="#ffffff"/>
                   <rect x="21.3" y="5" width="3.2" height="6.5" rx="1.6" fill="#ffffff"/>
-                  <!-- Grid Hari 3D -->
                   <rect x="10.2" y="18.2" width="3.6" height="3.2" rx="1" fill="#2563eb" opacity="0.85"/>
                   <rect x="16.2" y="18.2" width="3.6" height="3.2" rx="1" fill="#3b82f6" opacity="0.55"/>
                   <rect x="22.2" y="18.2" width="3.6" height="3.2" rx="1" fill="#3b82f6" opacity="0.55"/>
@@ -1459,10 +1484,8 @@
                     </linearGradient>
                   </defs>
                   <rect x="8.5" y="7.5" width="19" height="23.5" rx="4.5" fill="url(#gAbsBoard)"/>
-                  <!-- Klip Logam Atas -->
                   <rect x="13" y="4.8" width="10" height="5" rx="2.5" fill="#ecfdf5"/>
                   <circle cx="18" cy="7.3" r="1.2" fill="#059669"/>
-                  <!-- Lingkaran Centang Emboss -->
                   <circle cx="18" cy="19.8" r="6.2" fill="#10b981" opacity="0.22"/>
                   <path d="M14.6 19.9L17 22.3L21.8 17.3" stroke="#047857" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -1480,11 +1503,8 @@
                       <stop offset="100%" stop-color="#ffedd5"/>
                     </linearGradient>
                   </defs>
-                  <!-- Lapisan Kaca Belakang -->
                   <rect x="7" y="7" width="19" height="22" rx="4.5" fill="#ffffff" opacity="0.35"/>
-                  <!-- Kartu Medis/Surat Depan -->
                   <rect x="9.5" y="9" width="20" height="20.5" rx="4.8" fill="url(#gIzinCard)"/>
-                  <!-- Ikon Plus Medis Tebal -->
                   <rect x="17.8" y="13.8" width="3.4" height="10.8" rx="1.7" fill="#ea580c"/>
                   <rect x="14.1" y="17.5" width="10.8" height="3.4" rx="1.7" fill="#ea580c"/>
                 </svg>
@@ -1503,9 +1523,7 @@
                     </linearGradient>
                   </defs>
                   <path d="M8.5 10.5C8.5 8 10.5 6 13 6H23C25.5 6 27.5 8 27.5 10.5V22.5L21 29.5H13C10.5 29.5 8.5 27.5 8.5 25V10.5Z" fill="url(#gNilDoc)"/>
-                  <!-- Lipatan Kertas 3D -->
                   <path d="M21 22.5H27.5L21 29.5V22.5Z" fill="#fbbf24" opacity="0.72"/>
-                  <!-- Bintang Prestasi -->
                   <path d="M18 10.6L19.6 13.8L23.1 14.3L20.5 16.8L21.1 20.3L18 18.6L14.9 20.3L15.5 16.8L12.9 14.3L16.4 13.8L18 10.6Z" fill="#d97706"/>
                 </svg>
               </div>
@@ -1543,9 +1561,7 @@
                       <stop offset="100%" stop-color="#fce7f3"/>
                     </linearGradient>
                   </defs>
-                  <!-- Koin Melayang Masuk -->
                   <circle cx="18.5" cy="8.5" r="3" fill="#fde047"/>
-                  <!-- Badan Celengan 3D -->
                   <ellipse cx="18" cy="20.2" rx="10.5" ry="7.6" fill="url(#gTabBody)"/>
                   <path d="M12.5 13.5L10.8 10.2C13.4 10.2 15.2 11.4 16 13" fill="#fbcfe8"/>
                   <rect x="27.2" y="18.2" width="3.5" height="4.2" rx="1.7" fill="#fdf2f8"/>
@@ -1568,12 +1584,9 @@
                       <stop offset="100%" stop-color="#ccfbf1"/>
                     </linearGradient>
                   </defs>
-                  <!-- Gelombang Suara Kaca -->
                   <path d="M27.2 13.8C29 15.6 29 18.8 27.2 20.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
                   <path d="M29.8 11.5C32.4 14.3 32.4 19.9 29.8 22.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
-                  <!-- Corong Megafon 3D -->
                   <path d="M8.5 14.5H13.8L23.5 9.2C24.5 8.6 25.6 9.3 25.6 10.5V23.8C25.6 25 24.5 25.7 23.5 25.1L13.8 19.8H8.5C7.4 19.8 6.5 18.9 6.5 17.8V16.5C6.5 15.4 7.4 14.5 8.5 14.5Z" fill="url(#gMega)"/>
-                  <!-- Gagang Bawah -->
                   <path d="M11.2 20L12.8 26.8C13 27.7 13.8 28.2 14.7 28L16.3 27.6C17.2 27.4 17.7 26.5 17.5 25.6L16.2 20.4" fill="#99f6e4"/>
                 </svg>
               </div>
@@ -1626,7 +1639,7 @@
                 </svg>
               </div>
               <div class="att-lbl">Hadir</div>
-              <div class="att-num" id="statHadir">18</div>
+              <div class="att-num" id="statHadir">0</div>
             </div>
 
             <div class="att-box b-izin">
@@ -1637,7 +1650,7 @@
                 </svg>
               </div>
               <div class="att-lbl">Izin</div>
-              <div class="att-num" id="statIzin">1</div>
+              <div class="att-num" id="statIzin">0</div>
             </div>
 
             <div class="att-box b-sakit">
@@ -1671,7 +1684,7 @@
         <div class="section-card">
           <div class="section-head">
             <h3>Jadwal Pelajaran</h3>
-            <span class="status-tag tag-info" id="labelKelasJadwal">Kelas VIII-A</span>
+            <span class="status-tag tag-info" id="labelKelasJadwal">Kelas -</span>
           </div>
           <div class="day-pills" id="wadahHariJadwal"></div>
           <div id="listJadwalHari"></div>
@@ -1685,79 +1698,31 @@
         <div class="section-card">
           <div class="section-head">
             <h3>Rincian Administrasi</h3>
-            <span class="status-tag tag-belum">1 Belum Lunas</span>
+            <span class="status-tag tag-info">Siap Sinkron</span>
           </div>
-          <div class="list-item-row">
-            <div class="row-main">
-              <div class="row-title">Infaq / SPP Bulan Desember 2026</div>
-              <div class="row-sub">Jatuh tempo: 20 Desember 2026</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:13px;font-weight:800;color:#dc2626;">Rp 100.000</div>
-              <span class="status-tag tag-belum">Belum Lunas</span>
-            </div>
-          </div>
-          <div class="list-item-row">
-            <div class="row-main">
-              <div class="row-title">Infaq / SPP Bulan November 2026</div>
-              <div class="row-sub">Dibayar: 08 November 2026</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:13px;font-weight:800;color:#047857;">Rp 100.000</div>
-              <span class="status-tag tag-lunas">Lunas</span>
-            </div>
-          </div>
-          <div class="list-item-row">
-            <div class="row-main">
-              <div class="row-title">Infaq / SPP Bulan Oktober 2026</div>
-              <div class="row-sub">Dibayar: 05 Oktober 2026</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:13px;font-weight:800;color:#047857;">Rp 100.000</div>
-              <span class="status-tag tag-lunas">Lunas</span>
-            </div>
-          </div>
+          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
+            Data rincian administrasi SPP/Infaq siswa akan tampil otomatis setelah dihubungkan dengan lembar keuangan madrasah pada tahap berikutnya.
+          </p>
         </div>
       </div>
 
       <!-- ========================================================
-           TAB 4: RIWAYAT KEHADIRAN & AKTIVITAS
+           TAB 4: RIWAYAT KEHADIRAN
            ======================================================== -->
       <div id="view-riwayat" class="tab-view">
         <div class="section-card">
           <div class="section-head">
-            <h3>Riwayat Kehadiran Terbaru</h3>
-            <span class="status-tag tag-lunas">Aktif</span>
+            <h3>Riwayat Kehadiran</h3>
+            <span class="status-tag tag-info">Siap Sinkron</span>
           </div>
-          <div class="list-item-row">
-            <div class="time-chip">07:12</div>
-            <div class="row-main">
-              <div class="row-title">Jumat, 11 Desember 2026</div>
-              <div class="row-sub">Masuk tepat waktu • Gerbang Utama</div>
-            </div>
-            <span class="status-tag tag-lunas">Hadir</span>
-          </div>
-          <div class="list-item-row">
-            <div class="time-chip">07:18</div>
-            <div class="row-main">
-              <div class="row-title">Kamis, 10 Desember 2026</div>
-              <div class="row-sub">Masuk tepat waktu • Gerbang Utama</div>
-            </div>
-            <span class="status-tag tag-lunas">Hadir</span>
-          </div>
-          <div class="list-item-row">
-            <div class="time-chip" style="background:#fef3c7;color:#b45309;">Izin</div>
-            <div class="row-main">
-              <div class="row-title">Rabu, 09 Desember 2026</div>
-              <div class="row-sub">Keperluan keluarga (Terkonfirmasi Wali Kelas)</div>
-            </div>
-            <span class="status-tag" style="background:#fef3c7;color:#b45309;">Izin</span>
-          </div>
+          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
+            Catatan masuk harian (Hadir, Izin, Sakit, Alpha) akan terisi otomatis begitu modul absensi harian dihubungkan ke API Portal.
+          </p>
         </div>
       </div>
 
       <!-- ========================================================
-           TAB 5: LAINNYA (LAYANAN CBT, TAUTAN PERANGKAT, FOLDER OPERATOR)
+           TAB 5: LAINNYA
            ======================================================== -->
       <div id="view-lainnya" class="tab-view">
         <div class="section-card">
@@ -1797,8 +1762,8 @@
                 <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2a7 7 0 00-7 7v3.6L3.6 15a1 1 0 00.86 1.5h15.08a1 1 0 00.86-1.5L19 12.6V9a7 7 0 00-7-7zm-2.5 16.5a2.5 2.5 0 005 0h-5z"/></svg>
               </div>
               <div>
-                <div class="row-title">Tautkan Perangkat (Notifikasi Otomatis)</div>
-                <div class="row-sub" id="statusTautanNotif">1x tautan NISN agar tugas masuk layar kunci</div>
+                <div class="row-title">Sinkronisasi Akun Siswa (Sheet Peserta)</div>
+                <div class="row-sub" id="statusTautanNotif">Verifikasi NISN &amp; Password 1x saja</div>
               </div>
             </div>
             <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
@@ -1887,13 +1852,6 @@
         </div>
         <span class="status-tag tag-info">Info</span>
       </div>
-      <div class="list-item-row">
-        <div class="row-main">
-          <div class="row-title">Pembagian Rapor Semester</div>
-          <div class="row-sub">Sabtu, 19 Desember 2026 pukul 08:30 WIB di ruang kelas masing-masing.</div>
-        </div>
-        <span class="status-tag tag-info">Agenda</span>
-      </div>
     </div>
   </div>
 
@@ -1926,43 +1884,55 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 3: TAUTKAN PERANGKAT (1x LOGIN PERMANEN) ================= -->
+  <!-- ================= MODAL 3: SINKRONISASI AKUN SISWA (LANGSUNG DARI SHEET PESERTA) ================= -->
   <div id="modalTautkan" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalTautkan')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title-bar">
-        <h3>Tautkan Perangkat Siswa</h3>
+        <h3 id="judulModalTaut">Tautkan Akun Siswa</h3>
         <button type="button" class="btn-close-x" onclick="tutupModal('modalTautkan')">&times;</button>
       </div>
-      <p style="margin:0 0 14px;font-size:12px;color:#475569;line-height:1.5;">
-        Cukup ditautkan <b>satu kali saja</b>. Setelah tersimpan, notifikasi tugas dan pengumuman madrasah akan masuk otomatis ke perangkat tanpa perlu masuk ulang.
-      </p>
-      <form onsubmit="simpanTautanSiswa(event)">
-        <div class="form-field">
-          <label>Nama Lengkap Siswa</label>
-          <input type="text" id="inpNamaTaut" placeholder="Contoh: Siti Aisyah Rahma" required />
+
+      <!-- Status Akun Jika Sudah Tertaut -->
+      <div id="boxAkunTertaut" style="display:none;">
+        <div class="profil-tertaut-card">
+          <div class="avatar-inner" id="avatarModalTaut" style="width:48px;height:48px;flex-shrink:0;font-size:15px;"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:14px;font-weight:800;color:#064e3b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="namaModalTaut">-</div>
+            <div style="font-size:11.5px;font-weight:700;color:#047857;margin-top:2px;" id="metaModalTaut">-</div>
+          </div>
+          <span class="status-tag tag-lunas">Tertaut</span>
         </div>
-        <div class="form-field">
-          <label>NISN (10 Digit)</label>
-          <input type="text" id="inpNisnTaut" inputmode="numeric" maxlength="10" placeholder="0123456789" required />
-        </div>
-        <div class="form-field">
-          <label>Kelas</label>
-          <select id="inpKelasTaut">
-            <option value="VII-A">VII-A</option>
-            <option value="VII-B">VII-B</option>
-            <option value="VIII-A" selected>VIII-A</option>
-            <option value="VIII-B">VIII-B</option>
-            <option value="IX-A">IX-A</option>
-            <option value="IX-B">IX-B</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary-full">Simpan &amp; Aktifkan Notifikasi</button>
-      </form>
+        <button type="button" class="btn-primary-full" id="btnSegarkanProfil" onclick="segarkanDataDariServer_()">
+          Segarkan Foto &amp; Data Terbaru
+        </button>
+        <button type="button" class="btn-danger-outline" onclick="lepasTautanAkun_()">
+          Ganti Akun / Lepas Tautan Perangkat
+        </button>
+      </div>
+
+      <!-- Form Verifikasi NISN & Password (1x Saja) -->
+      <div id="boxFormTaut">
+        <p style="margin:0 0 14px;font-size:12px;color:#475569;line-height:1.55;">
+          Masukkan <b>NISN</b> dan <b>Password Kartu Ujian</b> satu kali saja. Nama lengkap, kelas, dan foto profil akan ditarik otomatis dari database madrasah.
+        </p>
+        <div id="errSyncBox" class="err-box-sync"></div>
+        <form onsubmit="prosesTautkanDariSheet_(event)">
+          <div class="form-field">
+            <label>NISN Peserta</label>
+            <input type="text" id="inpNisnSync" inputmode="numeric" autocomplete="off" placeholder="Contoh: 0123456789" required />
+          </div>
+          <div class="form-field">
+            <label>Password Kartu Ujian</label>
+            <input type="password" id="inpPassSync" autocomplete="off" placeholder="Masukkan password siswa" required />
+          </div>
+          <button type="submit" id="btnSubmitSync" class="btn-primary-full">Verifikasi &amp; Tautkan Perangkat</button>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 4: INFO DETAIL CEPAT (NILAI / TABUNGAN / PELANGGARAN) ================= -->
+  <!-- ================= MODAL 4: INFO DETAIL CEPAT ================= -->
   <div id="modalInfoRingkas" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalInfoRingkas')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1986,7 +1956,6 @@
         <button type="button" class="btn-close-x" onclick="tutupModal('modalOperator')">&times;</button>
       </div>
 
-      <!-- Layar Keypad PIN -->
       <div id="opPinStage" style="text-align:center;">
         <p id="opPinMsg" style="margin:0;font-size:12px;color:#a7f3d0;">Masukkan 6 digit PIN Operator</p>
         <div class="pin-dots-row" id="opPinDots"></div>
@@ -2006,7 +1975,6 @@
         </div>
       </div>
 
-      <!-- Layar Isi Folder Operator (Tampil Setelah PIN Benar) -->
       <div id="opVaultStage" style="display:none;">
         <div class="op-grid" id="gridMenuOperator"></div>
         <button type="button" onclick="kunciFolderOp()" style="width:100%;margin-top:16px;padding:11px;border-radius:14px;border:1px solid rgba(251,113,133,0.45);background:rgba(225,29,72,0.25);color:#fecdd3;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">
@@ -2016,24 +1984,22 @@
     </div>
   </div>
 
-  <!-- Toast Notifikasi -->
   <div id="toastBar" class="toast-bar"></div>
 
   <script>
     // =========================================================================
-    // KONFIGURASI TERPUSAT (MUDAH DIHUBUNGKAN KE GOOGLE APPS SCRIPT & KOTLIN)
+    // KONFIGURASI TERPUSAT (TEMPEL 1x URL WEB APP APPS SCRIPT .../exec DI SINI)
     // =========================================================================
     const CONFIG_PORTAL = {
       PIN_OPERATOR: '160188',
-      // Alamat Web App Google Apps Script Portal Siswa (untuk fetch data live di tahap berikutnya)
-      API_PORTAL_URL: '',
-      // Tautan Portal Ujian CBT (otomatis memicu Screen Pinning saat masuk ruang ujian di APK v1.2)
+      // 👇 TEMPEL URL WEB APP APPS SCRIPT (.../exec) DI BARIS INI 👇
+      URL_WEBAPP_CBT: 'GANTI_DENGAN_URL_EXEC_CBT',
       LINK_CBT_UJIAN: 'https://mtsittifaq.blogspot.com/2026/03/cad.html',
       LINK_TRYOUT: 'https://mtsittifaq.blogspot.com/p/portal-tryout.html',
-      LINK_HASIL: 'https://mtsittifaq.blogspot.com/p/hasil-ujian.html',
-      // Alamat Web App CBT (.../exec) untuk Folder Operator
-      URL_WEBAPP_CBT: 'GANTI_DENGAN_URL_EXEC_CBT'
+      LINK_HASIL: 'https://mtsittifaq.blogspot.com/p/hasil-ujian.html'
     };
+
+    const STORAGE_KEY_PROFIL = 'mti_portal_profil_v2';
 
     const APPS_OPERATOR = [
       { nama: 'Operator CBT',  warna: 'sq-green',  url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=Operator' },
@@ -2084,16 +2050,52 @@
       el.textContent = msg;
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function escHtml_(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    // Konversi otomatis link Google Drive (Kolom G Sheet peserta) agar 100% muncul di <img>
+    function normalisasiLinkFoto_(url) {
+      const raw = String(url || '').trim();
+      if (!raw || !/^https?:\/\//i.test(raw)) return '';
+      if (/drive\.google\.com/i.test(raw)) {
+        const m1 = raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        const m2 = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        const m3 = raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        const fileId = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || '';
+        if (fileId) {
+          return 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w400';
+        }
+      }
+      return raw;
+    }
+
+    function ambilInisial_(nama) {
+      const bersih = String(nama || '').trim();
+      if (!bersih || bersih === 'Belum Ditautkan') return 'MT';
+      return bersih.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'SI';
+    }
+
+    function renderAvatarKeElemen_(el, nama, fotoUrl) {
+      if (!el) return;
+      const inisial = ambilInisial_(nama);
+      const urlBersih = normalisasiLinkFoto_(fotoUrl);
+      if (urlBersih) {
+        el.innerHTML = `<img src="${escHtml_(urlBersih)}" alt="Foto ${escHtml_(nama)}" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${escHtml_(inisial)}'" />`;
+      } else {
+        el.textContent = inisial;
+      }
     }
 
     // =========================================================================
-    // NAVIGASI TAB BAWAH
+    // NAVIGASI TAB BAWAH & PORTAL CBT
     // =========================================================================
     function pindahTab(namaTab) {
       document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
       const targetView = document.getElementById('view-' + namaTab);
       const targetNav = document.getElementById('nav-' + namaTab);
       if (targetView) targetView.classList.add('active');
@@ -2101,13 +2103,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
-    // PORTAL UJIAN CBT & TAUTAN AKADEMIK
-    // =========================================================================
-    function bukaPortalCBT() {
-      window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN;
-    }
-
+    function bukaPortalCBT() { window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN; }
     function bukaLinkKonfig(jenis) {
       if (jenis === 'tryout') window.location.href = CONFIG_PORTAL.LINK_TRYOUT;
       else if (jenis === 'hasil') window.location.href = CONFIG_PORTAL.LINK_HASIL;
@@ -2131,8 +2127,7 @@
         btnEl.classList.add('active');
       }
       const list = DATA_JADWAL_DEMO[hari] || [];
-      const box = document.getElementById('listJadwalHari');
-      box.innerHTML = list.map(item => `
+      document.getElementById('listJadwalHari').innerHTML = list.map(item => `
         <div class="list-item-row">
           <div class="time-chip">${item.jam}</div>
           <div class="row-main">
@@ -2144,7 +2139,7 @@
     }
 
     // =========================================================================
-    // MODAL & LEMBAR GESER (NOTIFIKASI, IZIN, INFO DETAIL, TAUTAN PERANGKAT)
+    // MODAL & INFO DETAIL
     // =========================================================================
     function tutupModal(id) {
       const el = document.getElementById(id);
@@ -2159,9 +2154,7 @@
 
     function bukaModalIzin() {
       const tglInput = document.getElementById('inpTglIzin');
-      if (tglInput && !tglInput.value) {
-        tglInput.value = new Date().toISOString().split('T')[0];
-      }
+      if (tglInput && !tglInput.value) tglInput.value = new Date().toISOString().split('T')[0];
       document.getElementById('modalIzin').classList.add('open');
     }
 
@@ -2170,7 +2163,7 @@
       const jenis = document.getElementById('inpJenisIzin').value;
       tutupModal('modalIzin');
       document.getElementById('inpAlasanIzin').value = '';
-      showToast('Pengajuan ' + jenis + ' berhasil dicatat untuk Wali Kelas.');
+      showToast('Pengajuan ' + jenis + ' dicatat untuk Wali Kelas.');
     }
 
     function bukaSheetInfo(tipe) {
@@ -2178,105 +2171,191 @@
       const isi = document.getElementById('isiInfoRingkas');
 
       if (tipe === 'nilai') {
-        judul.textContent = 'Ringkasan Nilai Ujian';
+        judul.textContent = 'Capaian Nilai Ujian';
         isi.innerHTML = `
-          <div class="list-item-row">
-            <div class="row-main"><div class="row-title">Ilmu Pengetahuan Alam (IPA)</div><div class="row-sub">Ujian Semester Ganjil</div></div>
-            <span class="status-tag tag-lunas" style="font-size:13px;">92</span>
-          </div>
-          <div class="list-item-row">
-            <div class="row-main"><div class="row-title">Matematika</div><div class="row-sub">Ujian Semester Ganjil</div></div>
-            <span class="status-tag tag-lunas" style="font-size:13px;">86</span>
-          </div>
-          <div class="list-item-row">
-            <div class="row-main"><div class="row-title">Bahasa Indonesia</div><div class="row-sub">Ujian Semester Ganjil</div></div>
-            <span class="status-tag tag-lunas" style="font-size:13px;">88</span>
-          </div>
-          <button type="button" class="btn-primary-full" style="margin-top:12px;" onclick="bukaLinkKonfig('hasil')">Buka Portal Hasil Ujian Lengkap</button>
+          <p style="margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.55;">
+            Buka Portal Hasil Ujian untuk melihat rekap nilai seluruh mata pelajaran serta peringkat kelas.
+          </p>
+          <button type="button" class="btn-primary-full" onclick="bukaLinkKonfig('hasil')">Buka Portal Hasil Ujian Lengkap</button>
         `;
       } else if (tipe === 'tabungan') {
-        judul.textContent = 'Mutasi Tabungan Siswa';
+        judul.textContent = 'Tabungan Siswa';
         isi.innerHTML = `
-          <div style="background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;padding:16px;border-radius:18px;margin-bottom:12px;">
-            <div style="font-size:11px;opacity:0.85;font-weight:600;">Total Saldo Tabungan</div>
-            <div style="font-size:24px;font-weight:800;margin-top:4px;">Rp 416.820</div>
-          </div>
-          <div class="list-item-row">
-            <div class="row-main"><div class="row-title">Setoran Tunai</div><div class="row-sub">05 Desember 2026</div></div>
-            <span class="status-tag tag-lunas">+Rp 20.000</span>
-          </div>
-          <div class="list-item-row">
-            <div class="row-main"><div class="row-title">Setoran Tunai</div><div class="row-sub">28 November 2026</div></div>
-            <span class="status-tag tag-lunas">+Rp 25.000</span>
-          </div>
+          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
+            Saldo dan riwayat mutasi tabungan akan tampil otomatis setelah sheet tabungan disambungkan ke API Portal.
+          </p>
         `;
       } else {
         judul.textContent = 'Catatan Kedisiplinan';
         isi.innerHTML = `
-          <div class="list-item-row">
-            <div class="row-main"><div class="row-title">Terlambat Masuk Pagi</div><div class="row-sub">02 Desember 2026 • Pembinaan ringan</div></div>
-            <span class="status-tag tag-belum">15 Poin</span>
-          </div>
-          <p style="font-size:11.5px;color:#64748b;margin:10px 2px 0;line-height:1.5;">Catatan poin disinkronkan oleh Guru BK / Wali Kelas untuk pemantauan bersama orang tua.</p>
+          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
+            Catatan poin kedisiplinan siswa akan tersinkronisasi otomatis dari Guru BK / Wali Kelas.
+          </p>
         `;
       }
       document.getElementById('modalInfoRingkas').classList.add('open');
     }
 
     // =========================================================================
-    // PENAUTAN PERANGKAT 1x (SIMPAN PERMANEN + JEMBATAN NOTIFIKASI KOTLIN FCM)
+    // SINKRONISASI REAL-TIME DENGAN SHEET "peserta" (TERMASUK FOTO KOLOM G)
     // =========================================================================
+    function muatProfilTersimpan_() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROFIL);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.nisn && parsed.tertaut) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function terapkanProfilUI_() {
+      const p = muatProfilTersimpan_();
+      const namaEl = document.getElementById('namaSiswaUI');
+      const metaEl = document.getElementById('metaSiswaUI');
+      const avatarEl = document.getElementById('avatarSiswa');
+      const pillBtn = document.getElementById('btnRolePill');
+      const labelPeran = document.getElementById('labelPeranUI');
+      const labelKlsJadwal = document.getElementById('labelKelasJadwal');
+      const statusNotif = document.getElementById('statusTautanNotif');
+
+      if (p) {
+        namaEl.textContent = p.nama;
+        metaEl.innerHTML = `${escHtml_(p.kelas)} &nbsp;|&nbsp; NISN: ${escHtml_(p.nisn)}`;
+        renderAvatarKeElemen_(avatarEl, p.nama, p.foto);
+        if (pillBtn) pillBtn.classList.remove('belum-taut');
+        if (labelPeran) labelPeran.textContent = 'Siswa';
+        if (labelKlsJadwal) labelKlsJadwal.textContent = 'Kelas ' + p.kelas;
+        if (statusNotif) statusNotif.textContent = 'Tertaut: ' + p.nama + ' (' + p.kelas + ')';
+      } else {
+        namaEl.textContent = 'Belum Ditautkan';
+        metaEl.textContent = 'Ketuk tombol Tautkan untuk sinkron data';
+        renderAvatarKeElemen_(avatarEl, '', '');
+        if (pillBtn) pillBtn.classList.add('belum-taut');
+        if (labelPeran) labelPeran.textContent = 'Tautkan';
+        if (labelKlsJadwal) labelKlsJadwal.textContent = 'Kelas -';
+        if (statusNotif) statusNotif.textContent = 'Verifikasi NISN & Password 1x saja';
+      }
+    }
+
     function bukaModalTautkanAkun() {
-      const profil = muatProfilTersimpan();
-      document.getElementById('inpNamaTaut').value = profil.nama;
-      document.getElementById('inpNisnTaut').value = profil.nisn;
-      document.getElementById('inpKelasTaut').value = profil.kelas;
+      const p = muatProfilTersimpan_();
+      const boxTertaut = document.getElementById('boxAkunTertaut');
+      const boxForm = document.getElementById('boxFormTaut');
+      const errBox = document.getElementById('errSyncBox');
+      const judul = document.getElementById('judulModalTaut');
+      if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+
+      if (p) {
+        judul.textContent = 'Akun Siswa Tertaut';
+        boxTertaut.style.display = 'block';
+        boxForm.style.display = 'none';
+        document.getElementById('namaModalTaut').textContent = p.nama;
+        document.getElementById('metaModalTaut').textContent = 'Kelas ' + p.kelas + ' • NISN: ' + p.nisn;
+        renderAvatarKeElemen_(document.getElementById('avatarModalTaut'), p.nama, p.foto);
+      } else {
+        judul.textContent = 'Tautkan Akun Siswa';
+        boxTertaut.style.display = 'none';
+        boxForm.style.display = 'block';
+      }
       document.getElementById('modalTautkan').classList.add('open');
     }
 
-    function muatProfilTersimpan() {
-      try {
-        const raw = localStorage.getItem('mti_portal_profil_v1');
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { nama: 'Siti Aisyah Rahma', nisn: '0123456789', kelas: 'VIII-A', tertaut: false };
-    }
-
-    function terapkanProfilUI() {
-      const p = muatProfilTersimpan();
-      document.getElementById('namaSiswaUI').textContent = p.nama;
-      document.getElementById('metaSiswaUI').innerHTML = `${p.kelas} &nbsp;|&nbsp; NISN: ${p.nisn}`;
-      document.getElementById('labelKelasJadwal').textContent = 'Kelas ' + p.kelas;
-
-      const inisial = p.nama.trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'SI';
-      document.getElementById('avatarSiswa').textContent = inisial;
-
-      const stNotif = document.getElementById('statusTautanNotif');
-      if (stNotif) {
-        stNotif.textContent = p.tertaut
-          ? 'Perangkat tertaut (' + p.nisn + ') • Siap terima notifikasi'
-          : '1x tautan NISN agar tugas masuk layar kunci';
+    async function panggilApiProfilSiswa_(nisn, pass) {
+      const base = String(CONFIG_PORTAL.URL_WEBAPP_CBT || '').trim();
+      if (!base || base.includes('GANTI_')) {
+        throw new Error('URL_WEBAPP_CBT di CONFIG_PORTAL belum diisi alamat /exec Apps Script.');
       }
+      const url = base + '?api=portal_siswa&nisn=' + encodeURIComponent(nisn) + '&pass=' + encodeURIComponent(pass);
+      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) throw new Error('Server mengembalikan status ' + res.status);
+      return await res.json();
     }
 
-    function simpanTautanSiswa(e) {
+    async function prosesTautkanDariSheet_(e) {
       e.preventDefault();
-      const profil = {
-        nama: document.getElementById('inpNamaTaut').value.trim(),
-        nisn: document.getElementById('inpNisnTaut').value.replace(/[^0-9]/g, '').trim() || '-',
-        kelas: document.getElementById('inpKelasTaut').value,
-        tertaut: true
-      };
-      try { localStorage.setItem('mti_portal_profil_v1', JSON.stringify(profil)); } catch (err) {}
-      terapkanProfilUI();
+      const nisn = document.getElementById('inpNisnSync').value.trim();
+      const pass = document.getElementById('inpPassSync').value.trim();
+      const btn = document.getElementById('btnSubmitSync');
+      const errBox = document.getElementById('errSyncBox');
 
-      // Jembatan native Kotlin untuk mendaftarkan topik Firebase Cloud Messaging (FCM)
-      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function') {
-        try { window.AndroidApp.daftarNotifikasi(profil.nisn, profil.kelas); } catch (err) {}
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Menghubungkan ke Database...';
+
+      try {
+        const hasil = await panggilApiProfilSiswa_(nisn, pass);
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'NISN atau Password tidak cocok.');
+        }
+
+        const profilBaru = {
+          nisn: hasil.data.nisn,
+          nama: hasil.data.nama,
+          kelas: hasil.data.kelas,
+          foto: hasil.data.foto || '',
+          passSync: pass,
+          tertaut: true,
+          lastSync: Date.now()
+        };
+
+        localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(profilBaru));
+        terapkanProfilUI_();
+
+        // Jembatan notifikasi FCM bila dibuka di APK Kotlin mendatang
+        if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function') {
+          try { window.AndroidApp.daftarNotifikasi(profilBaru.nisn, profilBaru.kelas); } catch (err) {}
+        }
+
+        document.getElementById('inpNisnSync').value = '';
+        document.getElementById('inpPassSync').value = '';
+        tutupModal('modalTautkan');
+        showToast('Berhasil sinkron: ' + profilBaru.nama + ' (' + profilBaru.kelas + ')');
+      } catch (err) {
+        errBox.textContent = err.message || 'Gagal terhubung ke server madrasah.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Verifikasi & Tautkan Perangkat';
       }
+    }
 
-      tutupModal('modalTautkan');
-      showToast('Perangkat berhasil ditautkan untuk ' + profil.nama + ' (' + profil.kelas + ')');
+    async function segarkanDataDariServer_(senyap) {
+      const p = muatProfilTersimpan_();
+      if (!p || !p.nisn || !p.passSync) return;
+
+      const btn = document.getElementById('btnSegarkanProfil');
+      if (!senyap && btn) { btn.disabled = true; btn.textContent = 'Menyinkronkan...'; }
+
+      try {
+        const hasil = await panggilApiProfilSiswa_(p.nisn, p.passSync);
+        if (hasil && hasil.success && hasil.data) {
+          const update = Object.assign({}, p, {
+            nama: hasil.data.nama,
+            kelas: hasil.data.kelas,
+            foto: hasil.data.foto || '',
+            lastSync: Date.now()
+          });
+          localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(update));
+          terapkanProfilUI_();
+          if (!senyap) {
+            bukaModalTautkanAkun();
+            showToast('Foto dan data siswa berhasil diperbarui.');
+          }
+        }
+      } catch (e) {
+        if (!senyap) showToast('Gagal menyegarkan: ' + e.message);
+      } finally {
+        if (!senyap && btn) { btn.disabled = false; btn.textContent = 'Segarkan Foto & Data Terbaru'; }
+      }
+    }
+
+    function lepasTautanAkun_() {
+      localStorage.removeItem(STORAGE_KEY_PROFIL);
+      terapkanProfilUI_();
+      bukaModalTautkanAkun();
+      showToast('Tautan akun dilepas. Silakan masukkan NISN baru.');
     }
 
     // =========================================================================
@@ -2376,9 +2455,12 @@
       showToast('Folder Operator berhasil dikunci kembali.');
     }
 
-    // Inisialisasi Awal
-    terapkanProfilUI();
+    // Inisialisasi Awal + Sinkron Senyap di Latar Belakang Jika Sudah Tertaut
+    terapkanProfilUI_();
     initJadwal();
+    if (muatProfilTersimpan_()) {
+      setTimeout(() => segarkanDataDariServer_(true), 1200);
+    }
   </script>
 </body>
 </html>
