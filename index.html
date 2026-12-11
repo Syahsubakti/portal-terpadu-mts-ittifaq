@@ -1675,12 +1675,10 @@
       <div id="view-tunggakan" class="tab-view">
         <div class="section-card">
           <div class="section-head">
-            <h3>Rincian Administrasi</h3>
-            <span class="status-tag tag-info">Siap Sinkron</span>
+            <h3>Rincian Tunggakan</h3>
+            <button type="button" class="btn-refresh-mini" id="btnRefreshTunggakan" onclick="muatTunggakanDariServer_(true, false)">&#8635; Segarkan</button>
           </div>
-          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
-            Data rincian administrasi SPP/Infaq siswa akan tampil otomatis setelah dihubungkan dengan lembar keuangan madrasah pada tahap berikutnya.
-          </p>
+          <div id="kontenTunggakan"></div>
         </div>
       </div>
 
@@ -2117,6 +2115,7 @@
       if (namaTab === 'jadwal') {
         muatJadwalKelasDariServer_(false);
       }
+      else if (namaTab === 'tunggakan') { muatTunggakanDariServer_(false, false); }
     }
 
     function bukaPortalCBT() { window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN; }
@@ -2517,6 +2516,170 @@
       }
     }
 
+    const STORAGE_KEY_TUNGGAKAN = 'mti_portal_tunggakan_v1';
+    let dataTunggakanAktif = null;
+
+    function formatRp_(n) {
+      return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+    }
+
+    function perbaruiKartuTunggakanBeranda_(total) {
+      const el = document.getElementById('valTunggakan');
+      if (!el) return;
+      if (Number(total) <= 0) {
+        el.textContent = 'Lunas';
+        el.className = 'summary-val val-emerald';
+      } else {
+        el.textContent = formatRp_(total);
+        el.className = 'summary-val val-danger';
+      }
+    }
+
+    function renderGridBulanSpp_(listBln, jatuhTempo) {
+      return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;">` +
+        listBln.map(b => {
+          const singkat = b.bln.slice(0, 3);
+          const lunas = (b.st === 'LUNAS' || b.st === 'GRATIS');
+          const bg = lunas ? '#dcfce7' : (jatuhTempo ? '#fee2e2' : '#f1f5f9');
+          const clr = lunas ? '#047857' : (jatuhTempo ? '#dc2626' : '#64748b');
+          const icon = b.st === 'GRATIS' ? 'Gratis' : (lunas ? '✓ Lunas' : (jatuhTempo ? '✕ Belum' : 'Nanti'));
+          return `<div style="padding:6px 4px;border-radius:10px;background:${bg};color:${clr};text-align:center;font-size:10.5px;font-weight:800;">${singkat} • ${icon}</div>`;
+        }).join('') + `</div>`;
+    }
+
+    function renderKontenTunggakan_() {
+      const box = document.getElementById('kontenTunggakan');
+      if (!box) return;
+      const p = muatProfilTersimpan_();
+      if (!p) {
+        box.innerHTML = `<div class="empty-state-box">Tautkan akun siswa terlebih dahulu untuk melihat rincian tunggakan SPP, PPDB, dan LKS.<div style="margin-top:12px;"><button type="button" class="btn-primary-full" onclick="bukaModalTautkanAkun()">Tautkan Akun Siswa</button></div></div>`;
+        return;
+      }
+      if (!dataTunggakanAktif) {
+        box.innerHTML = '<div class="skeleton-row" style="height:82px;"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>';
+        return;
+      }
+
+      const d = dataTunggakanAktif;
+      const lunasAll = Number(d.totalTunggakan) <= 0;
+      const bgHero = lunasAll ? 'linear-gradient(135deg,#047857,#10b981)' : 'linear-gradient(135deg,#991b1b,#dc2626)';
+
+      let html = `
+        <div class="nilai-hero-box" style="background:${bgHero};border-color:rgba(255,255,255,0.28);">
+          <div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;opacity:0.9;">Total Tunggakan Aktif</div>
+            <div style="font-size:23px;font-weight:800;margin-top:3px;">${lunasAll ? 'LUNAS (Rp 0)' : formatRp_(d.totalTunggakan)}</div>
+            <div style="font-size:11px;opacity:0.9;margin-top:3px;">TA ${escHtml_(d.tahunAjaran)} • Semester ${escHtml_(d.semesterAktif)}</div>
+          </div>
+        </div>
+
+        <div class="list-item-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="row-title">1. SPP Semester Ganjil (Jul–Des)</div>
+            <span class="status-tag ${d.spp.ganjil.sisa > 0 ? 'tag-belum' : 'tag-lunas'}">${d.spp.ganjil.sisa > 0 ? formatRp_(d.spp.ganjil.sisa) : 'Lunas'}</span>
+          </div>
+          ${renderGridBulanSpp_(d.spp.ganjil.bulan, true)}
+        </div>
+
+        <div class="list-item-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="row-title">2. SPP Semester Genap (Jan–Jun)</div>
+            <span class="status-tag ${!d.spp.genap.aktif ? 'tag-netral' : (d.spp.genap.sisa > 0 ? 'tag-belum' : 'tag-lunas')}">
+              ${!d.spp.genap.aktif ? 'Belum Jatuh Tempo' : (d.spp.genap.sisa > 0 ? formatRp_(d.spp.genap.sisa) : 'Lunas')}
+            </span>
+          </div>
+          ${renderGridBulanSpp_(d.spp.genap.bulan, d.spp.genap.aktif)}
+        </div>`;
+
+      // Blok PPDB (Seragam)
+      html += `<div class="list-item-row" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <div class="row-title">3. PPDB / Seragam ${d.ppdb.ta ? '(' + escHtml_(d.ppdb.ta) + ')' : ''}</div>
+          <span class="status-tag ${d.ppdb.sisaTotal > 0 ? 'tag-belum' : 'tag-lunas'}">${d.ppdb.sisaTotal > 0 ? formatRp_(d.ppdb.sisaTotal) : 'Lunas'}</span>
+        </div>`;
+      if (d.ppdb.ada && d.ppdb.item.length > 0) {
+        html += d.ppdb.item.map(x => `
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-top:1px dashed #e2e8f0;">
+            <span style="color:#334155;font-weight:700;">${escHtml_(x.nama)}</span>
+            <span style="font-weight:800;color:${x.sisa > 0 ? '#dc2626' : '#047857'};">${x.sisa > 0 ? ('Sisa ' + formatRp_(x.sisa)) : 'Lunas'}</span>
+          </div>`).join('');
+      } else {
+        html += `<div class="row-sub">Tidak ada catatan tunggakan PPDB/Seragam.</div>`;
+      }
+      html += `</div>`;
+
+      // Blok LKS
+      html += `<div class="list-item-row" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <div class="row-title">4. Buku LKS</div>
+          <span class="status-tag ${d.lks.totalSisa > 0 ? 'tag-belum' : 'tag-lunas'}">${d.lks.totalSisa > 0 ? formatRp_(d.lks.totalSisa) : 'Lunas'}</span>
+        </div>`;
+      if (d.lks.item && d.lks.item.length > 0) {
+        html += d.lks.item.map(x => `
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-top:1px dashed #e2e8f0;">
+            <span style="color:#334155;font-weight:700;">${escHtml_(x.label)}</span>
+            <span style="font-weight:800;color:${x.sisa > 0 ? '#dc2626' : '#047857'};">${x.sisa > 0 ? ('Sisa ' + formatRp_(x.sisa)) : 'Lunas'}</span>
+          </div>`).join('');
+      } else {
+        html += `<div class="row-sub">${d.lks.sheetAda ? 'Tidak ada tunggakan LKS.' : 'Lembar Tagihan_LKS belum diaktifkan oleh Bendahara.'}</div>`;
+      }
+      html += `</div>`;
+
+      box.innerHTML = html;
+    }
+
+    async function muatTunggakanDariServer_(paksaSegarkan, senyap) {
+      const p = muatProfilTersimpan_();
+      const btn = document.getElementById('btnRefreshTunggakan');
+      if (!p) {
+        dataTunggakanAktif = null;
+        if (!senyap) renderKontenTunggakan_();
+        return;
+      }
+
+      const cacheKey = STORAGE_KEY_TUNGGAKAN + '_' + p.nisn;
+      if (!paksaSegarkan && !dataTunggakanAktif) {
+        try {
+          const raw = localStorage.getItem(cacheKey);
+          if (raw) {
+            dataTunggakanAktif = JSON.parse(raw);
+            perbaruiKartuTunggakanBeranda_(dataTunggakanAktif.totalTunggakan);
+          }
+        } catch (e) {}
+      }
+      if (!senyap) {
+        renderKontenTunggakan_();
+        if (btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+      }
+
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_tunggakan&nisn=' + encodeURIComponent(p.nisn)
+          + '&pass=' + encodeURIComponent(p.passSync || '')
+          + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Status server ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) throw new Error((hasil && hasil.message) || 'Gagal memuat tunggakan.');
+
+        dataTunggakanAktif = hasil.data;
+        try { localStorage.setItem(cacheKey, JSON.stringify(hasil.data)); } catch (e) {}
+        perbaruiKartuTunggakanBeranda_(hasil.data.totalTunggakan);
+
+        if (!senyap) {
+          renderKontenTunggakan_();
+          if (paksaSegarkan) showToast('Rincian tunggakan berhasil diperbarui.');
+        }
+      } catch (err) {
+        if (!senyap && !dataTunggakanAktif) {
+          document.getElementById('kontenTunggakan').innerHTML =
+            `<div class="empty-state-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${escHtml_(err.message)}</div>`;
+        }
+      } finally {
+        if (!senyap && btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
     function bukaModalIzin() {
       const tglInput = document.getElementById('inpTglIzin');
       if (tglInput && !tglInput.value) tglInput.value = new Date().toISOString().split('T')[0];
@@ -2811,6 +2974,7 @@
     setTimeout(() => muatInfoDariServer_(false, true), 1500);
     if (muatProfilTersimpan_()) {
       setTimeout(() => segarkanDataDariServer_(true), 1200);
+      setTimeout(() => muatTunggakanDariServer_(false, true), 1800);
     }
   </script>
 </body>
