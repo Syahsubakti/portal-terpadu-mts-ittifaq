@@ -34,7 +34,7 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       /* Penyeimbang optik logo (mengatasi ruang transparan bawaan file PNG) */
       --logo-geser-x: 0px;
-      --logo-geser-y: 0px;
+      --logo-geser-y: -2px;
       --logo-skala: 1.04;
     }
 
@@ -118,7 +118,6 @@
       flex: 1;
     }
 
-    /* PERBAIKAN SIMETRI LOGO: Pusat Optik Presisi di Tengah Lingkaran */
     .school-logo-ring {
       position: relative;
       width: 54px;
@@ -143,10 +142,7 @@
       transform: translate(var(--logo-geser-x), var(--logo-geser-y)) scale(var(--logo-skala));
     }
 
-    .school-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .school-info { min-width: 0; flex: 1; }
 
     .school-name {
       margin: 0;
@@ -262,6 +258,7 @@
       border: 2px solid #ffffff;
     }
 
+    /* Zoom optik pas foto agar sisi putih bingkai asli hilang sempurna */
     .avatar-inner img {
       display: block;
       width: 100%;
@@ -272,10 +269,7 @@
       transform-origin: center 22%;
     }
 
-    .profile-text {
-      min-width: 0;
-      flex: 1;
-    }
+    .profile-text { min-width: 0; flex: 1; }
 
     .profile-greet {
       font-size: 11.5px;
@@ -326,10 +320,7 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .role-pill:active {
-      transform: scale(0.94);
-      background: #bbf7d0;
-    }
+    .role-pill:active { transform: scale(0.94); background: #bbf7d0; }
 
     .role-pill.belum-taut {
       background: #fef3c7;
@@ -338,7 +329,7 @@
     }
 
     /* ============================================================
-       3. TIGA KARTU RINGKASAN (TUNGGAKAN, PELANGGARAN, TABUNGAN)
+       3. TIGA KARTU RINGKASAN
        ============================================================ */
     .summary-grid {
       display: grid;
@@ -362,16 +353,9 @@
     }
 
     .summary-card:active { transform: scale(0.96); }
-
-    .summary-card.s-red {
-      box-shadow: 0 10px 22px -12px rgba(220, 38, 38, 0.25), 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-    .summary-card.s-amber {
-      box-shadow: 0 10px 22px -12px rgba(217, 119, 6, 0.22), 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-    .summary-card.s-violet {
-      box-shadow: 0 10px 22px -12px rgba(109, 40, 217, 0.25), 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
+    .summary-card.s-red { box-shadow: 0 10px 22px -12px rgba(220, 38, 38, 0.25), 0 2px 6px rgba(15, 23, 42, 0.03); }
+    .summary-card.s-amber { box-shadow: 0 10px 22px -12px rgba(217, 119, 6, 0.22), 0 2px 6px rgba(15, 23, 42, 0.03); }
+    .summary-card.s-violet { box-shadow: 0 10px 22px -12px rgba(109, 40, 217, 0.25), 0 2px 6px rgba(15, 23, 42, 0.03); }
 
     .summary-icon-box {
       width: 34px;
@@ -382,20 +366,8 @@
       justify-content: center;
     }
 
-    .summary-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--slate-500);
-      line-height: 1.2;
-    }
-
-    .summary-val {
-      margin-top: 3px;
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
+    .summary-label { font-size: 11px; font-weight: 600; color: var(--slate-500); line-height: 1.2; }
+    .summary-val { margin-top: 3px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
     .val-danger { color: var(--danger); }
     .val-violet { color: var(--violet); }
     .val-emerald { color: var(--emerald-700); }
@@ -513,24 +485,8 @@
       50% { opacity: 0.4; transform: scale(0.75); }
     }
 
-    .cbt-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .cbt-desc {
-      margin: 2px 0 0;
-      font-size: 11px;
-      font-weight: 500;
-      color: rgba(209, 250, 229, 0.9);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .cbt-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.02em; color: #ffffff; line-height: 1.2; }
+    .cbt-desc { margin: 2px 0 0; font-size: 11px; font-weight: 500; color: rgba(209, 250, 229, 0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .cbt-go-pill {
       position: relative;
@@ -627,38 +583,14 @@
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
     }
 
-    .sq-blue {
-      background: linear-gradient(155deg, #60a5fa 0%, #3b82f6 48%, #1d4ed8 100%);
-      box-shadow: 0 11px 18px -6px rgba(37, 99, 235, 0.52);
-    }
-    .sq-green {
-      background: linear-gradient(155deg, #4ade80 0%, #22c55e 48%, #047857 100%);
-      box-shadow: 0 11px 18px -6px rgba(16, 185, 129, 0.52);
-    }
-    .sq-orange {
-      background: linear-gradient(155deg, #fdba74 0%, #fb923c 45%, #ea580c 100%);
-      box-shadow: 0 11px 18px -6px rgba(234, 88, 12, 0.5);
-    }
-    .sq-amber {
-      background: linear-gradient(155deg, #fde047 0%, #fb923c 55%, #d97706 100%);
-      box-shadow: 0 11px 18px -6px rgba(217, 119, 6, 0.5);
-    }
-    .sq-purple {
-      background: linear-gradient(155deg, #c084fc 0%, #9333ea 52%, #6d28d9 100%);
-      box-shadow: 0 11px 18px -6px rgba(124, 58, 237, 0.52);
-    }
-    .sq-pink {
-      background: linear-gradient(155deg, #f9a8d4 0%, #ec4899 52%, #be185d 100%);
-      box-shadow: 0 11px 18px -6px rgba(219, 39, 119, 0.5);
-    }
-    .sq-teal {
-      background: linear-gradient(155deg, #5eead4 0%, #14b8a6 50%, #0f766e 100%);
-      box-shadow: 0 11px 18px -6px rgba(13, 148, 136, 0.52);
-    }
-    .sq-slate {
-      background: linear-gradient(155deg, #94a3b8 0%, #64748b 50%, #334155 100%);
-      box-shadow: 0 11px 18px -6px rgba(71, 85, 105, 0.48);
-    }
+    .sq-blue { background: linear-gradient(155deg, #60a5fa 0%, #3b82f6 48%, #1d4ed8 100%); box-shadow: 0 11px 18px -6px rgba(37, 99, 235, 0.52); }
+    .sq-green { background: linear-gradient(155deg, #4ade80 0%, #22c55e 48%, #047857 100%); box-shadow: 0 11px 18px -6px rgba(16, 185, 129, 0.52); }
+    .sq-orange { background: linear-gradient(155deg, #fdba74 0%, #fb923c 45%, #ea580c 100%); box-shadow: 0 11px 18px -6px rgba(234, 88, 12, 0.5); }
+    .sq-amber { background: linear-gradient(155deg, #fde047 0%, #fb923c 55%, #d97706 100%); box-shadow: 0 11px 18px -6px rgba(217, 119, 6, 0.5); }
+    .sq-purple { background: linear-gradient(155deg, #c084fc 0%, #9333ea 52%, #6d28d9 100%); box-shadow: 0 11px 18px -6px rgba(124, 58, 237, 0.52); }
+    .sq-pink { background: linear-gradient(155deg, #f9a8d4 0%, #ec4899 52%, #be185d 100%); box-shadow: 0 11px 18px -6px rgba(219, 39, 119, 0.5); }
+    .sq-teal { background: linear-gradient(155deg, #5eead4 0%, #14b8a6 50%, #0f766e 100%); box-shadow: 0 11px 18px -6px rgba(13, 148, 136, 0.52); }
+    .sq-slate { background: linear-gradient(155deg, #94a3b8 0%, #64748b 50%, #334155 100%); box-shadow: 0 11px 18px -6px rgba(71, 85, 105, 0.48); }
 
     .menu-label {
       margin-top: 8px;
@@ -689,11 +621,7 @@
       margin-bottom: 14px;
     }
 
-    .att-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .att-title-group { display: flex; align-items: center; gap: 10px; }
 
     .att-badge-icon {
       width: 38px;
@@ -707,20 +635,8 @@
       flex-shrink: 0;
     }
 
-    .att-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--slate-900);
-      line-height: 1.2;
-    }
-
-    .att-month {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--slate-500);
-    }
+    .att-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--slate-900); line-height: 1.2; }
+    .att-month { margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: var(--slate-500); }
 
     .btn-detail-pill {
       border: none;
@@ -736,11 +652,7 @@
     }
     .btn-detail-pill:active { background: #d1fae5; }
 
-    .att-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
+    .att-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
     .att-box {
       border-radius: 16px;
@@ -776,35 +688,13 @@
       border-radius: 50%;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
     }
-    .orb-hadir {
-      background: linear-gradient(145deg, #34d399, #059669);
-      box-shadow: 0 6px 12px -4px rgba(16, 185, 129, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
-    }
-    .orb-izin {
-      background: linear-gradient(145deg, #fbbf24, #d97706);
-      box-shadow: 0 6px 12px -4px rgba(245, 158, 11, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
-    }
-    .orb-sakit {
-      background: linear-gradient(145deg, #fb7185, #e11d48);
-      box-shadow: 0 6px 12px -4px rgba(225, 29, 72, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
-    }
-    .orb-alpha {
-      background: linear-gradient(145deg, #94a3b8, #475569);
-      box-shadow: 0 6px 12px -4px rgba(100, 116, 139, 0.5), inset 0 -2px 4px rgba(0,0,0,0.18);
-    }
+    .orb-hadir { background: linear-gradient(145deg, #34d399, #059669); box-shadow: 0 6px 12px -4px rgba(16, 185, 129, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18); }
+    .orb-izin { background: linear-gradient(145deg, #fbbf24, #d97706); box-shadow: 0 6px 12px -4px rgba(245, 158, 11, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18); }
+    .orb-sakit { background: linear-gradient(145deg, #fb7185, #e11d48); box-shadow: 0 6px 12px -4px rgba(225, 29, 72, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18); }
+    .orb-alpha { background: linear-gradient(145deg, #94a3b8, #475569); box-shadow: 0 6px 12px -4px rgba(100, 116, 139, 0.5), inset 0 -2px 4px rgba(0,0,0,0.18); }
 
-    .att-lbl {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--slate-500);
-    }
-    .att-num {
-      margin-top: 2px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--slate-900);
-      font-variant-numeric: tabular-nums;
-    }
+    .att-lbl { font-size: 11px; font-weight: 600; color: var(--slate-500); }
+    .att-num { margin-top: 2px; font-size: 16px; font-weight: 800; color: var(--slate-900); font-variant-numeric: tabular-nums; }
 
     /* ============================================================
        7. SUB-HALAMAN TAB (JADWAL, TUNGGAKAN, RIWAYAT, LAINNYA)
@@ -830,14 +720,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
     }
-    .section-head h3 {
-      margin: 0;
-      font-size: 15px;
+    .section-head h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--slate-900); }
+
+    .head-right-group { display: flex; align-items: center; gap: 6px; }
+
+    .btn-refresh-mini {
+      border: 1px solid #bbf7d0;
+      background: #ecfdf5;
+      color: #047857;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 10.5px;
       font-weight: 800;
-      color: var(--slate-900);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
+    .btn-refresh-mini:active { transform: scale(0.94); background: #d1fae5; }
+    .btn-refresh-mini:disabled { opacity: 0.6; cursor: wait; }
 
     .day-pills {
       display: flex;
@@ -850,6 +756,7 @@
     .day-pills::-webkit-scrollbar { display: none; }
 
     .day-pill {
+      position: relative;
       border: 1px solid var(--slate-200);
       background: var(--slate-100);
       color: var(--slate-700);
@@ -861,6 +768,9 @@
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .day-pill.active {
       background: var(--emerald-700);
@@ -868,6 +778,13 @@
       color: #ffffff;
       box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.45);
     }
+    .dot-today {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .day-pill.active .dot-today { background: #fde047; }
 
     .list-item-row {
       display: flex;
@@ -907,6 +824,93 @@
     .tag-lunas { background: #dcfce7; color: #047857; }
     .tag-belum { background: #fee2e2; color: #dc2626; }
     .tag-info  { background: #e0f2fe; color: #0369a1; }
+    .tag-netral { background: #f1f5f9; color: #64748b; }
+
+    .empty-state-box {
+      padding: 24px 16px;
+      text-align: center;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .skeleton-row {
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      margin-bottom: 8px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Kartu Ringkasan & Grid Nilai CBT di Modal */
+    .nilai-hero-box {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 65%, #059669 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 20px;
+      padding: 15px 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 24px -10px rgba(4, 120, 87, 0.45);
+    }
+
+    .nilai-avg-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sem-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .sem-tab-btn {
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sem-tab-btn.active {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.45);
+    }
+
+    .nilai-score-pill {
+      min-width: 48px;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-tuntas { background: #dcfce7; color: #047857; border: 1px solid #bbf7d0; }
+    .score-kurang { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+    .score-kosong { background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0; }
 
     .more-list-btn {
       width: 100%;
@@ -976,13 +980,7 @@
     }
 
     .nav-btn:active { transform: scale(0.92); }
-
-    .nav-btn.active {
-      background: #dcfce7;
-      color: #047857;
-      font-weight: 800;
-    }
-
+    .nav-btn.active { background: #dcfce7; color: #047857; font-weight: 800; }
     .nav-btn svg { width: 21px; height: 21px; }
 
     /* ============================================================
@@ -1004,7 +1002,7 @@
     .sheet-panel {
       width: 100%;
       max-width: 480px;
-      max-height: 86dvh;
+      max-height: 88dvh;
       background: #ffffff;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
@@ -1038,13 +1036,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .sheet-title-bar h3 {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-    }
+    .sheet-title-bar h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+
     .btn-close-x {
       width: 32px;
       height: 32px;
@@ -1058,11 +1054,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
-    .dark-vault .btn-close-x {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
+    .dark-vault .btn-close-x { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
     .form-field { margin-bottom: 12px; }
     .form-field label {
@@ -1132,6 +1126,7 @@
       font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
+      overflow-wrap: anywhere;
     }
 
     .profil-tertaut-card {
@@ -1146,12 +1141,7 @@
     }
 
     /* Keypad PIN Operator */
-    .pin-dots-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
+    .pin-dots-row { display: flex; justify-content: center; gap: 10px; margin: 14px 0 18px; }
     .pin-dot {
       width: 14px;
       height: 14px;
@@ -1160,21 +1150,10 @@
       background: rgba(2, 44, 34, 0.6);
       transition: all 0.15s ease;
     }
-    .pin-dot.filled {
-      background: #fbbf24;
-      border-color: #fde68a;
-      transform: scale(1.18);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
-    }
+    .pin-dot.filled { background: #fbbf24; border-color: #fde68a; transform: scale(1.18); box-shadow: 0 0 12px rgba(251, 191, 36, 0.7); }
     .pin-dot.err { background: #f43f5e; border-color: #fda4af; }
 
-    .keypad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 290px;
-      margin: 0 auto;
-    }
+    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 290px; margin: 0 auto; }
     .kp-btn {
       height: 48px;
       border-radius: 14px;
@@ -1189,12 +1168,7 @@
     .kp-btn:active { background: #fbbf24; color: #022c22; transform: scale(0.93); }
     .kp-btn.kp-sub { font-size: 14px; color: #fcd34d; }
 
-    .op-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px 8px;
-      margin-top: 8px;
-    }
+    .op-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; margin-top: 8px; }
     .op-app-item {
       display: flex;
       flex-direction: column;
@@ -1232,10 +1206,7 @@
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
-    .toast-bar.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -1284,7 +1255,7 @@
       <div class="header-top-row">
         <div class="school-brand">
           <div class="school-logo-ring">
-            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo MTs Ittifaq" />
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2iRfbI1K4XoLTSgJQCwUoPOM6eyZt1bwlxaH8_cRdPkQwbwkAaNuLtHCu_x9XlLo74TWJFgdkI5UGCUism5Hlzz_8r2FQX_BlHKzrSFqg-d7IeAEqAfySrBP48210mOBNCT7fh1iu6mMqXMYTUyikTP_Az91bmQxtRbVP-NEnd8FjN8rfyZSPFUjcHzk2/s3000/1000113304.png" alt="Logo MTs Ittifaq" />
           </div>
           <div class="school-info">
             <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
@@ -1313,7 +1284,7 @@
     <!-- ================= KONTEN UTAMA ================= -->
     <main class="main-container">
 
-      <!-- 2. KARTU PROFIL SISWA (OTOMATIS TAMPILKAN FOTO SHEET PESERTA KOLOM G) -->
+      <!-- 2. KARTU PROFIL SISWA -->
       <section class="profile-card">
         <div class="avatar-wrap" onclick="bukaModalTautkanAkun()" title="Ketuk untuk tautkan / sinkronkan akun siswa">
           <div class="avatar-inner" id="avatarSiswa">MT</div>
@@ -1412,7 +1383,7 @@
           </div>
         </section>
 
-        <!-- 4. BANNER MEMANJANG KHUSUS: UJIAN CBT (TEPAT DI ATAS JADWAL PELAJARAN) -->
+        <!-- 4. BANNER MEMANJANG KHUSUS: UJIAN CBT -->
         <a href="javascript:void(0)" onclick="bukaPortalCBT()" class="cbt-hero-banner">
           <div class="cbt-banner-left">
             <div class="cbt-3d-badge">
@@ -1514,8 +1485,8 @@
               <span class="menu-label">Izin / Sakit</span>
             </button>
 
-            <!-- 4. NILAI -->
-            <button type="button" class="menu-tile" onclick="bukaSheetInfo('nilai')">
+            <!-- 4. NILAI CBT (SINKRON LANGSUNG REKAP CBT) -->
+            <button type="button" class="menu-tile" onclick="bukaModalNilaiCBT()">
               <div class="squircle-3d sq-amber">
                 <svg viewBox="0 0 36 36" fill="none">
                   <defs>
@@ -1680,13 +1651,18 @@
       </div>
 
       <!-- ========================================================
-           TAB 2: JADWAL PELAJARAN
+           TAB 2: JADWAL PELAJARAN PER KELAS (SINKRON GOOGLE SHEETS)
            ======================================================== -->
       <div id="view-jadwal" class="tab-view">
         <div class="section-card">
           <div class="section-head">
             <h3>Jadwal Pelajaran</h3>
-            <span class="status-tag tag-info" id="labelKelasJadwal">Kelas -</span>
+            <div class="head-right-group">
+              <span class="status-tag tag-info" id="labelKelasJadwal">Kelas -</span>
+              <button type="button" class="btn-refresh-mini" id="btnRefreshJadwal" onclick="muatJadwalKelasDariServer_(true)">
+                &#8635; Segarkan
+              </button>
+            </div>
           </div>
           <div class="day-pills" id="wadahHariJadwal"></div>
           <div id="listJadwalHari"></div>
@@ -1745,18 +1721,18 @@
             <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
           </a>
 
-          <a href="javascript:void(0)" onclick="bukaLinkKonfig('hasil')" class="more-list-btn">
+          <button type="button" onclick="bukaModalNilaiCBT()" class="more-list-btn">
             <div style="display:flex;align-items:center;gap:12px;">
               <div class="squircle-3d sq-blue" style="width:42px;height:42px;border-radius:13px;">
                 <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff"><rect x="4" y="12" width="4" height="8" rx="1.2"/><rect x="10" y="7" width="4" height="13" rx="1.2"/><rect x="16" y="4" width="4" height="16" rx="1.2"/></svg>
               </div>
               <div>
-                <div class="row-title">Cek Hasil Ujian Semester</div>
-                <div class="row-sub">Lihat capaian nilai &amp; peringkat kelas</div>
+                <div class="row-title">Rekap Nilai Ujian CBT</div>
+                <div class="row-sub">Lihat capaian 14 mapel &amp; rata-rata nilai</div>
               </div>
             </div>
             <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
-          </a>
+          </button>
 
           <button type="button" onclick="bukaModalTautkanAkun()" class="more-list-btn">
             <div style="display:flex;align-items:center;gap:12px;">
@@ -1886,7 +1862,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 3: SINKRONISASI AKUN SISWA (LANGSUNG DARI SHEET PESERTA) ================= -->
+  <!-- ================= MODAL 3: SINKRONISASI AKUN SISWA ================= -->
   <div id="modalTautkan" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalTautkan')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1895,7 +1871,6 @@
         <button type="button" class="btn-close-x" onclick="tutupModal('modalTautkan')">&times;</button>
       </div>
 
-      <!-- Status Akun Jika Sudah Tertaut -->
       <div id="boxAkunTertaut" style="display:none;">
         <div class="profil-tertaut-card">
           <div class="avatar-inner" id="avatarModalTaut" style="width:48px;height:48px;flex-shrink:0;font-size:15px;"></div>
@@ -1905,7 +1880,7 @@
           </div>
           <span class="status-tag tag-lunas">Tertaut</span>
         </div>
-        <button type="button" class="btn-primary-full" id="btnSegarkanProfil" onclick="segarkanDataDariServer_()">
+        <button type="button" class="btn-primary-full" id="btnSegarkanProfil" onclick="segarkanDataDariServer_(false)">
           Segarkan Foto &amp; Data Terbaru
         </button>
         <button type="button" class="btn-danger-outline" onclick="lepasTautanAkun_()">
@@ -1913,16 +1888,15 @@
         </button>
       </div>
 
-      <!-- Form Verifikasi NISN & Password (1x Saja) -->
       <div id="boxFormTaut">
         <p style="margin:0 0 14px;font-size:12px;color:#475569;line-height:1.55;">
-          Masukkan <b>NISN</b> dan <b>Password Kartu Ujian</b> satu kali saja. Nama lengkap, kelas, dan foto profil akan ditarik otomatis dari database madrasah.
+          Masukkan <b>NISN</b> dan <b>Password Kartu Ujian</b> satu kali saja. Nama lengkap, kelas, foto profil, jadwal, dan nilai CBT akan ditarik otomatis dari database madrasah.
         </p>
         <div id="errSyncBox" class="err-box-sync"></div>
         <form onsubmit="prosesTautkanDariSheet_(event)">
           <div class="form-field">
             <label>NISN Peserta</label>
-            <input type="text" id="inpNisnSync" inputmode="numeric" autocomplete="off" placeholder="Contoh: 0123456789" required />
+            <input type="text" id="inpNisnSync" inputmode="numeric" autocomplete="off" placeholder="Contoh: 0136973845" required />
           </div>
           <div class="form-field">
             <label>Password Kartu Ujian</label>
@@ -1934,7 +1908,38 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 4: INFO DETAIL CEPAT ================= -->
+  <!-- ================= MODAL 4: REKAP NILAI CBT REAL-TIME ================= -->
+  <div id="modalNilaiCBT" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalNilaiCBT')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <div>
+          <h3 style="margin:0;">Rekap Nilai CBT</h3>
+          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;" id="subJudulNilaiCBT">Sinkron langsung dari database ujian</div>
+        </div>
+        <div class="head-right-group">
+          <button type="button" class="btn-refresh-mini" id="btnRefreshNilai" onclick="muatNilaiCBTDariServer_(semesterNilaiAktif, true)">
+            &#8635; Segarkan
+          </button>
+          <button type="button" class="btn-close-x" onclick="tutupModal('modalNilaiCBT')">&times;</button>
+        </div>
+      </div>
+
+      <div class="sem-tabs" id="wadahTabSemester">
+        <button type="button" class="sem-tab-btn active" data-sem="GANJIL" onclick="pilihSemesterNilai_('GANJIL', this)">Ganjil</button>
+        <button type="button" class="sem-tab-btn" data-sem="GENAP" onclick="pilihSemesterNilai_('GENAP', this)">Genap</button>
+        <button type="button" class="sem-tab-btn" data-sem="UAM" onclick="pilihSemesterNilai_('UAM', this)">UAM</button>
+      </div>
+
+      <div id="kontenNilaiCBT"></div>
+
+      <button type="button" class="btn-primary-full" style="margin-top:14px;" onclick="bukaLinkKonfig('hasil')">
+        Buka Portal Hasil Ujian Lengkap
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: INFO DETAIL CEPAT ================= -->
   <div id="modalInfoRingkas" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalInfoRingkas')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1946,7 +1951,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 5: FOLDER OPERATOR TERKUNCI PIN ================= -->
+  <!-- ================= MODAL 6: FOLDER OPERATOR TERKUNCI PIN ================= -->
   <div id="modalOperator" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalOperator')">
     <div class="sheet-panel dark-vault">
       <div class="sheet-handle"></div>
@@ -1994,7 +1999,7 @@
     // =========================================================================
     const CONFIG_PORTAL = {
       PIN_OPERATOR: '160188',
-      // 👇 TEMPEL URL WEB APP APPS SCRIPT (.../exec) DI BARIS INI 👇
+      // TEMPEL URL WEB APP APPS SCRIPT (.../exec) DI BARIS INI:
       URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
       LINK_CBT_UJIAN: 'https://mtsittifaq.blogspot.com/2026/03/cad.html',
       LINK_TRYOUT: 'https://mtsittifaq.blogspot.com/p/portal-tryout.html',
@@ -2002,6 +2007,9 @@
     };
 
     const STORAGE_KEY_PROFIL = 'mti_portal_profil_v2';
+    const STORAGE_PREFIX_JADWAL = 'mti_portal_jadwal_v1_';
+    const STORAGE_PREFIX_NILAI = 'mti_portal_nilai_v1_';
+    const HARI_SEKOLAH = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     const APPS_OPERATOR = [
       { nama: 'Operator CBT',  warna: 'sq-green',  url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=Operator' },
@@ -2015,36 +2023,9 @@
       { nama: 'Ruang Guru',    warna: 'sq-blue',   url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=Guru' }
     ];
 
-    const DATA_JADWAL_DEMO = {
-      Senin:  [
-        { jam: '07:30 - 08:50', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Syah Subakti, S.Si' },
-        { jam: '08:50 - 10:10', mapel: 'Matematika', guru: 'Guru Matematika' },
-        { jam: '10:30 - 11:50', mapel: 'Bahasa Indonesia', guru: 'Guru Bahasa Indonesia' }
-      ],
-      Selasa: [
-        { jam: '07:30 - 08:50', mapel: 'Al-Qur\'an Hadis', guru: 'Guru PAI' },
-        { jam: '08:50 - 10:10', mapel: 'Bahasa Inggris', guru: 'Guru Bahasa Inggris' },
-        { jam: '10:30 - 11:50', mapel: 'Ilmu Pengetahuan Sosial (IPS)', guru: 'Guru IPS' }
-      ],
-      Rabu: [
-        { jam: '07:30 - 08:50', mapel: 'Fikih', guru: 'Guru Fikih' },
-        { jam: '08:50 - 10:10', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Syah Subakti, S.Si' },
-        { jam: '10:30 - 11:50', mapel: 'Bahasa Arab', guru: 'Guru Bahasa Arab' }
-      ],
-      Kamis: [
-        { jam: '07:30 - 08:50', mapel: 'Akidah Akhlak', guru: 'Guru Akidah Akhlak' },
-        { jam: '08:50 - 10:10', mapel: 'PPKn', guru: 'Guru PPKn' },
-        { jam: '10:30 - 11:50', mapel: 'Informatika / TIK', guru: 'Guru TIK' }
-      ],
-      Jumat: [
-        { jam: '07:30 - 08:40', mapel: 'Sejarah Kebudayaan Islam (SKI)', guru: 'Guru SKI' },
-        { jam: '08:40 - 09:50', mapel: 'Seni Budaya', guru: 'Guru Seni Budaya' }
-      ],
-      Sabtu: [
-        { jam: '07:30 - 08:50', mapel: 'PJOK', guru: 'Guru PJOK' },
-        { jam: '08:50 - 10:10', mapel: 'Tahfidz & Ekstrakurikuler', guru: 'Pembina' }
-      ]
-    };
+    let dataJadwalAktif = null;
+    let hariDipilihAktif = '';
+    let semesterNilaiAktif = 'GANJIL';
 
     let toastTimer = null;
     function showToast(msg) {
@@ -2056,10 +2037,33 @@
     }
 
     function escHtml_(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    // Konversi otomatis link Google Drive (Kolom G Sheet peserta) agar 100% muncul di <img>
+    function ambilHariIniWIB_() {
+      const mapHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      try {
+        const nama = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long' });
+        if (/senin/i.test(nama)) return 'Senin';
+        if (/selasa/i.test(nama)) return 'Selasa';
+        if (/rabu/i.test(nama)) return 'Rabu';
+        if (/kamis/i.test(nama)) return 'Kamis';
+        if (/jum/i.test(nama)) return 'Jumat';
+        if (/sabtu/i.test(nama)) return 'Sabtu';
+      } catch (e) {}
+      const idx = new Date().getDay();
+      return (idx >= 1 && idx <= 6) ? mapHari[idx] : 'Senin';
+    }
+
+    function updateBulanKehadiran_() {
+      const el = document.getElementById('bulanKehadiranUI');
+      if (!el) return;
+      try {
+        el.textContent = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', month: 'long', year: 'numeric' });
+      } catch (e) {}
+    }
+
     function normalisasiLinkFoto_(url) {
       const raw = String(url || '').trim();
       if (!raw || !/^https?:\/\//i.test(raw)) return '';
@@ -2068,9 +2072,7 @@
         const m2 = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         const m3 = raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
         const fileId = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || '';
-        if (fileId) {
-          return 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w400';
-        }
+        if (fileId) return 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w400';
       }
       return raw;
     }
@@ -2092,6 +2094,14 @@
       }
     }
 
+    function pastikanUrlApi_() {
+      const base = String(CONFIG_PORTAL.URL_WEBAPP_CBT || '').trim();
+      if (!base || base.includes('GANTI_')) {
+        throw new Error('Alamat Web App Apps Script belum diisi pada CONFIG_PORTAL.');
+      }
+      return base;
+    }
+
     // =========================================================================
     // NAVIGASI TAB BAWAH & PORTAL CBT
     // =========================================================================
@@ -2103,6 +2113,10 @@
       if (targetView) targetView.classList.add('active');
       if (targetNav) targetNav.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (namaTab === 'jadwal') {
+        muatJadwalKelasDariServer_(false);
+      }
     }
 
     function bukaPortalCBT() { window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN; }
@@ -2112,36 +2126,272 @@
     }
 
     // =========================================================================
-    // JADWAL PELAJARAN INTERAKTIF
+    // MODUL 1: JADWAL PELAJARAN PER KELAS (SINKRON REAL-TIME GOOGLE SHEETS)
     // =========================================================================
-    function initJadwal() {
-      const hariList = Object.keys(DATA_JADWAL_DEMO);
+    function renderTombolHariJadwal_() {
       const wadah = document.getElementById('wadahHariJadwal');
-      wadah.innerHTML = hariList.map((h, i) =>
-        `<button type="button" class="day-pill ${i === 0 ? 'active' : ''}" onclick="renderJadwalHari('${h}', this)">${h}</button>`
-      ).join('');
-      renderJadwalHari(hariList[0]);
+      if (!wadah) return;
+      const hariIni = ambilHariIniWIB_();
+      if (!hariDipilihAktif) hariDipilihAktif = hariIni;
+
+      wadah.innerHTML = HARI_SEKOLAH.map(h => {
+        const isAktif = (h === hariDipilihAktif);
+        const isToday = (h === hariIni);
+        return `<button type="button" class="day-pill ${isAktif ? 'active' : ''}" onclick="pilihHariJadwal_('${h}')">${isToday ? '<span class="dot-today"></span>' : ''}${h}</button>`;
+      }).join('');
     }
 
-    function renderJadwalHari(hari, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
-        btnEl.classList.add('active');
+    function pilihHariJadwal_(hari) {
+      hariDipilihAktif = hari;
+      renderTombolHariJadwal_();
+      renderIsiJadwalHari_();
+    }
+
+    function renderIsiJadwalHari_() {
+      const box = document.getElementById('listJadwalHari');
+      if (!box) return;
+      const p = muatProfilTersimpan_();
+
+      if (!p) {
+        box.innerHTML = `
+          <div class="empty-state-box">
+            Tautkan akun siswa terlebih dahulu agar jadwal pelajaran menyesuaikan kelas secara otomatis.
+            <div style="margin-top:12px;">
+              <button type="button" class="btn-primary-full" onclick="bukaModalTautkanAkun()">Tautkan Akun Siswa</button>
+            </div>
+          </div>`;
+        return;
       }
-      const list = DATA_JADWAL_DEMO[hari] || [];
-      document.getElementById('listJadwalHari').innerHTML = list.map(item => `
+
+      if (!dataJadwalAktif) {
+        box.innerHTML = '<div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>';
+        return;
+      }
+
+      if (dataJadwalAktif.sheetAda === false) {
+        box.innerHTML = `
+          <div class="empty-state-box">
+            Lembar <b>Jadwal_Pelajaran</b> belum dibuat di Spreadsheet.<br/>
+            Jalankan fungsi <b>buatTemplateJadwalPelajaran()</b> satu kali di editor Google Apps Script.
+          </div>`;
+        return;
+      }
+
+      const list = (dataJadwalAktif.jadwal && dataJadwalAktif.jadwal[hariDipilihAktif]) || [];
+      if (list.length === 0) {
+        box.innerHTML = `
+          <div class="empty-state-box">
+            Belum ada jadwal pelajaran tercatat untuk <b>Kelas ${escHtml_(p.kelas)}</b> pada hari <b>${escHtml_(hariDipilihAktif)}</b>.
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(item => `
         <div class="list-item-row">
-          <div class="time-chip">${item.jam}</div>
+          <div class="time-chip">${escHtml_(item.jam || '-')}</div>
           <div class="row-main">
-            <div class="row-title">${item.mapel}</div>
-            <div class="row-sub">${item.guru}</div>
+            <div class="row-title">${escHtml_(item.mapel || '-')}</div>
+            <div class="row-sub">${escHtml_(item.guru || 'Guru Pengampu')}</div>
           </div>
         </div>
       `).join('');
     }
 
+    async function muatJadwalKelasDariServer_(paksaSegarkan) {
+      renderTombolHariJadwal_();
+      const p = muatProfilTersimpan_();
+      const btn = document.getElementById('btnRefreshJadwal');
+      if (!p) {
+        dataJadwalAktif = null;
+        renderIsiJadwalHari_();
+        return;
+      }
+
+      const cacheKey = STORAGE_PREFIX_JADWAL + String(p.kelas).toUpperCase();
+      if (!paksaSegarkan) {
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            dataJadwalAktif = JSON.parse(cachedRaw);
+            renderIsiJadwalHari_();
+          }
+        } catch (e) {}
+      }
+
+      if (!dataJadwalAktif) renderIsiJadwalHari_();
+      if (btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_jadwal&kelas=' + encodeURIComponent(p.kelas) + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Status server ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal memuat jadwal.');
+
+        dataJadwalAktif = hasil;
+        try { localStorage.setItem(cacheKey, JSON.stringify(hasil)); } catch (e) {}
+        renderIsiJadwalHari_();
+        if (paksaSegarkan) showToast('Jadwal Kelas ' + p.kelas + ' berhasil diperbarui.');
+      } catch (err) {
+        if (!dataJadwalAktif) {
+          document.getElementById('listJadwalHari').innerHTML =
+            `<div class="empty-state-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${escHtml_(err.message)}</div>`;
+        } else if (paksaSegarkan) {
+          showToast('Gagal menyegarkan jadwal: ' + err.message);
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
     // =========================================================================
-    // MODAL & INFO DETAIL
+    // MODUL 2: REKAP NILAI CBT REAL-TIME (14 MAPEL + KKM + RATA-RATA)
+    // =========================================================================
+    function bukaModalNilaiCBT() {
+      const p = muatProfilTersimpan_();
+      const subEl = document.getElementById('subJudulNilaiCBT');
+      if (subEl) {
+        subEl.textContent = p ? (p.nama + ' • Kelas ' + p.kelas) : 'Tautkan akun untuk melihat nilai';
+      }
+      document.getElementById('modalNilaiCBT').classList.add('open');
+      muatNilaiCBTDariServer_(semesterNilaiAktif, false);
+    }
+
+    function pilihSemesterNilai_(sem, btnEl) {
+      semesterNilaiAktif = sem;
+      document.querySelectorAll('#wadahTabSemester .sem-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      muatNilaiCBTDariServer_(sem, false);
+    }
+
+    function renderKontenNilaiCBT_(paket) {
+      const box = document.getElementById('kontenNilaiCBT');
+      if (!box) return;
+
+      const labelSem = paket.semester === 'UAM' ? 'Ujian Akhir Madrasah' : ('Semester ' + paket.semester);
+      const daftarMapel = Array.isArray(paket.mapel) ? paket.mapel : [];
+
+      let html = `
+        <div class="nilai-hero-box">
+          <div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#a7f3d0;">${escHtml_(labelSem)}</div>
+            <div style="font-size:12px;font-weight:600;color:#ecfdf5;margin-top:3px;">
+              ${paket.terisi > 0 ? (paket.terisi + ' dari ' + paket.totalMapel + ' mapel terisi') : 'Belum ada nilai masuk'}
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#fde68a;margin-top:4px;">
+              Tuntas KKM: ${paket.tuntas || 0} mapel
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:10px;font-weight:700;color:#d1fae5;text-transform:uppercase;">Rata-Rata</div>
+            <div class="nilai-avg-num">${escHtml_(paket.rataRata !== undefined && paket.rataRata !== null ? paket.rataRata : '-')}</div>
+          </div>
+        </div>`;
+
+      if (paket.catatan && paket.terisi === 0) {
+        html += `<div class="empty-state-box" style="margin-bottom:10px;">${escHtml_(paket.catatan)}</div>`;
+      }
+
+      if (daftarMapel.length > 0) {
+        html += daftarMapel.map(m => {
+          let clsSkor = 'score-kosong';
+          let statusKkm = 'Belum ujian';
+          if (m.nilai !== '-' && m.nilai !== '') {
+            const angka = Number(m.nilai);
+            const kkm = Number(m.kkm) || 73;
+            if (!isNaN(angka)) {
+              if (angka >= kkm) {
+                clsSkor = 'score-tuntas';
+                statusKkm = 'Tuntas • KKM ' + kkm;
+              } else {
+                clsSkor = 'score-kurang';
+                statusKkm = 'Di bawah KKM ' + kkm;
+              }
+            } else {
+              statusKkm = 'KKM ' + kkm;
+            }
+          }
+          return `
+            <div class="list-item-row">
+              <div class="row-main">
+                <div class="row-title">${escHtml_(m.nama)}</div>
+                <div class="row-sub">${escHtml_(statusKkm)}</div>
+              </div>
+              <div class="nilai-score-pill ${clsSkor}">${escHtml_(m.nilai || '-')}</div>
+            </div>`;
+        }).join('');
+      }
+
+      box.innerHTML = html;
+    }
+
+    async function muatNilaiCBTDariServer_(sem, paksaSegarkan) {
+      const box = document.getElementById('kontenNilaiCBT');
+      const btn = document.getElementById('btnRefreshNilai');
+      const p = muatProfilTersimpan_();
+
+      if (!p) {
+        box.innerHTML = `
+          <div class="empty-state-box">
+            Akun siswa belum ditautkan. Tautkan NISN dan Password Kartu Ujian untuk menarik rekap nilai CBT secara aman.
+            <div style="margin-top:12px;">
+              <button type="button" class="btn-primary-full" onclick="tutupModal('modalNilaiCBT');bukaModalTautkanAkun();">Tautkan Akun Sekarang</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const cacheKey = STORAGE_PREFIX_NILAI + p.nisn + '_' + sem;
+      let adaCache = false;
+      if (!paksaSegarkan) {
+        try {
+          const cachedRaw = localStorage.getItem(cacheKey);
+          if (cachedRaw) {
+            renderKontenNilaiCBT_(JSON.parse(cachedRaw));
+            adaCache = true;
+          }
+        } catch (e) {}
+      }
+
+      if (!adaCache) {
+        box.innerHTML = '<div class="skeleton-row" style="height:82px;"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>';
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_nilai&nisn=' + encodeURIComponent(p.nisn)
+          + '&pass=' + encodeURIComponent(p.passSync || '')
+          + '&sem=' + encodeURIComponent(sem)
+          + (paksaSegarkan ? '&refresh=1' : '');
+
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Status server ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'Gagal menarik rekap nilai CBT.');
+        }
+
+        try { localStorage.setItem(cacheKey, JSON.stringify(hasil.data)); } catch (e) {}
+        if (semesterNilaiAktif === sem) {
+          renderKontenNilaiCBT_(hasil.data);
+        }
+        if (paksaSegarkan) showToast('Rekap nilai CBT berhasil diperbarui.');
+      } catch (err) {
+        if (!adaCache) {
+          box.innerHTML = `<div class="empty-state-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${escHtml_(err.message)}</div>`;
+        } else if (paksaSegarkan) {
+          showToast('Gagal menyegarkan nilai: ' + err.message);
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
+    // =========================================================================
+    // MODAL LAINNYA (NOTIFIKASI, IZIN, INFO DETAIL)
     // =========================================================================
     function tutupModal(id) {
       const el = document.getElementById(id);
@@ -2172,34 +2422,24 @@
       const judul = document.getElementById('judulInfoRingkas');
       const isi = document.getElementById('isiInfoRingkas');
 
-      if (tipe === 'nilai') {
-        judul.textContent = 'Capaian Nilai Ujian';
-        isi.innerHTML = `
-          <p style="margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.55;">
-            Buka Portal Hasil Ujian untuk melihat rekap nilai seluruh mata pelajaran serta peringkat kelas.
-          </p>
-          <button type="button" class="btn-primary-full" onclick="bukaLinkKonfig('hasil')">Buka Portal Hasil Ujian Lengkap</button>
-        `;
-      } else if (tipe === 'tabungan') {
+      if (tipe === 'tabungan') {
         judul.textContent = 'Tabungan Siswa';
         isi.innerHTML = `
           <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
             Saldo dan riwayat mutasi tabungan akan tampil otomatis setelah sheet tabungan disambungkan ke API Portal.
-          </p>
-        `;
+          </p>`;
       } else {
         judul.textContent = 'Catatan Kedisiplinan';
         isi.innerHTML = `
           <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
             Catatan poin kedisiplinan siswa akan tersinkronisasi otomatis dari Guru BK / Wali Kelas.
-          </p>
-        `;
+          </p>`;
       }
       document.getElementById('modalInfoRingkas').classList.add('open');
     }
 
     // =========================================================================
-    // SINKRONISASI REAL-TIME DENGAN SHEET "peserta" (TERMASUK FOTO KOLOM G)
+    // SINKRONISASI PROFIL SISWA (SHEET PESERTA + FOTO KOLOM G)
     // =========================================================================
     function muatProfilTersimpan_() {
       try {
@@ -2264,12 +2504,11 @@
       document.getElementById('modalTautkan').classList.add('open');
     }
 
-    async function panggilApiProfilSiswa_(nisn, pass) {
-      const base = String(CONFIG_PORTAL.URL_WEBAPP_CBT || '').trim();
-      if (!base || base.includes('GANTI_')) {
-        throw new Error('URL_WEBAPP_CBT di CONFIG_PORTAL belum diisi alamat /exec Apps Script.');
-      }
-      const url = base + '?api=portal_siswa&nisn=' + encodeURIComponent(nisn) + '&pass=' + encodeURIComponent(pass);
+    async function panggilApiProfilSiswa_(nisn, pass, forceRefresh) {
+      const base = pastikanUrlApi_();
+      const url = base + '?api=portal_siswa&nisn=' + encodeURIComponent(nisn)
+        + '&pass=' + encodeURIComponent(pass)
+        + (forceRefresh ? '&refresh=1' : '');
       const res = await fetch(url, { method: 'GET', cache: 'no-store' });
       if (!res.ok) throw new Error('Server mengembalikan status ' + res.status);
       return await res.json();
@@ -2287,7 +2526,7 @@
       btn.textContent = 'Menghubungkan ke Database...';
 
       try {
-        const hasil = await panggilApiProfilSiswa_(nisn, pass);
+        const hasil = await panggilApiProfilSiswa_(nisn, pass, false);
         if (!hasil || !hasil.success || !hasil.data) {
           throw new Error((hasil && hasil.message) || 'NISN atau Password tidak cocok.');
         }
@@ -2302,10 +2541,10 @@
           lastSync: Date.now()
         };
 
+        dataJadwalAktif = null;
         localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(profilBaru));
         terapkanProfilUI_();
 
-        // Jembatan notifikasi FCM bila dibuka di APK Kotlin mendatang
         if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function') {
           try { window.AndroidApp.daftarNotifikasi(profilBaru.nisn, profilBaru.kelas); } catch (err) {}
         }
@@ -2331,7 +2570,7 @@
       if (!senyap && btn) { btn.disabled = true; btn.textContent = 'Menyinkronkan...'; }
 
       try {
-        const hasil = await panggilApiProfilSiswa_(p.nisn, p.passSync);
+        const hasil = await panggilApiProfilSiswa_(p.nisn, p.passSync, !senyap);
         if (hasil && hasil.success && hasil.data) {
           const update = Object.assign({}, p, {
             nama: hasil.data.nama,
@@ -2354,6 +2593,7 @@
     }
 
     function lepasTautanAkun_() {
+      dataJadwalAktif = null;
       localStorage.removeItem(STORAGE_KEY_PROFIL);
       terapkanProfilUI_();
       bukaModalTautkanAkun();
@@ -2413,15 +2653,8 @@
       }
     }
 
-    function hapusPinOp() {
-      pinOpBuffer = pinOpBuffer.slice(0, -1);
-      renderPinDotsOp('');
-    }
-
-    function resetPinOp() {
-      pinOpBuffer = '';
-      renderPinDotsOp('');
-    }
+    function hapusPinOp() { pinOpBuffer = pinOpBuffer.slice(0, -1); renderPinDotsOp(''); }
+    function resetPinOp() { pinOpBuffer = ''; renderPinDotsOp(''); }
 
     function tampilkanIsiVaultOp() {
       document.getElementById('judulModalOp').textContent = 'Folder Operator Madrasah';
@@ -2457,9 +2690,10 @@
       showToast('Folder Operator berhasil dikunci kembali.');
     }
 
-    // Inisialisasi Awal + Sinkron Senyap di Latar Belakang Jika Sudah Tertaut
+    // Inisialisasi Awal
+    updateBulanKehadiran_();
     terapkanProfilUI_();
-    initJadwal();
+    renderTombolHariJadwal_();
     if (muatProfilTersimpan_()) {
       setTimeout(() => segarkanDataDariServer_(true), 1200);
     }
