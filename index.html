@@ -1993,7 +1993,7 @@
     const CONFIG_PORTAL = {
       PIN_OPERATOR: '160188',
       // 👇 TEMPEL URL WEB APP APPS SCRIPT (.../exec) DI BARIS INI 👇
-      URL_WEBAPP_CBT: 'GANTI_DENGAN_URL_EXEC_CBT',
+      URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
       LINK_CBT_UJIAN: 'https://mtsittifaq.blogspot.com/2026/03/cad.html',
       LINK_TRYOUT: 'https://mtsittifaq.blogspot.com/p/portal-tryout.html',
       LINK_HASIL: 'https://mtsittifaq.blogspot.com/p/hasil-ujian.html'
@@ -2265,7 +2265,7 @@
     async function panggilApiProfilSiswa_(nisn, pass) {
       const base = String(CONFIG_PORTAL.URL_WEBAPP_CBT || '').trim();
       if (!base || base.includes('GANTI_')) {
-        throw new Error('https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec');
+        throw new Error('URL_WEBAPP_CBT di CONFIG_PORTAL belum diisi alamat /exec Apps Script.');
       }
       const url = base + '?api=portal_siswa&nisn=' + encodeURIComponent(nisn) + '&pass=' + encodeURIComponent(pass);
       const res = await fetch(url, { method: 'GET', cache: 'no-store' });
