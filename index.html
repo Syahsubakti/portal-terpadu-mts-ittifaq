@@ -34,7 +34,7 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       /* Penyeimbang optik logo (mengatasi ruang transparan bawaan file PNG) */
       --logo-geser-x: 0px;
-      --logo-geser-y: -2px;
+      --logo-geser-y: 0px;
       --logo-skala: 1.04;
     }
 
@@ -1813,23 +1813,23 @@
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title-bar">
-        <h3>Pengumuman &amp; Tugas</h3>
-        <button type="button" class="btn-close-x" onclick="tutupModal('modalNotifikasi')">&times;</button>
-      </div>
-      <div class="list-item-row" style="background:#ecfdf5;border-color:#bbf7d0;">
-        <div class="row-main">
-          <div class="row-title">Tugas IPA — Bab Sistem Pencernaan</div>
-          <div class="row-sub">Batas waktu: Senin, 14 Desember 2026 • 23:59 WIB</div>
+        <div>
+          <h3 style="margin:0;">Pengumuman &amp; Tugas</h3>
+          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;" id="subJudulInfo">Informasi resmi MTs Ittifaq</div>
         </div>
-        <span class="status-tag tag-lunas">Baru</span>
-      </div>
-      <div class="list-item-row">
-        <div class="row-main">
-          <div class="row-title">Jadwal Ujian Susulan Semester Ganjil</div>
-          <div class="row-sub">Peserta yang belum mengikuti ujian utama harap melapor ke ruang panitia.</div>
+        <div class="head-right-group">
+          <button type="button" class="btn-refresh-mini" id="btnRefreshInfo" onclick="muatInfoDariServer_(true, false)">&#8635; Segarkan</button>
+          <button type="button" class="btn-close-x" onclick="tutupModal('modalNotifikasi')">&times;</button>
         </div>
-        <span class="status-tag tag-info">Info</span>
       </div>
+
+      <div class="sem-tabs" id="wadahFilterInfo">
+        <button type="button" class="sem-tab-btn active" onclick="pilihFilterInfo_('SEMUA', this)">Semua</button>
+        <button type="button" class="sem-tab-btn" onclick="pilihFilterInfo_('TUGAS', this)">Tugas</button>
+        <button type="button" class="sem-tab-btn" onclick="pilihFilterInfo_('PENGUMUMAN', this)">Info</button>
+      </div>
+
+      <div id="kontenNotifikasi"></div>
     </div>
   </div>
 
@@ -2398,10 +2398,123 @@
       if (el) el.classList.remove('open');
     }
 
+    const STORAGE_KEY_INFO = 'mti_portal_info_v1';
+    const STORAGE_KEY_INFO_READ = 'mti_portal_info_read_v1';
+    let dataInfoAktif = null;
+    let filterInfoAktif = 'SEMUA';
+
     function bukaModalNotifikasi() {
-      const dot = document.getElementById('dotNotifHeader');
-      if (dot) dot.style.display = 'none';
+      const p = muatProfilTersimpan_();
+      const sub = document.getElementById('subJudulInfo');
+      if (sub) sub.textContent = p ? ('Target: Semua & Kelas ' + p.kelas) : 'Informasi umum madrasah';
       document.getElementById('modalNotifikasi').classList.add('open');
+      muatInfoDariServer_(false, false);
+    }
+
+    function pilihFilterInfo_(kat, btnEl) {
+      filterInfoAktif = kat;
+      document.querySelectorAll('#wadahFilterInfo .sem-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderKontenInfo_();
+    }
+
+    function perbaruiTitikNotif_(latestId, tandaiDibaca) {
+      const dot = document.getElementById('dotNotifHeader');
+      if (!dot) return;
+      if (tandaiDibaca && latestId) {
+        try { localStorage.setItem(STORAGE_KEY_INFO_READ, latestId); } catch (e) {}
+        dot.style.display = 'none';
+        return;
+      }
+      const sudahBaca = localStorage.getItem(STORAGE_KEY_INFO_READ) || '';
+      dot.style.display = (latestId && latestId !== sudahBaca) ? 'block' : 'none';
+    }
+
+    function renderKontenInfo_() {
+      const box = document.getElementById('kontenNotifikasi');
+      if (!box) return;
+      if (!dataInfoAktif) {
+        box.innerHTML = '<div class="skeleton-row"></div><div class="skeleton-row"></div>';
+        return;
+      }
+      if (dataInfoAktif.sheetAda === false) {
+        box.innerHTML = '<div class="empty-state-box">Sheet <b>Pengumuman_Tugas</b> belum dibuat. Jalankan <b>buatTemplatePengumumanTugas()</b> di Apps Script.</div>';
+        return;
+      }
+      const list = (dataInfoAktif.items || []).filter(item => {
+        if (filterInfoAktif === 'SEMUA') return true;
+        if (filterInfoAktif === 'TUGAS') return item.kategori === 'TUGAS';
+        return item.kategori !== 'TUGAS';
+      });
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-state-box">Belum ada pengumuman atau tugas pada kategori ini.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(item => {
+        const isTugas = item.kategori === 'TUGAS';
+        const isPenting = item.kategori === 'PENTING';
+        const tagCls = isPenting ? 'tag-belum' : (isTugas ? 'tag-lunas' : 'tag-info');
+        const bgStyle = isPenting ? 'background:#fef2f2;border-color:#fecaca;' : (isTugas ? 'background:#ecfdf5;border-color:#bbf7d0;' : '');
+        const tombolLink = (item.link && /^https?:\/\//i.test(item.link))
+          ? `<div style="margin-top:7px;"><a href="${escHtml_(item.link)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;border-radius:9px;background:#047857;color:#fff;font-size:11px;font-weight:800;text-decoration:none;">Buka Lampiran &rsaquo;</a></div>`
+          : '';
+        return `
+          <div class="list-item-row" style="align-items:flex-start;${bgStyle}">
+            <div class="row-main">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+                <span class="status-tag ${tagCls}">${escHtml_(item.kategori)}</span>
+                <span style="font-size:10.5px;font-weight:700;color:#64748b;">${escHtml_(item.tanggal)}</span>
+              </div>
+              <div class="row-title">${escHtml_(item.judul)}</div>
+              <div class="row-sub" style="line-height:1.45;margin-top:3px;">${escHtml_(item.isi)}</div>
+              ${tombolLink}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function muatInfoDariServer_(paksaSegarkan, senyap) {
+      const btn = document.getElementById('btnRefreshInfo');
+      const p = muatProfilTersimpan_();
+      const kelas = p ? p.kelas : '';
+      const cacheKey = STORAGE_KEY_INFO + '_' + (kelas || 'UMUM');
+
+      if (!paksaSegarkan && !dataInfoAktif) {
+        try {
+          const raw = localStorage.getItem(cacheKey);
+          if (raw) dataInfoAktif = JSON.parse(raw);
+        } catch (e) {}
+      }
+      if (!senyap) {
+        renderKontenInfo_();
+        if (btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+      }
+
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_info&kelas=' + encodeURIComponent(kelas) + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Status server ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal memuat informasi.');
+
+        dataInfoAktif = hasil;
+        try { localStorage.setItem(cacheKey, JSON.stringify(hasil)); } catch (e) {}
+        perbaruiTitikNotif_(hasil.latestId || '', !senyap);
+
+        if (!senyap) {
+          renderKontenInfo_();
+          if (paksaSegarkan) showToast('Pengumuman & tugas berhasil diperbarui.');
+        }
+      } catch (err) {
+        if (!senyap && !dataInfoAktif) {
+          document.getElementById('kontenNotifikasi').innerHTML =
+            `<div class="empty-state-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${escHtml_(err.message)}</div>`;
+        }
+      } finally {
+        if (!senyap && btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
     }
 
     function bukaModalIzin() {
@@ -2694,6 +2807,8 @@
     updateBulanKehadiran_();
     terapkanProfilUI_();
     renderTombolHariJadwal_();
+    perbaruiTitikNotif_('', false);
+    setTimeout(() => muatInfoDariServer_(false, true), 1500);
     if (muatProfilTersimpan_()) {
       setTimeout(() => segarkanDataDariServer_(true), 1200);
     }
