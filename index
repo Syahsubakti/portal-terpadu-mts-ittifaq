@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#065f46" />
+  <title>Portal Siswa Terpadu - MTs ITTIFAQ PINGGIR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #e5ece9;
+      --bg-app: #f4f7f6;
+      --card-bg: #ffffff;
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold-400: #fbbf24;
+      --gold-300: #fcd34d;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --danger: #dc2626;
+      --violet: #6d28d9;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-outer);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--slate-900);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Frame Mobile-First agar tetap proporsional di HP maupun Laptop */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      box-shadow: 0 0 40px rgba(2, 44, 34, 0.12);
+      padding-bottom: calc(88px + var(--safe-bottom));
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       1. HEADER HIJAU ZAMRUD + SILUET MASJID ELEGAN
+       ============================================================ */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(135deg, #065f46 0%, #047857 46%, #15803d 100%);
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 68px;
+      color: #ffffff;
+      overflow: hidden;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    /* Cahaya atmosfer lembut di belakang kubah masjid */
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      right: -24px;
+      top: -18px;
+      width: 240px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.34) 0%, rgba(74, 222, 128, 0.16) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .mosque-bg {
+      position: absolute;
+      right: -8px;
+      bottom: -4px;
+      width: 235px;
+      height: 140px;
+      pointer-events: none;
+      opacity: 0.92;
+      z-index: 1;
+    }
+
+    .header-top-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .school-logo-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.26);
+    }
+
+    .school-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .school-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .school-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(2, 44, 34, 0.35);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .school-addr {
+      margin: 3px 0 0;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(236, 253, 245, 0.92);
+      text-shadow: 0 1px 4px rgba(2, 44, 34, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .glass-circle-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+      box-shadow: 0 4px 12px rgba(2, 44, 34, 0.18);
+    }
+
+    .glass-circle-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .notif-badge-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    }
+
+    /* ============================================================
+       2. KONTEN UTAMA & KARTU PROFIL BERTUMPUK
+       ============================================================ */
+    .main-container {
+      position: relative;
+      z-index: 3;
+      padding: 0 14px;
+      margin-top: -42px;
+    }
+
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(115deg, #ffffff 0%, #ffffff 68%, #effcf5 100%);
+      border-radius: 22px;
+      padding: 15px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 30px -10px rgba(6, 78, 59, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
+      padding: 2.5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.14);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-greet {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      margin: 2px 0 3px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .profile-meta-icon {
+      color: var(--emerald-600);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      color: #047857;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .role-pill:active {
+      transform: scale(0.94);
+      background: #bbf7d0;
+    }
+
+    /* ============================================================
+       3. TIGA KARTU RINGKASAN (TUNGGAKAN, PELANGGARAN, TABUNGAN)
+       ============================================================ */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 13px 8px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(226, 232, 240, 0.65);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .summary-card:active { transform: scale(0.96); }
+
+    .summary-card.s-red {
+      box-shadow: 0 10px 22px -12px rgba(220, 38, 38, 0.25), 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .summary-card.s-amber {
+      box-shadow: 0 10px 22px -12px rgba(217, 119, 6, 0.22), 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .summary-card.s-violet {
+      box-shadow: 0 10px 22px -12px rgba(109, 40, 217, 0.25), 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .summary-icon-box {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.2;
+    }
+
+    .summary-val {
+      margin-top: 3px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .val-danger { color: var(--danger); }
+    .val-violet { color: var(--violet); }
+    .val-emerald { color: var(--emerald-700); }
+
+    /* ============================================================
+       4. KARTU MEMANJANG KHUSUS: PORTAL UJIAN CBT (DI ATAS MENU)
+       ============================================================ */
+    .cbt-hero-banner {
+      position: relative;
+      overflow: hidden;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 22px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(128deg, #022c22 0%, #065f46 52%, #059669 100%);
+      border: 1.5px solid rgba(252, 211, 77, 0.6);
+      box-shadow:
+        0 14px 28px -10px rgba(4, 120, 87, 0.45),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .cbt-hero-banner:active {
+      transform: scale(0.98);
+    }
+
+    /* Kilau kaca halus menyapu secara berkala */
+    .cbt-hero-banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.26), transparent);
+      transform: skewX(-22deg);
+      animation: cbtSheen 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes cbtSheen {
+      0% { left: -120%; }
+      32%, 100% { left: 165%; }
+    }
+
+    .cbt-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cbt-3d-badge {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow:
+        0 8px 18px -4px rgba(245, 158, 11, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(120, 53, 15, 0.35);
+      overflow: hidden;
+    }
+
+    .cbt-3d-badge::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 44px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .cbt-text-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cbt-live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(252, 211, 77, 0.48);
+      color: #fde68a;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cbt-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .cbt-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .cbt-desc {
+      margin: 2px 0 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(209, 250, 229, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cbt-go-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    /* ============================================================
+       5. KARTU GRID MENU 4x2 DENGAN IKON 3D GLOSSY SQUIRCLE MODERN
+       ============================================================ */
+    .menu-card {
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 10px 16px;
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .menu-grid-4x2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 6px;
+    }
+
+    .menu-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Wadah Squircle 3D Mengilap (Glossy Clay / Glass) */
+    .squircle-3d {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    .menu-tile:active .squircle-3d {
+      transform: scale(0.9);
+    }
+
+    /* Efek pantulan kaca lengkung di puncak kiri atas (khas ikon 3D modern) */
+    .squircle-3d::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -8px;
+      width: 54px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 70%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Pantulan rim cahaya lembut di bagian bawah dalam */
+    .squircle-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 19px;
+      box-shadow:
+        inset 0 2.5px 3px rgba(255, 255, 255, 0.58),
+        inset 0 -5px 8px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .squircle-3d svg {
+      position: relative;
+      z-index: 2;
+      width: 31px;
+      height: 31px;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
+    }
+
+    /* 8 Palet Gradien 3D Persis Referensi */
+    .sq-blue {
+      background: linear-gradient(155deg, #60a5fa 0%, #3b82f6 48%, #1d4ed8 100%);
+      box-shadow: 0 11px 18px -6px rgba(37, 99, 235, 0.52);
+    }
+    .sq-green {
+      background: linear-gradient(155deg, #4ade80 0%, #22c55e 48%, #047857 100%);
+      box-shadow: 0 11px 18px -6px rgba(16, 185, 129, 0.52);
+    }
+    .sq-orange {
+      background: linear-gradient(155deg, #fdba74 0%, #fb923c 45%, #ea580c 100%);
+      box-shadow: 0 11px 18px -6px rgba(234, 88, 12, 0.5);
+    }
+    .sq-amber {
+      background: linear-gradient(155deg, #fde047 0%, #fb923c 55%, #d97706 100%);
+      box-shadow: 0 11px 18px -6px rgba(217, 119, 6, 0.5);
+    }
+    .sq-purple {
+      background: linear-gradient(155deg, #c084fc 0%, #9333ea 52%, #6d28d9 100%);
+      box-shadow: 0 11px 18px -6px rgba(124, 58, 237, 0.52);
+    }
+    .sq-pink {
+      background: linear-gradient(155deg, #f9a8d4 0%, #ec4899 52%, #be185d 100%);
+      box-shadow: 0 11px 18px -6px rgba(219, 39, 119, 0.5);
+    }
+    .sq-teal {
+      background: linear-gradient(155deg, #5eead4 0%, #14b8a6 50%, #0f766e 100%);
+      box-shadow: 0 11px 18px -6px rgba(13, 148, 136, 0.52);
+    }
+    .sq-slate {
+      background: linear-gradient(155deg, #94a3b8 0%, #64748b 50%, #334155 100%);
+      box-shadow: 0 11px 18px -6px rgba(71, 85, 105, 0.48);
+    }
+
+    .menu-label {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    /* ============================================================
+       6. KARTU REKAP KEHADIRAN BULANAN
+       ============================================================ */
+    .attendance-card {
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 14px 15px;
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .att-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .att-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .att-badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .att-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .att-month {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .btn-detail-pill {
+      border: none;
+      background: #ecfdf5;
+      color: #047857;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-detail-pill:active { background: #d1fae5; }
+
+    .att-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .att-box {
+      border-radius: 16px;
+      padding: 12px 6px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .att-box.b-hadir { background: #f0fdf4; border: 1px solid #dcfce7; }
+    .att-box.b-izin  { background: #fffbeb; border: 1px solid #fef3c7; }
+    .att-box.b-sakit { background: #fff1f2; border: 1px solid #ffe4e6; }
+    .att-box.b-alpha { background: #f8fafc; border: 1px solid #e2e8f0; }
+
+    .att-orb {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+      overflow: hidden;
+    }
+    .att-orb::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -4px;
+      width: 28px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+    }
+    .orb-hadir {
+      background: linear-gradient(145deg, #34d399, #059669);
+      box-shadow: 0 6px 12px -4px rgba(16, 185, 129, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
+    }
+    .orb-izin {
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      box-shadow: 0 6px 12px -4px rgba(245, 158, 11, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
+    }
+    .orb-sakit {
+      background: linear-gradient(145deg, #fb7185, #e11d48);
+      box-shadow: 0 6px 12px -4px rgba(225, 29, 72, 0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
+    }
+    .orb-alpha {
+      background: linear-gradient(145deg, #94a3b8, #475569);
+      box-shadow: 0 6px 12px -4px rgba(100, 116, 139, 0.5), inset 0 -2px 4px rgba(0,0,0,0.18);
+    }
+
+    .att-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+    .att-num {
+      margin-top: 2px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       7. SUB-HALAMAN TAB (JADWAL, TUNGGAKAN, RIWAYAT, LAINNYA)
+       ============================================================ */
+    .tab-view { display: none; animation: fadeSlide 0.26s ease-out; }
+    .tab-view.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .day-pill.active {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.45);
+    }
+
+    .list-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      margin-bottom: 8px;
+    }
+    .list-item-row:last-child { margin-bottom: 0; }
+
+    .time-chip {
+      padding: 6px 10px;
+      border-radius: 11px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { font-size: 13.5px; font-weight: 800; color: var(--slate-900); }
+    .row-sub { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 2px; }
+
+    .status-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tag-lunas { background: #dcfce7; color: #047857; }
+    .tag-belum { background: #fee2e2; color: #dc2626; }
+    .tag-info  { background: #e0f2fe; color: #0369a1; }
+
+    /* Kartu Menu Tambahan di Tab Lainnya */
+    .more-list-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .more-list-btn:active { transform: scale(0.98); }
+    .more-list-btn.operator-special {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       8. NAVIGASI BAWAH MENGAMBANG (FLOATING BOTTOM NAV)
+       ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 7px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--slate-500);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:active { transform: scale(0.92); }
+
+    .nav-btn.active {
+      background: #dcfce7;
+      color: #047857;
+      font-weight: 800;
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* ============================================================
+       9. MODAL BOTTOM SHEET & KEYPAD PIN OPERATOR
+       ============================================================ */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 24, 18, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86dvh;
+      background: #ffffff;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 12px 18px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.25);
+      animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-panel.dark-vault {
+      background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
+      color: #ffffff;
+      border-top: 2px solid rgba(251, 191, 36, 0.55);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 0 auto 14px;
+    }
+    .dark-vault .sheet-handle { background: rgba(251, 191, 36, 0.45); }
+
+    .sheet-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sheet-title-bar h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .btn-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dark-vault .btn-close-x {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .form-field { margin-bottom: 12px; }
+    .form-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-900);
+      outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--emerald-600);
+      background: #ffffff;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -6px rgba(4, 120, 87, 0.45);
+    }
+
+    /* Keypad PIN Operator */
+    .pin-dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(252, 211, 77, 0.55);
+      background: rgba(2, 44, 34, 0.6);
+      transition: all 0.15s ease;
+    }
+    .pin-dot.filled {
+      background: #fbbf24;
+      border-color: #fde68a;
+      transform: scale(1.18);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+    }
+    .pin-dot.err { background: #f43f5e; border-color: #fda4af; }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 290px;
+      margin: 0 auto;
+    }
+    .kp-btn {
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .kp-btn:active { background: #fbbf24; color: #022c22; transform: scale(0.93); }
+    .kp-btn.kp-sub { font-size: 14px; color: #fcd34d; }
+
+    .op-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 8px;
+      margin-top: 8px;
+    }
+    .op-app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ecfdf5;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .op-app-item:active { transform: scale(0.94); }
+
+    /* Toast mengambang */
+    .toast-bar {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 120;
+      max-width: 90vw;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #022c22;
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ================= 1. HEADER HIJAU ZAMRUD + MASJID ================= -->
+    <header class="hero-header">
+      <!-- Ilustrasi Siluet Masjid Berlapis (Halus & Tajam) -->
+      <svg class="mosque-bg" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="mDomeMain" x1="130" y1="22" x2="130" y2="145" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f0fdf4" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#bbf7d0" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="mDomeGreen" x1="140" y1="18" x2="140" y2="85" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#059669" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="mGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <!-- Menara Kiri & Kanan -->
+        <rect x="64" y="54" width="14" height="96" rx="3" fill="url(#mDomeMain)" opacity="0.72"/>
+        <path d="M62 56 C62 42, 80 42, 80 56 Z" fill="url(#mDomeGreen)"/>
+        <rect x="70" y="34" width="2" height="10" fill="url(#mGold)"/>
+        <rect x="208" y="48" width="15" height="102" rx="3" fill="url(#mDomeMain)" opacity="0.78"/>
+        <path d="M206 50 C206 35, 225 35, 225 50 Z" fill="url(#mDomeGreen)"/>
+        <rect x="214.5" y="27" width="2" height="10" fill="url(#mGold)"/>
+        <!-- Kubah Utama -->
+        <path d="M102 82 C102 44, 182 44, 182 82 Z" fill="url(#mDomeGreen)"/>
+        <rect x="141" y="26" width="2.4" height="19" fill="url(#mGold)"/>
+        <circle cx="142.2" cy="24" r="3" fill="url(#mGold)"/>
+        <!-- Kubah Pendamping -->
+        <path d="M84 94 C84 74, 118 74, 118 94 Z" fill="url(#mDomeGreen)" opacity="0.9"/>
+        <path d="M168 94 C168 74, 202 74, 202 94 Z" fill="url(#mDomeGreen)" opacity="0.9"/>
+        <!-- Badan Masjid -->
+        <rect x="76" y="82" width="134" height="68" rx="6" fill="url(#mDomeMain)"/>
+        <!-- Lengkungan Pintu & Jendela Cahaya Emas -->
+        <path d="M128 150 V116 C128 106, 156 106, 156 116 V150 Z" fill="url(#mGold)" opacity="0.78"/>
+        <path d="M96 150 V124 C96 117, 112 117, 112 124 V150 Z" fill="#065f46" opacity="0.45"/>
+        <path d="M172 150 V124 C172 117, 188 117, 188 124 V150 Z" fill="#065f46" opacity="0.45"/>
+        <circle cx="104" cy="100" r="4" fill="#047857" opacity="0.4"/>
+        <circle cx="180" cy="100" r="4" fill="#047857" opacity="0.4"/>
+        <!-- Awan / Dedauan Halus di Kanan Bawah -->
+        <circle cx="242" cy="138" r="24" fill="#16a34a" opacity="0.48"/>
+        <circle cx="218" cy="144" r="18" fill="#22c55e" opacity="0.4"/>
+        <circle cx="52" cy="142" r="20" fill="#15803d" opacity="0.38"/>
+      </svg>
+
+      <div class="header-top-row">
+        <div class="school-brand">
+          <div class="school-logo-ring">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2iRfbI1K4XoLTSgJQCwUoPOM6eyZt1bwlxaH8_cRdPkQwbwkAaNuLtHCu_x9XlLo74TWJFgdkI5UGCUism5Hlzz_8r2FQX_BlHKzrSFqg-d7IeAEqAfySrBP48210mOBNCT7fh1iu6mMqXMYTUyikTP_Az91bmQxtRbVP-NEnd8FjN8rfyZSPFUjcHzk2/s3000/1000113304.png" alt="Logo MTs Ittifaq" />
+          </div>
+          <div class="school-info">
+            <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
+            <p class="school-addr">Jl. Gajah Mada KM 11, Kec. Pinggir<br/>Kab. Bengkalis, Riau</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="glass-circle-btn" onclick="bukaModalNotifikasi()" aria-label="Notifikasi">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.75a.75.75 0 01.75.75v.68A6.75 6.75 0 0118.75 11v3.78l1.28 2.13A1.25 1.25 0 0118.96 18.75H5.04a1.25 1.25 0 01-1.07-1.84l1.28-2.13V11a6.75 6.75 0 016-6.82V3.5a.75.75 0 01.75-.75z" opacity="0.92"/>
+              <path d="M9.5 19.75a2.5 2.5 0 005 0h-5z" opacity="0.72"/>
+            </svg>
+            <span class="notif-badge-dot" id="dotNotifHeader"></span>
+          </button>
+          <button type="button" class="glass-circle-btn" onclick="bukaModalTautkanAkun()" aria-label="Profil & Tautan Perangkat">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8.2" r="4" opacity="0.95"/>
+              <path d="M4.6 19.5c.8-3.4 3.7-5.5 7.4-5.5s6.6 2.1 7.4 5.5a1 1 0 01-.97 1.25H5.57a1 1 0 01-.97-1.25z" opacity="0.82"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="main-container">
+
+      <!-- 2. KARTU PROFIL SISWA (TAMPIL DI SEMUA TAB) -->
+      <section class="profile-card">
+        <div class="avatar-wrap">
+          <div class="avatar-inner" id="avatarSiswa">SA</div>
+        </div>
+        <div class="profile-text">
+          <div class="profile-greet">Assalamu'alaikum,</div>
+          <div class="profile-name" id="namaSiswaUI">Siti Aisyah Rahma</div>
+          <div class="profile-meta">
+            <span class="profile-meta-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="9" cy="8" r="3.5"/>
+                <path d="M2.5 19c.6-2.8 3-4.5 6.5-4.5s5.9 1.7 6.5 4.5H2.5z"/>
+                <circle cx="17" cy="9.5" r="2.5" opacity="0.65"/>
+                <path d="M16.5 14.8c2.2.3 4 1.6 4.5 4.2h-3.8c-.2-1.6-.9-3-1.9-3.9.4-.2.8-.3 1.2-.3z" opacity="0.65"/>
+              </svg>
+            </span>
+            <span id="metaSiswaUI">VIII-A &nbsp;|&nbsp; NISN: 0123456789</span>
+          </div>
+        </div>
+        <button type="button" class="role-pill" onclick="bukaModalTautkanAkun()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L1 8.5l11 5.5 9-4.5V16h2V8.5L12 3z"/>
+            <path d="M5 12.2V16c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-3.8l-7 3.5-7-3.5z" opacity="0.82"/>
+          </svg>
+          <span id="labelPeranUI">Siswa</span>
+        </button>
+      </section>
+
+      <!-- ========================================================
+           TAB 1: BERANDA UTAMA
+           ======================================================== -->
+      <div id="view-beranda" class="tab-view active">
+
+        <!-- 3. TIGA KARTU RINGKASAN (IKON 3D DUOTONE MODERN) -->
+        <section class="summary-grid">
+          <div class="summary-card s-red" onclick="pindahTab('tunggakan')">
+            <div class="summary-icon-box">
+              <!-- Ikon 3D Tagihan Merah -->
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <defs>
+                  <linearGradient id="gSumRed" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f87171"/>
+                    <stop offset="50%" stop-color="#ef4444"/>
+                    <stop offset="100%" stop-color="#b91c1c"/>
+                  </linearGradient>
+                </defs>
+                <rect x="8" y="4" width="20" height="28" rx="4.5" fill="url(#gSumRed)"/>
+                <path d="M21 4L28 11H23.5C22.1 11 21 9.9 21 8.5V4Z" fill="#fecaca"/>
+                <rect x="12" y="10" width="6" height="2.4" rx="1.2" fill="#ffffff" opacity="0.75"/>
+                <path d="M18 15v10m-3-7.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2-3 .8-3 2 1.3 2 3 2 3-.8 3-2" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="summary-label">Tunggakan</div>
+            <div class="summary-val val-danger" id="valTunggakan">Rp 100.000</div>
+          </div>
+
+          <div class="summary-card s-amber" onclick="bukaSheetInfo('pelanggaran')">
+            <div class="summary-icon-box">
+              <!-- Ikon 3D Peringatan Poin -->
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <defs>
+                  <linearGradient id="gSumWarn" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fb7185"/>
+                    <stop offset="48%" stop-color="#dc2626"/>
+                    <stop offset="100%" stop-color="#991b1b"/>
+                  </linearGradient>
+                </defs>
+                <path d="M15.4 6.5c1.15-2 4.05-2 5.2 0l11.2 19.4c1.15 2-.29 4.5-2.6 4.5H6.8c-2.31 0-3.75-2.5-2.6-4.5L15.4 6.5z" fill="url(#gSumWarn)"/>
+                <path d="M18 12.5v8.2" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="18" cy="25.2" r="1.8" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div class="summary-label">Pelanggaran</div>
+            <div class="summary-val val-danger" id="valPelanggaran">15 Poin</div>
+          </div>
+
+          <div class="summary-card s-violet" onclick="bukaSheetInfo('tabungan')">
+            <div class="summary-icon-box">
+              <!-- Ikon 3D Celengan Tabungan -->
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <defs>
+                  <linearGradient id="gSumPig" x1="5" y1="6" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#a78bfa"/>
+                    <stop offset="50%" stop-color="#7c3aed"/>
+                    <stop offset="100%" stop-color="#4c1d95"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="18.5" cy="19.5" rx="11.5" ry="8.5" fill="url(#gSumPig)"/>
+                <path d="M12.5 11.5L10.5 7.5C13.5 7.5 15.8 9.2 16.5 11.2" fill="#8b5cf6"/>
+                <rect x="28" y="17.2" width="4" height="4.8" rx="2" fill="#6d28d9"/>
+                <rect x="11.5" y="25.5" width="3.2" height="5" rx="1.6" fill="#5b21b6"/>
+                <rect x="22" y="25.5" width="3.2" height="5" rx="1.6" fill="#5b21b6"/>
+                <rect x="15.5" y="14.2" width="6" height="2" rx="1" fill="#ede9fe"/>
+                <circle cx="24" cy="17.5" r="1.4" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div class="summary-label">Tabungan</div>
+            <div class="summary-val val-violet" id="valTabungan">Rp 416.820</div>
+          </div>
+        </section>
+
+        <!-- 4. BANNER MEMANJANG KHUSUS: UJIAN CBT (TEPAT DI ATAS JADWAL PELAJARAN) -->
+        <a href="javascript:void(0)" onclick="bukaPortalCBT()" class="cbt-hero-banner">
+          <div class="cbt-banner-left">
+            <div class="cbt-3d-badge">
+              <!-- Ikon 3D Perisai & Lembar Ujian CBT -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gCbtWhite" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#fef3c7"/>
+                  </linearGradient>
+                </defs>
+                <path d="M16 3.5L26 7.5V15.4C26 22.1 21.7 26.8 16 28.8C10.3 26.8 6 22.1 6 15.4V7.5L16 3.5Z" fill="url(#gCbtWhite)"/>
+                <path d="M16 6.2L23.4 9.2V15.2C23.4 20.3 20.1 24 16 25.8V6.2Z" fill="#fde68a" opacity="0.45"/>
+                <path d="M11.8 16.2L14.7 19.1L20.6 13.1" stroke="#065f46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="cbt-text-wrap">
+              <div class="cbt-live-chip">
+                <span class="cbt-pulse-dot"></span>
+                <span>CBT MTs ITTIFAQ • KUNCI LAYAR</span>
+              </div>
+              <h2 class="cbt-title">PORTAL UJIAN ONLINE</h2>
+              <p class="cbt-desc">Ujian Semester, Susulan &amp; Tryout CBT</p>
+            </div>
+          </div>
+          <div class="cbt-go-pill">
+            <span>Masuk</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 5. MENU UTAMA 4x2 DENGAN IKON 3D GLOSSY SQUIRCLE MODERN -->
+        <section class="menu-card">
+          <div class="menu-grid-4x2">
+
+            <!-- 1. JADWAL PELAJARAN -->
+            <button type="button" class="menu-tile" onclick="pindahTab('jadwal')">
+              <div class="squircle-3d sq-blue">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gCalBody" x1="18" y1="8" x2="18" y2="31" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#dbeafe"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Kartu Kaca Belakang -->
+                  <rect x="7" y="6" width="22" height="22" rx="5.5" fill="#ffffff" opacity="0.32" transform="rotate(-5 18 18)"/>
+                  <!-- Badan Kalender 3D -->
+                  <rect x="6" y="8.5" width="24" height="21.5" rx="5.5" fill="url(#gCalBody)"/>
+                  <!-- Kepala Kalender Transparan -->
+                  <path d="M6 14C6 10.96 8.46 8.5 11.5 8.5H24.5C27.54 8.5 30 10.96 30 14V15.5H6V14Z" fill="#93c5fd" opacity="0.55"/>
+                  <!-- Ring Pengait Atas -->
+                  <rect x="11.5" y="5" width="3.2" height="6.5" rx="1.6" fill="#ffffff"/>
+                  <rect x="21.3" y="5" width="3.2" height="6.5" rx="1.6" fill="#ffffff"/>
+                  <!-- Grid Hari 3D -->
+                  <rect x="10.2" y="18.2" width="3.6" height="3.2" rx="1" fill="#2563eb" opacity="0.85"/>
+                  <rect x="16.2" y="18.2" width="3.6" height="3.2" rx="1" fill="#3b82f6" opacity="0.55"/>
+                  <rect x="22.2" y="18.2" width="3.6" height="3.2" rx="1" fill="#3b82f6" opacity="0.55"/>
+                  <rect x="10.2" y="23.2" width="3.6" height="3.2" rx="1" fill="#3b82f6" opacity="0.55"/>
+                  <rect x="16.2" y="23.2" width="3.6" height="3.2" rx="1" fill="#2563eb" opacity="0.85"/>
+                  <rect x="22.2" y="23.2" width="3.6" height="3.2" rx="1" fill="#60a5fa" opacity="0.55"/>
+                </svg>
+              </div>
+              <span class="menu-label">Jadwal<br/>Pelajaran</span>
+            </button>
+
+            <!-- 2. ABSENSI -->
+            <button type="button" class="menu-tile" onclick="pindahTab('riwayat')">
+              <div class="squircle-3d sq-green">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gAbsBoard" x1="18" y1="7" x2="18" y2="31" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#d1fae5"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="8.5" y="7.5" width="19" height="23.5" rx="4.5" fill="url(#gAbsBoard)"/>
+                  <!-- Klip Logam Atas -->
+                  <rect x="13" y="4.8" width="10" height="5" rx="2.5" fill="#ecfdf5"/>
+                  <circle cx="18" cy="7.3" r="1.2" fill="#059669"/>
+                  <!-- Lingkaran Centang Emboss -->
+                  <circle cx="18" cy="19.8" r="6.2" fill="#10b981" opacity="0.22"/>
+                  <path d="M14.6 19.9L17 22.3L21.8 17.3" stroke="#047857" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="menu-label">Absensi</span>
+            </button>
+
+            <!-- 3. IZIN / SAKIT -->
+            <button type="button" class="menu-tile" onclick="bukaModalIzin()">
+              <div class="squircle-3d sq-orange">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gIzinCard" x1="18" y1="6" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#ffedd5"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Lapisan Kaca Belakang -->
+                  <rect x="7" y="7" width="19" height="22" rx="4.5" fill="#ffffff" opacity="0.35"/>
+                  <!-- Kartu Medis/Surat Depan -->
+                  <rect x="9.5" y="9" width="20" height="20.5" rx="4.8" fill="url(#gIzinCard)"/>
+                  <!-- Ikon Plus Medis Tebal -->
+                  <rect x="17.8" y="13.8" width="3.4" height="10.8" rx="1.7" fill="#ea580c"/>
+                  <rect x="14.1" y="17.5" width="10.8" height="3.4" rx="1.7" fill="#ea580c"/>
+                </svg>
+              </div>
+              <span class="menu-label">Izin / Sakit</span>
+            </button>
+
+            <!-- 4. NILAI -->
+            <button type="button" class="menu-tile" onclick="bukaSheetInfo('nilai')">
+              <div class="squircle-3d sq-amber">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gNilDoc" x1="18" y1="6" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#fef3c7"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M8.5 10.5C8.5 8 10.5 6 13 6H23C25.5 6 27.5 8 27.5 10.5V22.5L21 29.5H13C10.5 29.5 8.5 27.5 8.5 25V10.5Z" fill="url(#gNilDoc)"/>
+                  <!-- Lipatan Kertas 3D -->
+                  <path d="M21 22.5H27.5L21 29.5V22.5Z" fill="#fbbf24" opacity="0.72"/>
+                  <!-- Bintang Prestasi -->
+                  <path d="M18 10.6L19.6 13.8L23.1 14.3L20.5 16.8L21.1 20.3L18 18.6L14.9 20.3L15.5 16.8L12.9 14.3L16.4 13.8L18 10.6Z" fill="#d97706"/>
+                </svg>
+              </div>
+              <span class="menu-label">Nilai</span>
+            </button>
+
+            <!-- 5. KEUANGAN -->
+            <button type="button" class="menu-tile" onclick="pindahTab('tunggakan')">
+              <div class="squircle-3d sq-purple">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gKeuCard" x1="18" y1="6" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#ede9fe"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="8.5" y="6" width="19" height="24" rx="4.5" fill="url(#gKeuCard)"/>
+                  <rect x="12.5" y="10.5" width="5.5" height="5.5" rx="1.6" fill="#7c3aed"/>
+                  <rect x="20" y="11.3" width="4.2" height="2" rx="1" fill="#a78bfa"/>
+                  <rect x="20" y="14.5" width="3.2" height="1.8" rx="0.9" fill="#c4b5fd"/>
+                  <rect x="12.5" y="19.2" width="11.5" height="2.2" rx="1.1" fill="#8b5cf6" opacity="0.7"/>
+                  <rect x="12.5" y="23.5" width="8.5" height="2.2" rx="1.1" fill="#a78bfa" opacity="0.65"/>
+                </svg>
+              </div>
+              <span class="menu-label">Keuangan</span>
+            </button>
+
+            <!-- 6. TABUNGAN -->
+            <button type="button" class="menu-tile" onclick="bukaSheetInfo('tabungan')">
+              <div class="squircle-3d sq-pink">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gTabBody" x1="18" y1="8" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#fce7f3"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Koin Melayang Masuk -->
+                  <circle cx="18.5" cy="8.5" r="3" fill="#fde047"/>
+                  <!-- Badan Celengan 3D -->
+                  <ellipse cx="18" cy="20.2" rx="10.5" ry="7.6" fill="url(#gTabBody)"/>
+                  <path d="M12.5 13.5L10.8 10.2C13.4 10.2 15.2 11.4 16 13" fill="#fbcfe8"/>
+                  <rect x="27.2" y="18.2" width="3.5" height="4.2" rx="1.7" fill="#fdf2f8"/>
+                  <rect x="11.8" y="25.6" width="3" height="4.4" rx="1.5" fill="#fbcfe8"/>
+                  <rect x="21.4" y="25.6" width="3" height="4.4" rx="1.5" fill="#fbcfe8"/>
+                  <rect x="15.5" y="15.4" width="5.4" height="1.8" rx="0.9" fill="#db2777" opacity="0.7"/>
+                  <circle cx="23.2" cy="18.5" r="1.35" fill="#be185d"/>
+                </svg>
+              </div>
+              <span class="menu-label">Tabungan</span>
+            </button>
+
+            <!-- 7. PENGUMUMAN -->
+            <button type="button" class="menu-tile" onclick="bukaModalNotifikasi()">
+              <div class="squircle-3d sq-teal">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="gMega" x1="8" y1="8" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="100%" stop-color="#ccfbf1"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Gelombang Suara Kaca -->
+                  <path d="M27.2 13.8C29 15.6 29 18.8 27.2 20.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                  <path d="M29.8 11.5C32.4 14.3 32.4 19.9 29.8 22.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.38"/>
+                  <!-- Corong Megafon 3D -->
+                  <path d="M8.5 14.5H13.8L23.5 9.2C24.5 8.6 25.6 9.3 25.6 10.5V23.8C25.6 25 24.5 25.7 23.5 25.1L13.8 19.8H8.5C7.4 19.8 6.5 18.9 6.5 17.8V16.5C6.5 15.4 7.4 14.5 8.5 14.5Z" fill="url(#gMega)"/>
+                  <!-- Gagang Bawah -->
+                  <path d="M11.2 20L12.8 26.8C13 27.7 13.8 28.2 14.7 28L16.3 27.6C17.2 27.4 17.7 26.5 17.5 25.6L16.2 20.4" fill="#99f6e4"/>
+                </svg>
+              </div>
+              <span class="menu-label">Pengumuman</span>
+            </button>
+
+            <!-- 8. LAINNYA -->
+            <button type="button" class="menu-tile" onclick="pindahTab('lainnya')">
+              <div class="squircle-3d sq-slate">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <circle cx="10.8" cy="18" r="2.8" fill="#ffffff"/>
+                  <circle cx="18" cy="18" r="2.8" fill="#e2e8f0"/>
+                  <circle cx="25.2" cy="18" r="2.8" fill="#cbd5e1"/>
+                  <circle cx="10.8" cy="18" r="4.8" fill="#ffffff" opacity="0.16"/>
+                  <circle cx="18" cy="18" r="4.8" fill="#ffffff" opacity="0.16"/>
+                  <circle cx="25.2" cy="18" r="4.8" fill="#ffffff" opacity="0.16"/>
+                </svg>
+              </div>
+              <span class="menu-label">Lainnya</span>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- 6. KARTU REKAP KEHADIRAN BULANAN -->
+        <section class="attendance-card">
+          <div class="att-header">
+            <div class="att-title-group">
+              <div class="att-badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4.5" width="18" height="16.5" rx="3.5" fill="#10b981"/>
+                  <rect x="7" y="2.5" width="2.2" height="4" rx="1.1" fill="#047857"/>
+                  <rect x="14.8" y="2.5" width="2.2" height="4" rx="1.1" fill="#047857"/>
+                  <path d="M8.5 13.3L10.8 15.6L15.6 10.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="att-title">Rekap Kehadiran</h3>
+                <p class="att-month" id="bulanKehadiranUI">Desember 2026</p>
+              </div>
+            </div>
+            <button type="button" class="btn-detail-pill" onclick="pindahTab('riwayat')">Lihat Detail &rsaquo;</button>
+          </div>
+
+          <div class="att-grid">
+            <div class="att-box b-hadir">
+              <div class="att-orb orb-hadir">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div class="att-lbl">Hadir</div>
+              <div class="att-num" id="statHadir">18</div>
+            </div>
+
+            <div class="att-box b-izin">
+              <div class="att-orb orb-izin">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6">
+                  <circle cx="12" cy="12" r="7.5" opacity="0.35" fill="#ffffff"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5v4.5l3 2"/>
+                </svg>
+              </div>
+              <div class="att-lbl">Izin</div>
+              <div class="att-num" id="statIzin">1</div>
+            </div>
+
+            <div class="att-box b-sakit">
+              <div class="att-orb orb-sakit">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3">
+                  <path stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/>
+                </svg>
+              </div>
+              <div class="att-lbl">Sakit</div>
+              <div class="att-num" id="statSakit">0</div>
+            </div>
+
+            <div class="att-box b-alpha">
+              <div class="att-orb orb-alpha">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3">
+                  <path stroke-linecap="round" d="M6 12h12"/>
+                </svg>
+              </div>
+              <div class="att-lbl">Alpha</div>
+              <div class="att-num" id="statAlpha">0</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ========================================================
+           TAB 2: JADWAL PELAJARAN
+           ======================================================== -->
+      <div id="view-jadwal" class="tab-view">
+        <div class="section-card">
+          <div class="section-head">
+            <h3>Jadwal Pelajaran</h3>
+            <span class="status-tag tag-info" id="labelKelasJadwal">Kelas VIII-A</span>
+          </div>
+          <div class="day-pills" id="wadahHariJadwal"></div>
+          <div id="listJadwalHari"></div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           TAB 3: TUNGGAKAN & KEUANGAN
+           ======================================================== -->
+      <div id="view-tunggakan" class="tab-view">
+        <div class="section-card">
+          <div class="section-head">
+            <h3>Rincian Administrasi</h3>
+            <span class="status-tag tag-belum">1 Belum Lunas</span>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main">
+              <div class="row-title">Infaq / SPP Bulan Desember 2026</div>
+              <div class="row-sub">Jatuh tempo: 20 Desember 2026</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:13px;font-weight:800;color:#dc2626;">Rp 100.000</div>
+              <span class="status-tag tag-belum">Belum Lunas</span>
+            </div>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main">
+              <div class="row-title">Infaq / SPP Bulan November 2026</div>
+              <div class="row-sub">Dibayar: 08 November 2026</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:13px;font-weight:800;color:#047857;">Rp 100.000</div>
+              <span class="status-tag tag-lunas">Lunas</span>
+            </div>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main">
+              <div class="row-title">Infaq / SPP Bulan Oktober 2026</div>
+              <div class="row-sub">Dibayar: 05 Oktober 2026</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:13px;font-weight:800;color:#047857;">Rp 100.000</div>
+              <span class="status-tag tag-lunas">Lunas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           TAB 4: RIWAYAT KEHADIRAN & AKTIVITAS
+           ======================================================== -->
+      <div id="view-riwayat" class="tab-view">
+        <div class="section-card">
+          <div class="section-head">
+            <h3>Riwayat Kehadiran Terbaru</h3>
+            <span class="status-tag tag-lunas">Aktif</span>
+          </div>
+          <div class="list-item-row">
+            <div class="time-chip">07:12</div>
+            <div class="row-main">
+              <div class="row-title">Jumat, 11 Desember 2026</div>
+              <div class="row-sub">Masuk tepat waktu • Gerbang Utama</div>
+            </div>
+            <span class="status-tag tag-lunas">Hadir</span>
+          </div>
+          <div class="list-item-row">
+            <div class="time-chip">07:18</div>
+            <div class="row-main">
+              <div class="row-title">Kamis, 10 Desember 2026</div>
+              <div class="row-sub">Masuk tepat waktu • Gerbang Utama</div>
+            </div>
+            <span class="status-tag tag-lunas">Hadir</span>
+          </div>
+          <div class="list-item-row">
+            <div class="time-chip" style="background:#fef3c7;color:#b45309;">Izin</div>
+            <div class="row-main">
+              <div class="row-title">Rabu, 09 Desember 2026</div>
+              <div class="row-sub">Keperluan keluarga (Terkonfirmasi Wali Kelas)</div>
+            </div>
+            <span class="status-tag" style="background:#fef3c7;color:#b45309;">Izin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           TAB 5: LAINNYA (LAYANAN CBT, TAUTAN PERANGKAT, FOLDER OPERATOR)
+           ======================================================== -->
+      <div id="view-lainnya" class="tab-view">
+        <div class="section-card">
+          <div class="section-head">
+            <h3>Layanan Akademik &amp; Sistem</h3>
+          </div>
+
+          <a href="javascript:void(0)" onclick="bukaLinkKonfig('tryout')" class="more-list-btn">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="squircle-3d sq-amber" style="width:42px;height:42px;border-radius:13px;">
+                <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M13 2L4 14h6.5L9.5 22 20 10h-6.5L13 2z"/></svg>
+              </div>
+              <div>
+                <div class="row-title">Tryout &amp; Latihan Harian</div>
+                <div class="row-sub">Kerjakan soal latihan mandiri per bab</div>
+              </div>
+            </div>
+            <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
+          </a>
+
+          <a href="javascript:void(0)" onclick="bukaLinkKonfig('hasil')" class="more-list-btn">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="squircle-3d sq-blue" style="width:42px;height:42px;border-radius:13px;">
+                <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff"><rect x="4" y="12" width="4" height="8" rx="1.2"/><rect x="10" y="7" width="4" height="13" rx="1.2"/><rect x="16" y="4" width="4" height="16" rx="1.2"/></svg>
+              </div>
+              <div>
+                <div class="row-title">Cek Hasil Ujian Semester</div>
+                <div class="row-sub">Lihat capaian nilai &amp; peringkat kelas</div>
+              </div>
+            </div>
+            <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
+          </a>
+
+          <button type="button" onclick="bukaModalTautkanAkun()" class="more-list-btn">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="squircle-3d sq-teal" style="width:42px;height:42px;border-radius:13px;">
+                <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2a7 7 0 00-7 7v3.6L3.6 15a1 1 0 00.86 1.5h15.08a1 1 0 00.86-1.5L19 12.6V9a7 7 0 00-7-7zm-2.5 16.5a2.5 2.5 0 005 0h-5z"/></svg>
+              </div>
+              <div>
+                <div class="row-title">Tautkan Perangkat (Notifikasi Otomatis)</div>
+                <div class="row-sub" id="statusTautanNotif">1x tautan NISN agar tugas masuk layar kunci</div>
+              </div>
+            </div>
+            <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
+          </button>
+
+          <button type="button" onclick="bukaFolderOperator()" class="more-list-btn operator-special">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="cbt-3d-badge" style="width:42px;height:42px;border-radius:13px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#022c22" stroke-width="2.5">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                  <path d="M8 11V7a4 4 0 018 0v4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="row-title" style="color:#fcd34d;">Folder Operator Madrasah</div>
+                <div class="row-sub" style="color:#d1fae5;">Dilindungi PIN • CBT, BOS, PKKM &amp; Cetak</div>
+              </div>
+            </div>
+            <span style="color:#fcd34d;font-weight:800;">&rsaquo;</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ================= 7. BOTTOM NAVIGATION BAR ================= -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button type="button" class="nav-btn active" id="nav-beranda" onclick="pindahTab('beranda')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.3 3.3a1 1 0 011.4 0l8 7.5a1 1 0 01-.7 1.7h-1.5v7a1.5 1.5 0 01-1.5 1.5h-3.5v-5.5a1 1 0 00-1-1h-1a1 1 0 00-1 1V21H7a1.5 1.5 0 01-1.5-1.5v-7H4a1 1 0 01-.7-1.7l8-7.5z"/>
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-jadwal" onclick="pindahTab('jadwal')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1a3 3 0 013 3v12a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h1V3a1 1 0 011-1zm13 8H4v9a1 1 0 001 1h14a1 1 0 001-1v-9z"/>
+        </svg>
+        <span>Jadwal</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-tunggakan" onclick="pindahTab('tunggakan')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 2a2 2 0 00-2 2v17.2a.8.8 0 001.28.64L8 19.8l2.72 2.04a.8.8 0 00.96 0L14.4 19.8l2.72 2.04a.8.8 0 001.28-.64V4a2 2 0 00-2-2H6zm2 6h8v2H8V8zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/>
+        </svg>
+        <span>Tunggakan</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-riwayat" onclick="pindahTab('riwayat')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 4a8 8 0 107.75 10h-2.1A6 6 0 1112 6c1.66 0 3.16.67 4.24 1.76L14 10h6V4l-2.34 2.34A7.96 7.96 0 0012 4zm-.75 4v4.75l3.5 2.1.75-1.23-2.75-1.64V8h-1.5z"/>
+        </svg>
+        <span>Riwayat</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-lainnya" onclick="pindahTab('lainnya')">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5.5" cy="12" r="2.2"/>
+          <circle cx="12" cy="12" r="2.2"/>
+          <circle cx="18.5" cy="12" r="2.2"/>
+        </svg>
+        <span>Lainnya</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL 1: NOTIFIKASI & PENGUMUMAN ================= -->
+  <div id="modalNotifikasi" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalNotifikasi')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3>Pengumuman &amp; Tugas</h3>
+        <button type="button" class="btn-close-x" onclick="tutupModal('modalNotifikasi')">&times;</button>
+      </div>
+      <div class="list-item-row" style="background:#ecfdf5;border-color:#bbf7d0;">
+        <div class="row-main">
+          <div class="row-title">Tugas IPA — Bab Sistem Pencernaan</div>
+          <div class="row-sub">Batas waktu: Senin, 14 Desember 2026 • 23:59 WIB</div>
+        </div>
+        <span class="status-tag tag-lunas">Baru</span>
+      </div>
+      <div class="list-item-row">
+        <div class="row-main">
+          <div class="row-title">Jadwal Ujian Susulan Semester Ganjil</div>
+          <div class="row-sub">Peserta yang belum mengikuti ujian utama harap melapor ke ruang panitia.</div>
+        </div>
+        <span class="status-tag tag-info">Info</span>
+      </div>
+      <div class="list-item-row">
+        <div class="row-main">
+          <div class="row-title">Pembagian Rapor Semester</div>
+          <div class="row-sub">Sabtu, 19 Desember 2026 pukul 08:30 WIB di ruang kelas masing-masing.</div>
+        </div>
+        <span class="status-tag tag-info">Agenda</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: FORM IZIN / SAKIT ================= -->
+  <div id="modalIzin" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalIzin')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3>Pengajuan Izin / Sakit</h3>
+        <button type="button" class="btn-close-x" onclick="tutupModal('modalIzin')">&times;</button>
+      </div>
+      <form onsubmit="kirimFormIzin(event)">
+        <div class="form-field">
+          <label>Jenis Keterangan</label>
+          <select id="inpJenisIzin">
+            <option value="Sakit">Sakit</option>
+            <option value="Izin">Izin Keperluan Keluarga</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Tanggal Tidak Hadir</label>
+          <input type="date" id="inpTglIzin" required />
+        </div>
+        <div class="form-field">
+          <label>Keterangan Singkat</label>
+          <textarea id="inpAlasanIzin" rows="3" placeholder="Tuliskan keterangan singkat untuk Wali Kelas..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary-full">Kirim Pengajuan ke Wali Kelas</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: TAUTKAN PERANGKAT (1x LOGIN PERMANEN) ================= -->
+  <div id="modalTautkan" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalTautkan')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3>Tautkan Perangkat Siswa</h3>
+        <button type="button" class="btn-close-x" onclick="tutupModal('modalTautkan')">&times;</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:12px;color:#475569;line-height:1.5;">
+        Cukup ditautkan <b>satu kali saja</b>. Setelah tersimpan, notifikasi tugas dan pengumuman madrasah akan masuk otomatis ke perangkat tanpa perlu masuk ulang.
+      </p>
+      <form onsubmit="simpanTautanSiswa(event)">
+        <div class="form-field">
+          <label>Nama Lengkap Siswa</label>
+          <input type="text" id="inpNamaTaut" placeholder="Contoh: Siti Aisyah Rahma" required />
+        </div>
+        <div class="form-field">
+          <label>NISN (10 Digit)</label>
+          <input type="text" id="inpNisnTaut" inputmode="numeric" maxlength="10" placeholder="0123456789" required />
+        </div>
+        <div class="form-field">
+          <label>Kelas</label>
+          <select id="inpKelasTaut">
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VIII-A" selected>VIII-A</option>
+            <option value="VIII-B">VIII-B</option>
+            <option value="IX-A">IX-A</option>
+            <option value="IX-B">IX-B</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary-full">Simpan &amp; Aktifkan Notifikasi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: INFO DETAIL CEPAT (NILAI / TABUNGAN / PELANGGARAN) ================= -->
+  <div id="modalInfoRingkas" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalInfoRingkas')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3 id="judulInfoRingkas">Detail</h3>
+        <button type="button" class="btn-close-x" onclick="tutupModal('modalInfoRingkas')">&times;</button>
+      </div>
+      <div id="isiInfoRingkas"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: FOLDER OPERATOR TERKUNCI PIN ================= -->
+  <div id="modalOperator" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalOperator')">
+    <div class="sheet-panel dark-vault">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:0.15em;color:#fcd34d;text-transform:uppercase;">Kendali Madrasah</div>
+          <h3 id="judulModalOp">Buka Folder Operator</h3>
+        </div>
+        <button type="button" class="btn-close-x" onclick="tutupModal('modalOperator')">&times;</button>
+      </div>
+
+      <!-- Layar Keypad PIN -->
+      <div id="opPinStage" style="text-align:center;">
+        <p id="opPinMsg" style="margin:0;font-size:12px;color:#a7f3d0;">Masukkan 6 digit PIN Operator</p>
+        <div class="pin-dots-row" id="opPinDots"></div>
+        <div class="keypad-grid">
+          <button type="button" class="kp-btn" onclick="tekanPinOp('1')">1</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('2')">2</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('3')">3</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('4')">4</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('5')">5</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('6')">6</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('7')">7</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('8')">8</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('9')">9</button>
+          <button type="button" class="kp-btn kp-sub" onclick="resetPinOp()">C</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp('0')">0</button>
+          <button type="button" class="kp-btn kp-sub" onclick="hapusPinOp()">&#9003;</button>
+        </div>
+      </div>
+
+      <!-- Layar Isi Folder Operator (Tampil Setelah PIN Benar) -->
+      <div id="opVaultStage" style="display:none;">
+        <div class="op-grid" id="gridMenuOperator"></div>
+        <button type="button" onclick="kunciFolderOp()" style="width:100%;margin-top:16px;padding:11px;border-radius:14px;border:1px solid rgba(251,113,133,0.45);background:rgba(225,29,72,0.25);color:#fecdd3;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">
+          &#128274; Kunci Kembali Folder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI TERPUSAT (MUDAH DIHUBUNGKAN KE GOOGLE APPS SCRIPT & KOTLIN)
+    // =========================================================================
+    const CONFIG_PORTAL = {
+      PIN_OPERATOR: '160188',
+      // Alamat Web App Google Apps Script Portal Siswa (untuk fetch data live di tahap berikutnya)
+      API_PORTAL_URL: '',
+      // Tautan Portal Ujian CBT (otomatis memicu Screen Pinning saat masuk ruang ujian di APK v1.2)
+      LINK_CBT_UJIAN: 'https://mtsittifaq.blogspot.com/2026/03/cad.html',
+      LINK_TRYOUT: 'https://mtsittifaq.blogspot.com/p/portal-tryout.html',
+      LINK_HASIL: 'https://mtsittifaq.blogspot.com/p/hasil-ujian.html',
+      // Alamat Web App CBT (.../exec) untuk Folder Operator
+      URL_WEBAPP_CBT: 'GANTI_DENGAN_URL_EXEC_CBT'
+    };
+
+    const APPS_OPERATOR = [
+      { nama: 'Operator CBT',  warna: 'sq-green',  url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=Operator' },
+      { nama: 'Jadwal Ujian',  warna: 'sq-amber',  url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=CetakJadwal' },
+      { nama: 'Pusat Cetak',   warna: 'sq-blue',   url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=PusatCetak' },
+      { nama: 'Kartu Ujian',   warna: 'sq-teal',   url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=CetakKartuSemester' },
+      { nama: 'Kartu Guru',    warna: 'sq-orange', url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=KartuGuru' },
+      { nama: 'Kartu Pelajar', warna: 'sq-purple', url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=KartuPelajar' },
+      { nama: 'BOS Madrasah',  warna: 'sq-pink',   url: 'GANTI_LINK_BOS_MADRASAH' },
+      { nama: 'EDM & PKKM',    warna: 'sq-slate',  url: 'GANTI_LINK_PKKM' },
+      { nama: 'Ruang Guru',    warna: 'sq-blue',   url: CONFIG_PORTAL.URL_WEBAPP_CBT + '?page=Guru' }
+    ];
+
+    const DATA_JADWAL_DEMO = {
+      Senin:  [
+        { jam: '07:30 - 08:50', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Syah Subakti, S.Si' },
+        { jam: '08:50 - 10:10', mapel: 'Matematika', guru: 'Guru Matematika' },
+        { jam: '10:30 - 11:50', mapel: 'Bahasa Indonesia', guru: 'Guru Bahasa Indonesia' }
+      ],
+      Selasa: [
+        { jam: '07:30 - 08:50', mapel: 'Al-Qur\'an Hadis', guru: 'Guru PAI' },
+        { jam: '08:50 - 10:10', mapel: 'Bahasa Inggris', guru: 'Guru Bahasa Inggris' },
+        { jam: '10:30 - 11:50', mapel: 'Ilmu Pengetahuan Sosial (IPS)', guru: 'Guru IPS' }
+      ],
+      Rabu: [
+        { jam: '07:30 - 08:50', mapel: 'Fikih', guru: 'Guru Fikih' },
+        { jam: '08:50 - 10:10', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Syah Subakti, S.Si' },
+        { jam: '10:30 - 11:50', mapel: 'Bahasa Arab', guru: 'Guru Bahasa Arab' }
+      ],
+      Kamis: [
+        { jam: '07:30 - 08:50', mapel: 'Akidah Akhlak', guru: 'Guru Akidah Akhlak' },
+        { jam: '08:50 - 10:10', mapel: 'PPKn', guru: 'Guru PPKn' },
+        { jam: '10:30 - 11:50', mapel: 'Informatika / TIK', guru: 'Guru TIK' }
+      ],
+      Jumat: [
+        { jam: '07:30 - 08:40', mapel: 'Sejarah Kebudayaan Islam (SKI)', guru: 'Guru SKI' },
+        { jam: '08:40 - 09:50', mapel: 'Seni Budaya', guru: 'Guru Seni Budaya' }
+      ],
+      Sabtu: [
+        { jam: '07:30 - 08:50', mapel: 'PJOK', guru: 'Guru PJOK' },
+        { jam: '08:50 - 10:10', mapel: 'Tahfidz & Ekstrakurikuler', guru: 'Pembina' }
+      ]
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB BAWAH
+    // =========================================================================
+    function pindahTab(namaTab) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + namaTab);
+      const targetNav = document.getElementById('nav-' + namaTab);
+      if (targetView) targetView.classList.add('active');
+      if (targetNav) targetNav.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // PORTAL UJIAN CBT & TAUTAN AKADEMIK
+    // =========================================================================
+    function bukaPortalCBT() {
+      window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN;
+    }
+
+    function bukaLinkKonfig(jenis) {
+      if (jenis === 'tryout') window.location.href = CONFIG_PORTAL.LINK_TRYOUT;
+      else if (jenis === 'hasil') window.location.href = CONFIG_PORTAL.LINK_HASIL;
+    }
+
+    // =========================================================================
+    // JADWAL PELAJARAN INTERAKTIF
+    // =========================================================================
+    function initJadwal() {
+      const hariList = Object.keys(DATA_JADWAL_DEMO);
+      const wadah = document.getElementById('wadahHariJadwal');
+      wadah.innerHTML = hariList.map((h, i) =>
+        `<button type="button" class="day-pill ${i === 0 ? 'active' : ''}" onclick="renderJadwalHari('${h}', this)">${h}</button>`
+      ).join('');
+      renderJadwalHari(hariList[0]);
+    }
+
+    function renderJadwalHari(hari, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const list = DATA_JADWAL_DEMO[hari] || [];
+      const box = document.getElementById('listJadwalHari');
+      box.innerHTML = list.map(item => `
+        <div class="list-item-row">
+          <div class="time-chip">${item.jam}</div>
+          <div class="row-main">
+            <div class="row-title">${item.mapel}</div>
+            <div class="row-sub">${item.guru}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // MODAL & LEMBAR GESER (NOTIFIKASI, IZIN, INFO DETAIL, TAUTAN PERANGKAT)
+    // =========================================================================
+    function tutupModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function bukaModalNotifikasi() {
+      const dot = document.getElementById('dotNotifHeader');
+      if (dot) dot.style.display = 'none';
+      document.getElementById('modalNotifikasi').classList.add('open');
+    }
+
+    function bukaModalIzin() {
+      const tglInput = document.getElementById('inpTglIzin');
+      if (tglInput && !tglInput.value) {
+        tglInput.value = new Date().toISOString().split('T')[0];
+      }
+      document.getElementById('modalIzin').classList.add('open');
+    }
+
+    function kirimFormIzin(e) {
+      e.preventDefault();
+      const jenis = document.getElementById('inpJenisIzin').value;
+      tutupModal('modalIzin');
+      document.getElementById('inpAlasanIzin').value = '';
+      showToast('Pengajuan ' + jenis + ' berhasil dicatat untuk Wali Kelas.');
+    }
+
+    function bukaSheetInfo(tipe) {
+      const judul = document.getElementById('judulInfoRingkas');
+      const isi = document.getElementById('isiInfoRingkas');
+
+      if (tipe === 'nilai') {
+        judul.textContent = 'Ringkasan Nilai Ujian';
+        isi.innerHTML = `
+          <div class="list-item-row">
+            <div class="row-main"><div class="row-title">Ilmu Pengetahuan Alam (IPA)</div><div class="row-sub">Ujian Semester Ganjil</div></div>
+            <span class="status-tag tag-lunas" style="font-size:13px;">92</span>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main"><div class="row-title">Matematika</div><div class="row-sub">Ujian Semester Ganjil</div></div>
+            <span class="status-tag tag-lunas" style="font-size:13px;">86</span>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main"><div class="row-title">Bahasa Indonesia</div><div class="row-sub">Ujian Semester Ganjil</div></div>
+            <span class="status-tag tag-lunas" style="font-size:13px;">88</span>
+          </div>
+          <button type="button" class="btn-primary-full" style="margin-top:12px;" onclick="bukaLinkKonfig('hasil')">Buka Portal Hasil Ujian Lengkap</button>
+        `;
+      } else if (tipe === 'tabungan') {
+        judul.textContent = 'Mutasi Tabungan Siswa';
+        isi.innerHTML = `
+          <div style="background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;padding:16px;border-radius:18px;margin-bottom:12px;">
+            <div style="font-size:11px;opacity:0.85;font-weight:600;">Total Saldo Tabungan</div>
+            <div style="font-size:24px;font-weight:800;margin-top:4px;">Rp 416.820</div>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main"><div class="row-title">Setoran Tunai</div><div class="row-sub">05 Desember 2026</div></div>
+            <span class="status-tag tag-lunas">+Rp 20.000</span>
+          </div>
+          <div class="list-item-row">
+            <div class="row-main"><div class="row-title">Setoran Tunai</div><div class="row-sub">28 November 2026</div></div>
+            <span class="status-tag tag-lunas">+Rp 25.000</span>
+          </div>
+        `;
+      } else {
+        judul.textContent = 'Catatan Kedisiplinan';
+        isi.innerHTML = `
+          <div class="list-item-row">
+            <div class="row-main"><div class="row-title">Terlambat Masuk Pagi</div><div class="row-sub">02 Desember 2026 • Pembinaan ringan</div></div>
+            <span class="status-tag tag-belum">15 Poin</span>
+          </div>
+          <p style="font-size:11.5px;color:#64748b;margin:10px 2px 0;line-height:1.5;">Catatan poin disinkronkan oleh Guru BK / Wali Kelas untuk pemantauan bersama orang tua.</p>
+        `;
+      }
+      document.getElementById('modalInfoRingkas').classList.add('open');
+    }
+
+    // =========================================================================
+    // PENAUTAN PERANGKAT 1x (SIMPAN PERMANEN + JEMBATAN NOTIFIKASI KOTLIN FCM)
+    // =========================================================================
+    function bukaModalTautkanAkun() {
+      const profil = muatProfilTersimpan();
+      document.getElementById('inpNamaTaut').value = profil.nama;
+      document.getElementById('inpNisnTaut').value = profil.nisn;
+      document.getElementById('inpKelasTaut').value = profil.kelas;
+      document.getElementById('modalTautkan').classList.add('open');
+    }
+
+    function muatProfilTersimpan() {
+      try {
+        const raw = localStorage.getItem('mti_portal_profil_v1');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { nama: 'Siti Aisyah Rahma', nisn: '0123456789', kelas: 'VIII-A', tertaut: false };
+    }
+
+    function terapkanProfilUI() {
+      const p = muatProfilTersimpan();
+      document.getElementById('namaSiswaUI').textContent = p.nama;
+      document.getElementById('metaSiswaUI').innerHTML = `${p.kelas} &nbsp;|&nbsp; NISN: ${p.nisn}`;
+      document.getElementById('labelKelasJadwal').textContent = 'Kelas ' + p.kelas;
+
+      const inisial = p.nama.trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'SI';
+      document.getElementById('avatarSiswa').textContent = inisial;
+
+      const stNotif = document.getElementById('statusTautanNotif');
+      if (stNotif) {
+        stNotif.textContent = p.tertaut
+          ? 'Perangkat tertaut (' + p.nisn + ') • Siap terima notifikasi'
+          : '1x tautan NISN agar tugas masuk layar kunci';
+      }
+    }
+
+    function simpanTautanSiswa(e) {
+      e.preventDefault();
+      const profil = {
+        nama: document.getElementById('inpNamaTaut').value.trim(),
+        nisn: document.getElementById('inpNisnTaut').value.replace(/[^0-9]/g, '').trim() || '-',
+        kelas: document.getElementById('inpKelasTaut').value,
+        tertaut: true
+      };
+      try { localStorage.setItem('mti_portal_profil_v1', JSON.stringify(profil)); } catch (err) {}
+      terapkanProfilUI();
+
+      // Jembatan native Kotlin untuk mendaftarkan topik Firebase Cloud Messaging (FCM)
+      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function') {
+        try { window.AndroidApp.daftarNotifikasi(profil.nisn, profil.kelas); } catch (err) {}
+      }
+
+      tutupModal('modalTautkan');
+      showToast('Perangkat berhasil ditautkan untuk ' + profil.nama + ' (' + profil.kelas + ')');
+    }
+
+    // =========================================================================
+    // FOLDER OPERATOR TERKUNCI PIN
+    // =========================================================================
+    let pinOpBuffer = '';
+    let opUnlocked = false;
+
+    function bukaFolderOperator() {
+      document.getElementById('modalOperator').classList.add('open');
+      if (opUnlocked) {
+        tampilkanIsiVaultOp();
+      } else {
+        pinOpBuffer = '';
+        document.getElementById('judulModalOp').textContent = 'Buka Folder Operator';
+        document.getElementById('opPinStage').style.display = 'block';
+        document.getElementById('opVaultStage').style.display = 'none';
+        document.getElementById('opPinMsg').textContent = 'Masukkan ' + CONFIG_PORTAL.PIN_OPERATOR.length + ' digit PIN Operator';
+        renderPinDotsOp('');
+      }
+    }
+
+    function renderPinDotsOp(clsExtra) {
+      const len = CONFIG_PORTAL.PIN_OPERATOR.length;
+      let html = '';
+      for (let i = 0; i < len; i++) {
+        let cls = 'pin-dot';
+        if (clsExtra) cls += ' ' + clsExtra;
+        else if (i < pinOpBuffer.length) cls += ' filled';
+        html += `<span class="${cls}"></span>`;
+      }
+      document.getElementById('opPinDots').innerHTML = html;
+    }
+
+    function tekanPinOp(angka) {
+      const targetLen = CONFIG_PORTAL.PIN_OPERATOR.length;
+      if (pinOpBuffer.length >= targetLen) return;
+      pinOpBuffer += angka;
+      renderPinDotsOp('');
+
+      if (pinOpBuffer.length === targetLen) {
+        if (pinOpBuffer === CONFIG_PORTAL.PIN_OPERATOR) {
+          opUnlocked = true;
+          tampilkanIsiVaultOp();
+        } else {
+          renderPinDotsOp('err');
+          document.getElementById('opPinMsg').textContent = 'PIN salah. Silakan ulangi.';
+          setTimeout(() => {
+            pinOpBuffer = '';
+            renderPinDotsOp('');
+          }, 500);
+        }
+      }
+    }
+
+    function hapusPinOp() {
+      pinOpBuffer = pinOpBuffer.slice(0, -1);
+      renderPinDotsOp('');
+    }
+
+    function resetPinOp() {
+      pinOpBuffer = '';
+      renderPinDotsOp('');
+    }
+
+    function tampilkanIsiVaultOp() {
+      document.getElementById('judulModalOp').textContent = 'Folder Operator Madrasah';
+      document.getElementById('opPinStage').style.display = 'none';
+      document.getElementById('opVaultStage').style.display = 'block';
+      document.getElementById('gridMenuOperator').innerHTML = APPS_OPERATOR.map((app, i) => `
+        <button type="button" class="op-app-item" onclick="bukaAppOp(${i})">
+          <div class="squircle-3d ${app.warna}" style="width:46px;height:46px;border-radius:14px;margin-bottom:6px;">
+            <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff">
+              <rect x="4" y="4" width="7" height="7" rx="2"/>
+              <rect x="13" y="4" width="7" height="7" rx="2" opacity="0.72"/>
+              <rect x="4" y="13" width="7" height="7" rx="2" opacity="0.72"/>
+              <rect x="13" y="13" width="7" height="7" rx="2" opacity="0.9"/>
+            </svg>
+          </div>
+          <span>${app.nama}</span>
+        </button>
+      `).join('');
+    }
+
+    function bukaAppOp(idx) {
+      const app = APPS_OPERATOR[idx];
+      if (!app || !app.url || app.url.includes('GANTI_')) {
+        showToast('Tempel tautan "' + app.nama + '" pada CONFIG_PORTAL terlebih dahulu.');
+        return;
+      }
+      window.open(app.url, '_blank', 'noopener,noreferrer');
+    }
+
+    function kunciFolderOp() {
+      opUnlocked = false;
+      tutupModal('modalOperator');
+      showToast('Folder Operator berhasil dikunci kembali.');
+    }
+
+    // Inisialisasi Awal
+    terapkanProfilUI();
+    initJadwal();
+  </script>
+</body>
+</html>
