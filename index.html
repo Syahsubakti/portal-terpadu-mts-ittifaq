@@ -2265,7 +2265,7 @@
     async function panggilApiProfilSiswa_(nisn, pass) {
       const base = String(CONFIG_PORTAL.URL_WEBAPP_CBT || '').trim();
       if (!base || base.includes('GANTI_')) {
-        throw new Error('URL_WEBAPP_CBT di CONFIG_PORTAL belum diisi alamat /exec Apps Script.');
+        throw new Error('https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec');
       }
       const url = base + '?api=portal_siswa&nisn=' + encodeURIComponent(nisn) + '&pass=' + encodeURIComponent(pass);
       const res = await fetch(url, { method: 'GET', cache: 'no-store' });
