@@ -1186,6 +1186,76 @@
     }
     .op-app-item:active { transform: scale(0.94); }
 
+    /* === FIX PROPORSI BANNER CBT DI LAYAR HP (POCO X7 PRO DLL) === */
+    .cbt-hero-banner { padding: 12px 13px; gap: 10px; }
+    .cbt-banner-left { gap: 10px; }
+    .cbt-3d-badge { width: 44px; height: 44px; border-radius: 14px; }
+    .cbt-3d-badge svg { width: 24px; height: 24px; }
+    .cbt-live-chip { font-size: 8.5px; letter-spacing: 0.06em; padding: 2px 7px; white-space: nowrap; }
+    .cbt-title { font-size: 13.5px; letter-spacing: 0.01em; white-space: nowrap; }
+    .cbt-desc { font-size: 10.5px; }
+    .cbt-go-pill { padding: 8px 11px; font-size: 11px; border-radius: 12px; }
+
+    /* === LENCANA PENGHARGAAN 3D DI BAWAH FOTO PROFIL === */
+    .avatar-wrap { margin-bottom: 4px; }
+    .avatar-award {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      z-index: 4;
+    }
+    .avatar-award.tampil { display: inline-flex; }
+    .aw-bronze { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fffbeb; }
+    .aw-silver { background: linear-gradient(135deg, #e2e8f0, #64748b); color: #0f172a; }
+    .aw-gold   { background: linear-gradient(135deg, #fde047, #d97706); color: #451a03; }
+    .aw-emerald{ background: linear-gradient(135deg, #10b981, #064e3b); color: #fde047; border-color: #fde047; }
+
+    /* === KARTU PELAJAR DIGITAL (PERSIS TEMPLATE KEMENAG 70x108mm) === */
+    .kp-stage { display: flex; justify-content: center; padding: 4px 0 8px; }
+    .kp-card {
+      width: 265px; height: 408px; border-radius: 14px; position: relative; overflow: hidden;
+      background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgK5T1t6v-BJI8VZKxsFtKfcufCIH7Rj8Vpm6JPaQhyphenhyphen2hA54M2Trt0DFvaDrNwYLYcnsg3XsTasmXUjk03_NOxzwwu09htbszMMC2LjvzDXPXaMD-qV1xoqVVgCxqvX2bsa0sKMimi7mXBEzUdvwRxgpUIFOKWMPAu3pH6rVuti9sS8vAEgPzASEh9xaXzr/s2551/Kementrian%20Agama%20RI.png');
+      background-size: cover; background-position: center; border: 1px solid #cbd5e1;
+      box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.35);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .kp-corner {
+      position: absolute; top: 0; left: 0; width: 57px; height: 57px; background: #2b4c7e;
+      border-bottom-right-radius: 45px; padding: 7px 0 0 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); z-index: 3;
+    }
+    .kp-corner img { width: 34px; height: 34px; object-fit: contain; }
+    .kp-head-right { position: relative; z-index: 3; display: flex; justify-content: flex-end; align-items: center; gap: 7px; padding: 12px 12px 0; text-align: right; }
+    .kp-title-big { position: relative; z-index: 3; text-align: center; font-family: 'Arial Black', Impact, sans-serif; font-size: 16px; color: #2b4c7e; letter-spacing: 0.06em; margin-top: 14px; }
+    .kp-photo-area { position: relative; z-index: 3; flex: 1; display: flex; justify-content: center; align-items: flex-end; }
+    .kp-photo-img {
+      width: 174px; height: 196px; object-fit: cover; object-position: top center;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.25));
+      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+    }
+    .kp-name-capsule {
+      position: relative; z-index: 4; margin: 0 14px 18px; background: #2b4c7e; border: 2px solid #ffffff;
+      border-radius: 14px; padding: 8px 10px; text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,0.25); overflow: hidden;
+    }
+    .kp-name-capsule::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2.5px; background: #facc15; }
+    .kp-back-head { background: #2b4c7e; color: #fff; text-align: center; padding: 8px; font-size: 9px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 2.5px solid #facc15; }
+    .kp-back-body { flex: 1; padding: 11px 14px 6px; background: rgba(255,255,255,0.48); backdrop-filter: blur(1px); font-size: 8px; font-weight: 700; color: #1e293b; }
+    .kp-back-table { width: 100%; border-collapse: collapse; line-height: 1.35; }
+    .kp-back-table td { padding: 2.5px 0; vertical-align: top; }
+    .kp-back-foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 6px 14px 14px; background: rgba(255,255,255,0.48); backdrop-filter: blur(1px); border-bottom: 6px solid #2b4c7e; }
+
     /* Toast mengambang */
     .toast-bar {
       position: fixed;
@@ -1288,6 +1358,7 @@
       <section class="profile-card">
         <div class="avatar-wrap" onclick="bukaModalTautkanAkun()" title="Ketuk untuk tautkan / sinkronkan akun siswa">
           <div class="avatar-inner" id="avatarSiswa">MT</div>
+          <span id="lencanaPrestasiUI" class="avatar-award"></span>
         </div>
         <div class="profile-text">
           <div class="profile-greet">Assalamu'alaikum,</div>
@@ -1359,27 +1430,22 @@
             <div class="summary-val val-danger" id="valPelanggaran">0 Poin</div>
           </div>
 
-          <div class="summary-card s-violet" onclick="bukaSheetInfo('tabungan')">
+          <div class="summary-card s-violet" onclick="bukaSheetInfo('prestasi')">
             <div class="summary-icon-box">
               <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
                 <defs>
-                  <linearGradient id="gSumPig" x1="5" y1="6" x2="31" y2="30" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#a78bfa"/>
-                    <stop offset="50%" stop-color="#7c3aed"/>
-                    <stop offset="100%" stop-color="#4c1d95"/>
+                  <linearGradient id="gSumGold" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="55%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#b45309"/>
                   </linearGradient>
                 </defs>
-                <ellipse cx="18.5" cy="19.5" rx="11.5" ry="8.5" fill="url(#gSumPig)"/>
-                <path d="M12.5 11.5L10.5 7.5C13.5 7.5 15.8 9.2 16.5 11.2" fill="#8b5cf6"/>
-                <rect x="28" y="17.2" width="4" height="4.8" rx="2" fill="#6d28d9"/>
-                <rect x="11.5" y="25.5" width="3.2" height="5" rx="1.6" fill="#5b21b6"/>
-                <rect x="22" y="25.5" width="3.2" height="5" rx="1.6" fill="#5b21b6"/>
-                <rect x="15.5" y="14.2" width="6" height="2" rx="1" fill="#ede9fe"/>
-                <circle cx="24" cy="17.5" r="1.4" fill="#ffffff"/>
+                <path d="M18 4.5l3.7 7.5 8.3 1.2-6 5.8 1.4 8.2L18 23.3l-7.4 3.9 1.4-8.2-6-5.8 8.3-1.2L18 4.5z" fill="url(#gSumGold)"/>
+                <circle cx="18" cy="17" r="3.5" fill="#fffbeb" opacity="0.55"/>
               </svg>
             </div>
-            <div class="summary-label">Tabungan</div>
-            <div class="summary-val val-violet" id="valTabungan">Rp 0</div>
+            <div class="summary-label">Prestasi</div>
+            <div class="summary-val val-emerald" id="valPrestasi">0 Poin</div>
           </div>
         </section>
 
@@ -1402,10 +1468,10 @@
             <div class="cbt-text-wrap">
               <div class="cbt-live-chip">
                 <span class="cbt-pulse-dot"></span>
-                <span>CBT MTs ITTIFAQ • KUNCI LAYAR</span>
+                <span>CBT • KUNCI LAYAR</span>
               </div>
               <h2 class="cbt-title">PORTAL UJIAN ONLINE</h2>
-              <p class="cbt-desc">Ujian Semester, Susulan &amp; Tryout CBT</p>
+              <p class="cbt-desc">Ujian Semester &amp; Susulan</p>
             </div>
           </div>
           <div class="cbt-go-pill">
@@ -1524,27 +1590,25 @@
               <span class="menu-label">Keuangan</span>
             </button>
 
-            <!-- 6. TABUNGAN -->
-            <button type="button" class="menu-tile" onclick="bukaSheetInfo('tabungan')">
+            <!-- 6. KARTU PELAJAR DIGITAL -->
+            <button type="button" class="menu-tile" onclick="bukaModalKartuPelajar()">
               <div class="squircle-3d sq-pink">
                 <svg viewBox="0 0 36 36" fill="none">
                   <defs>
-                    <linearGradient id="gTabBody" x1="18" y1="8" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="gKpBody" x1="18" y1="6" x2="18" y2="30" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#ffffff"/>
                       <stop offset="100%" stop-color="#fce7f3"/>
                     </linearGradient>
                   </defs>
-                  <circle cx="18.5" cy="8.5" r="3" fill="#fde047"/>
-                  <ellipse cx="18" cy="20.2" rx="10.5" ry="7.6" fill="url(#gTabBody)"/>
-                  <path d="M12.5 13.5L10.8 10.2C13.4 10.2 15.2 11.4 16 13" fill="#fbcfe8"/>
-                  <rect x="27.2" y="18.2" width="3.5" height="4.2" rx="1.7" fill="#fdf2f8"/>
-                  <rect x="11.8" y="25.6" width="3" height="4.4" rx="1.5" fill="#fbcfe8"/>
-                  <rect x="21.4" y="25.6" width="3" height="4.4" rx="1.5" fill="#fbcfe8"/>
-                  <rect x="15.5" y="15.4" width="5.4" height="1.8" rx="0.9" fill="#db2777" opacity="0.7"/>
-                  <circle cx="23.2" cy="18.5" r="1.35" fill="#be185d"/>
+                  <rect x="7" y="8" width="22" height="20" rx="4.5" fill="url(#gKpBody)"/>
+                  <circle cx="13.5" cy="15.5" r="3" fill="#db2777"/>
+                  <path d="M9.8 23.2c.6-2.2 2.2-3.2 3.7-3.2s3.1 1 3.7 3.2H9.8z" fill="#ec4899"/>
+                  <rect x="19" y="13.5" width="7" height="2.2" rx="1.1" fill="#be185d" opacity="0.8"/>
+                  <rect x="19" y="17.5" width="5.5" height="2" rx="1" fill="#f472b6"/>
+                  <rect x="19" y="21.2" width="6.5" height="2" rx="1" fill="#f9a8d4"/>
                 </svg>
               </div>
-              <span class="menu-label">Tabungan</span>
+              <span class="menu-label">Kartu<br/>Pelajar</span>
             </button>
 
             <!-- 7. PENGUMUMAN -->
@@ -1986,6 +2050,22 @@
           &#128274; Kunci Kembali Folder
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 7: KARTU PELAJAR DIGITAL PER SISWA ================= -->
+  <div id="modalKartuPelajar" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalKartuPelajar')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3 style="margin:0;">Kartu Pelajar Digital</h3>
+        <button type="button" class="btn-close-x" onclick="tutupModal('modalKartuPelajar')">&times;</button>
+      </div>
+      <div class="sem-tabs" style="grid-template-columns:1fr 1fr;" id="tabSisiKP">
+        <button type="button" class="sem-tab-btn active" onclick="pilihSisiKP_('depan', this)">Tampak Depan</button>
+        <button type="button" class="sem-tab-btn" onclick="pilihSisiKP_('belakang', this)">Tampak Belakang (QR)</button>
+      </div>
+      <div id="wadahKartuPelajar" class="kp-stage"></div>
     </div>
   </div>
 
@@ -2694,24 +2774,186 @@
       showToast('Pengajuan ' + jenis + ' dicatat untuk Wali Kelas.');
     }
 
+    const STORAGE_KEY_POIN = 'mti_portal_poin_v1';
+    let dataPoinAktif = null;
+    let sisiKPAktif = 'depan';
+
+    function renderLencanaPrestasi_(poin) {
+      const el = document.getElementById('lencanaPrestasiUI');
+      if (!el) return;
+      const p = Number(poin) || 0;
+      if (p >= 100) { el.className = 'avatar-award tampil aw-emerald'; el.textContent = '👑 Istimewa'; }
+      else if (p >= 60) { el.className = 'avatar-award tampil aw-gold'; el.textContent = '🏆 Teladan'; }
+      else if (p >= 30) { el.className = 'avatar-award tampil aw-silver'; el.textContent = '🥈 Prestasi'; }
+      else if (p >= 10) { el.className = 'avatar-award tampil aw-bronze'; el.textContent = '⭐ Bintang'; }
+      else { el.className = 'avatar-award'; el.textContent = ''; }
+    }
+
+    function perbaruiRingkasanPoinUI_(data) {
+      if (!data) return;
+      const elPel = document.getElementById('valPelanggaran');
+      const elPre = document.getElementById('valPrestasi');
+      const totPel = (data.pelanggaran && data.pelanggaran.total) || 0;
+      const totPre = (data.prestasi && data.prestasi.total) || 0;
+      if (elPel) {
+        elPel.textContent = totPel + ' Poin';
+        elPel.className = 'summary-val ' + (totPel > 0 ? 'val-danger' : 'val-emerald');
+      }
+      if (elPre) elPre.textContent = totPre + ' Poin';
+      renderLencanaPrestasi_(totPre);
+    }
+
+    async function muatPoinDariServer_(paksaSegarkan, senyap) {
+      const p = muatProfilTersimpan_();
+      if (!p) { renderLencanaPrestasi_(0); return; }
+      const cacheKey = STORAGE_KEY_POIN + '_' + p.nisn;
+      if (!paksaSegarkan && !dataPoinAktif) {
+        try {
+          const raw = localStorage.getItem(cacheKey);
+          if (raw) { dataPoinAktif = JSON.parse(raw); perbaruiRingkasanPoinUI_(dataPoinAktif); }
+        } catch (e) {}
+      }
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_poin&nisn=' + encodeURIComponent(p.nisn)
+          + '&pass=' + encodeURIComponent(p.passSync || '') + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const hasil = await res.json();
+        if (hasil && hasil.success && hasil.data) {
+          dataPoinAktif = hasil.data;
+          try { localStorage.setItem(cacheKey, JSON.stringify(hasil.data)); } catch (e) {}
+          perbaruiRingkasanPoinUI_(hasil.data);
+          if (!senyap) showToast('Data poin prestasi & pelanggaran diperbarui.');
+        }
+      } catch (e) {}
+    }
+
     function bukaSheetInfo(tipe) {
       const judul = document.getElementById('judulInfoRingkas');
       const isi = document.getElementById('isiInfoRingkas');
-
-      if (tipe === 'tabungan') {
-        judul.textContent = 'Tabungan Siswa';
-        isi.innerHTML = `
-          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
-            Saldo dan riwayat mutasi tabungan akan tampil otomatis setelah sheet tabungan disambungkan ke API Portal.
-          </p>`;
-      } else {
-        judul.textContent = 'Catatan Kedisiplinan';
-        isi.innerHTML = `
-          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
-            Catatan poin kedisiplinan siswa akan tersinkronisasi otomatis dari Guru BK / Wali Kelas.
-          </p>`;
+      const p = muatProfilTersimpan_();
+      if (!p) {
+        judul.textContent = tipe === 'prestasi' ? 'Poin Prestasi' : 'Catatan Pelanggaran';
+        isi.innerHTML = '<div class="empty-state-box">Tautkan akun siswa terlebih dahulu untuk melihat catatan poin.</div>';
+        document.getElementById('modalInfoRingkas').classList.add('open');
+        return;
       }
+
+      const isPre = (tipe === 'prestasi');
+      judul.textContent = isPre ? 'Poin Prestasi & Penghargaan' : 'Catatan Pelanggaran';
+      const src = dataPoinAktif ? (isPre ? dataPoinAktif.prestasi : dataPoinAktif.pelanggaran) : { total: 0, list: [] };
+
+      let html = `
+        <div class="nilai-hero-box" style="background:${isPre ? 'linear-gradient(135deg,#047857,#10b981)' : 'linear-gradient(135deg,#991b1b,#dc2626)'};">
+          <div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;opacity:0.9;">Total ${isPre ? 'Prestasi' : 'Pelanggaran'}</div>
+            <div style="font-size:24px;font-weight:800;margin-top:2px;">${src.total} Poin</div>
+          </div>
+          <button type="button" class="btn-refresh-mini" onclick="muatPoinDariServer_(true,false).then(()=>bukaSheetInfo('${tipe}'))">&#8635; Segarkan</button>
+        </div>`;
+
+      if (isPre) {
+        html += `<div style="font-size:10.5px;color:#475569;margin-bottom:10px;line-height:1.5;background:#f8fafc;padding:8px 10px;border-radius:12px;border:1px solid #e2e8f0;">
+          <b>Tingkatan Lambang:</b> ⭐ 10+ Bintang • 🥈 30+ Prestasi • 🏆 60+ Teladan • 👑 100+ Istimewa
+        </div>`;
+      }
+
+      if (src.list && src.list.length > 0) {
+        html += src.list.map(x => `
+          <div class="list-item-row">
+            <div class="row-main">
+              <div class="row-title">${escHtml_(x.ket)}</div>
+              <div class="row-sub">${escHtml_(x.tgl || '-')}</div>
+            </div>
+            <span class="status-tag ${isPre ? 'tag-lunas' : 'tag-belum'}">${isPre ? '+' : ''}${x.poin} Poin</span>
+          </div>`).join('');
+      } else {
+        html += `<div class="empty-state-box">${isPre ? 'Belum ada catatan prestasi. Terus ukir prestasi terbaik!' : 'Alhamdulillah, tidak ada catatan pelanggaran.'}</div>`;
+      }
+      isi.innerHTML = html;
       document.getElementById('modalInfoRingkas').classList.add('open');
+    }
+
+    function bukaModalKartuPelajar() {
+      sisiKPAktif = 'depan';
+      const tabs = document.querySelectorAll('#tabSisiKP .sem-tab-btn');
+      tabs.forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderKartuPelajarUI_();
+      document.getElementById('modalKartuPelajar').classList.add('open');
+    }
+
+    function pilihSisiKP_(sisi, btnEl) {
+      sisiKPAktif = sisi;
+      document.querySelectorAll('#tabSisiKP .sem-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderKartuPelajarUI_();
+    }
+
+    function renderKartuPelajarUI_() {
+      const box = document.getElementById('wadahKartuPelajar');
+      const p = muatProfilTersimpan_();
+      if (!p) {
+        box.innerHTML = '<div class="empty-state-box" style="width:100%;">Tautkan akun siswa terlebih dahulu untuk menampilkan Kartu Pelajar Digital.</div>';
+        return;
+      }
+      const foto = normalisasiLinkFoto_(p.foto) || 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png';
+
+      if (sisiKPAktif === 'depan') {
+        box.innerHTML = `
+          <div class="kp-card">
+            <div class="kp-corner"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_L6C8cRuk1qMk_v8G6LCjv7R72nF_9P6SgVTRwmmu0vqJcoIfinu0oMKZE_Aextix-A_sIVvnkdqjzlemqVzhyphenhyphensOKGobViRGMv5fn_QmsnSzUWfzkIGFz7jh1sk-L_JYAxGx5MKHn1h0nYnZnj_Yb20CgzV2nBjkHP1smDOpscatLKnVBAE3i1isxoeNO/s708/Kementerian_Agama_new_logo.png" alt="Kemenag"/></div>
+            <div class="kp-head-right">
+              <div>
+                <div style="font-size:6.5px;font-weight:800;color:#64748b;letter-spacing:0.08em;text-transform:uppercase;">Kementerian Agama RI</div>
+                <div style="font-size:9.5px;font-weight:900;color:#2b4c7e;text-transform:uppercase;line-height:1.1;">MTs ITTIFAQ PINGGIR</div>
+              </div>
+              <div style="width:2.5px;height:19px;background:#2b4c7e;border-radius:99px;"></div>
+            </div>
+            <div class="kp-title-big">KARTU PELAJAR</div>
+            <div class="kp-photo-area">
+              <img class="kp-photo-img" src="${escHtml_(foto)}" referrerpolicy="no-referrer" alt="Foto Siswa"/>
+            </div>
+            <div class="kp-name-capsule">
+              <div style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml_(p.nama)}</div>
+              <div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,0.22);color:#dbeafe;font-size:8.5px;font-weight:700;letter-spacing:0.1em;">NISN: ${escHtml_(p.nisn)}</div>
+            </div>
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="kp-card">
+            <div class="kp-back-head">Identitas &amp; Ketentuan</div>
+            <div class="kp-back-body">
+              <table class="kp-back-table">
+                <tr><td style="width:46px;color:#2b4c7e;">Nama</td><td style="width:8px;color:#2b4c7e;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
+                <tr><td style="color:#2b4c7e;">NISN</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.nisn)}</td></tr>
+                <tr><td style="color:#2b4c7e;">Kelas</td><td style="color:#2b4c7e;">:</td><td><span style="background:rgba(226,232,240,0.85);padding:1px 6px;border-radius:4px;border:1px solid #cbd5e1;">${escHtml_(p.kelas)}</span></td></tr>
+                <tr><td style="color:#2b4c7e;">TTL</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
+                <tr><td style="color:#2b4c7e;">Alamat</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
+              </table>
+              <div style="border-top:1.5px dashed rgba(43,76,126,0.4);margin:8px 0;"></div>
+              <div style="font-size:8px;font-weight:900;color:#2b4c7e;text-transform:uppercase;margin-bottom:4px;">Ketentuan Siswa:</div>
+              <ol style="margin:0;padding-left:14px;font-size:7px;font-weight:700;line-height:1.45;color:#1e293b;">
+                <li>Bertaqwa kepada Allah SWT.</li>
+                <li>Hormat dan patuh pada orang tua dan guru.</li>
+                <li>Sanggup mematuhi tata tertib MTs Ittifaq.</li>
+                <li>Kartu ini berlaku selama menjadi siswa/i.</li>
+              </ol>
+            </div>
+            <div class="kp-back-foot">
+              <div style="width:64px;height:64px;background:#fff;padding:4px;border-radius:8px;border:1px solid rgba(43,76,126,0.3);box-shadow:0 3px 8px rgba(0,0,0,0.12);">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR NISN"/>
+              </div>
+              <div style="text-align:center;width:120px;font-size:7.5px;color:#1e293b;position:relative;">
+                <div style="font-weight:700;">Kepala Madrasah,</div>
+                <div style="position:relative;height:50px;display:flex;align-items:center;justify-content:center;">
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-6px;top:0;height:54px;mix-blend-mode:multiply;opacity:0.9;" alt="Stempel"/>
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:40px;mix-blend-mode:multiply;margin-left:12px;" alt="TTD"/>
+                </div>
+                <div style="font-weight:900;text-decoration:underline;font-size:8px;">TUMIRAH, S.Pd.</div>
+              </div>
+            </div>
+          </div>`;
+      }
     }
 
     // =========================================================================
@@ -2812,6 +3054,8 @@
           nama: hasil.data.nama,
           kelas: hasil.data.kelas,
           foto: hasil.data.foto || '',
+          ttl: hasil.data.ttl || '-',
+          alamat: hasil.data.alamat || '-',
           passSync: pass,
           tertaut: true,
           lastSync: Date.now()
@@ -2852,6 +3096,8 @@
             nama: hasil.data.nama,
             kelas: hasil.data.kelas,
             foto: hasil.data.foto || '',
+            ttl: hasil.data.ttl || '-',
+            alamat: hasil.data.alamat || '-',
             lastSync: Date.now()
           });
           localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(update));
@@ -2975,6 +3221,7 @@
     if (muatProfilTersimpan_()) {
       setTimeout(() => segarkanDataDariServer_(true), 1200);
       setTimeout(() => muatTunggakanDariServer_(false, true), 1800);
+      setTimeout(() => muatPoinDariServer_(false, true), 2100);
     }
   </script>
 </body>
