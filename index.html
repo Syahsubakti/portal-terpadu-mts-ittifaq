@@ -1471,7 +1471,7 @@
         </section>
 
         <!-- 4. BANNER MEMANJANG KHUSUS: UJIAN CBT -->
-        <a href="javascript:void(0)" onclick="bukaPortalCBT()" class="cbt-hero-banner">
+        <a href="javascript:void(0)" id="bannerPortalCBT" style="display:none;" onclick="bukaPortalCBT()" class="cbt-hero-banner">
           <div class="cbt-banner-left">
             <div class="cbt-3d-badge">
               <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
@@ -2234,7 +2234,14 @@
       else if (namaTab === 'riwayat') { muatAbsensiDariServer_(false, false); }
     }
 
-    function bukaPortalCBT() { window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN; }
+    function bukaPortalCBT() {
+      if (!muatProfilTersimpan_()) {
+        bukaModalTautkanAkun();
+        showToast('Tautkan akun siswa terlebih dahulu untuk mengakses Portal Ujian Online.');
+        return;
+      }
+      window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN;
+    }
     function bukaLinkKonfig(jenis) {
       if (jenis === 'tryout') window.location.href = CONFIG_PORTAL.LINK_TRYOUT;
       else if (jenis === 'hasil') window.location.href = CONFIG_PORTAL.LINK_HASIL;
@@ -3176,6 +3183,8 @@
       const labelPeran = document.getElementById('labelPeranUI');
       const labelKlsJadwal = document.getElementById('labelKelasJadwal');
       const statusNotif = document.getElementById('statusTautanNotif');
+      const bannerCbt = document.getElementById('bannerPortalCBT');
+      if (bannerCbt) bannerCbt.style.display = p ? 'flex' : 'none';
 
       if (p) {
         namaEl.textContent = p.nama;
@@ -3504,6 +3513,11 @@
     document.querySelectorAll('.sheet-backdrop').forEach(el => {
       obsScrollSiswa.observe(el, { attributes: true, attributeFilter: ['class'] });
     });
+
+    /* Simetris vertikal logo & judul antara bilah status transparan dan kartu profil */
+    .sticky-top-group .hero-header {
+      padding-top: calc(2px + var(--app-status-bar, 14px)) !important;
+    }
   </script>
 </body>
 </html>
