@@ -1752,12 +1752,14 @@
       <div id="view-riwayat" class="tab-view">
         <div class="section-card">
           <div class="section-head">
-            <h3>Riwayat Kehadiran</h3>
-            <span class="status-tag tag-info">Siap Sinkron</span>
+            <h3>Kehadiran &amp; Izin</h3>
+            <button type="button" class="btn-refresh-mini" id="btnRefreshAbsensi" onclick="muatAbsensiDariServer_(true, false)">&#8635; Segarkan</button>
           </div>
-          <p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55;">
-            Catatan masuk harian (Hadir, Izin, Sakit, Alpha) akan terisi otomatis begitu modul absensi harian dihubungkan ke API Portal.
-          </p>
+          <div class="sem-tabs" style="grid-template-columns:1fr 1fr;" id="tabSisiRiwayat">
+            <button type="button" class="sem-tab-btn active" onclick="pilihTabRiwayat_('absen', this)">Riwayat Masuk</button>
+            <button type="button" class="sem-tab-btn" onclick="pilihTabRiwayat_('izin', this)">Status Izin / Sakit</button>
+          </div>
+          <div id="kontenRiwayat"></div>
         </div>
       </div>
 
@@ -2196,6 +2198,7 @@
         muatJadwalKelasDariServer_(false);
       }
       else if (namaTab === 'tunggakan') { muatTunggakanDariServer_(false, false); }
+      else if (namaTab === 'riwayat') { muatAbsensiDariServer_(false, false); }
     }
 
     function bukaPortalCBT() { window.location.href = CONFIG_PORTAL.LINK_CBT_UJIAN; }
@@ -2766,12 +2769,173 @@
       document.getElementById('modalIzin').classList.add('open');
     }
 
-    function kirimFormIzin(e) {
+    const STORAGE_KEY_ABSENSI = 'mti_portal_absensi_v1';
+    let dataAbsensiAktif = null;
+    let tabRiwayatAktif = 'absen';
+
+    function perbaruiKartuKehadiranBeranda_(rekap) {
+      if (!rekap) return;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = Number(v) || 0; };
+      setTxt('statHadir', rekap.hadir);
+      setTxt('statIzin',  rekap.izin);
+      setTxt('statSakit', rekap.sakit);
+      setTxt('statAlpha', rekap.alpha);
+    }
+
+    function pilihTabRiwayat_(tab, btnEl) {
+      tabRiwayatAktif = tab;
+      document.querySelectorAll('#tabSisiRiwayat .sem-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderKontenRiwayat_();
+    }
+
+    function renderKontenRiwayat_() {
+      const box = document.getElementById('kontenRiwayat');
+      if (!box) return;
+      const p = muatProfilTersimpan_();
+      if (!p) {
+        box.innerHTML = `<div class="empty-state-box">Tautkan akun siswa terlebih dahulu untuk melihat riwayat kehadiran dan status izin.</div>`;
+        return;
+      }
+      if (!dataAbsensiAktif) {
+        box.innerHTML = '<div class="skeleton-row"></div><div class="skeleton-row"></div>';
+        return;
+      }
+
+      if (tabRiwayatAktif === 'absen') {
+        const list = dataAbsensiAktif.riwayat || [];
+        if (list.length === 0) {
+          box.innerHTML = `<div class="empty-state-box">Belum ada catatan kehadiran untuk <b>${escHtml_(p.nama)}</b>.</div>`;
+          return;
+        }
+        box.innerHTML = list.map(r => {
+          const up = String(r.status || '').toUpperCase();
+          const cls = up.includes('HADIR') ? 'tag-lunas' : (up.includes('IZIN') || up.includes('TERLAMBAT') ? 'tag-info' : 'tag-belum');
+          return `
+            <div class="list-item-row">
+              <div class="time-chip">${escHtml_(r.jam || '-')}</div>
+              <div class="row-main">
+                <div class="row-title">${escHtml_(r.tgl)}</div>
+                <div class="row-sub">${escHtml_(r.ket || 'Tercatat oleh sistem piket')}</div>
+              </div>
+              <span class="status-tag ${cls}">${escHtml_(r.status)}</span>
+            </div>`;
+        }).join('');
+      } else {
+        const list = dataAbsensiAktif.pengajuan || [];
+        if (list.length === 0) {
+          box.innerHTML = `<div class="empty-state-box">Belum ada riwayat pengajuan izin atau sakit.</div>`;
+          return;
+        }
+        box.innerHTML = list.map(z => {
+          const cls = z.status === 'DISETUJUI' ? 'tag-lunas' : (z.status === 'DITOLAK' ? 'tag-belum' : 'tag-info');
+          const lbl = z.status === 'DISETUJUI' ? 'Disetujui' : (z.status === 'DITOLAK' ? 'Ditolak' : 'Menunggu Walas');
+          return `
+            <div class="list-item-row" style="align-items:flex-start;">
+              <div class="row-main">
+                <div class="row-title">${escHtml_(z.jenis)} • ${escHtml_(z.tgl)}</div>
+                <div class="row-sub" style="line-height:1.4;">${escHtml_(z.alasan)}</div>
+                ${z.oleh && z.oleh !== '-' ? `<div class="row-sub" style="color:#047857;">Verifikator: ${escHtml_(z.oleh)}</div>` : ''}
+              </div>
+              <span class="status-tag ${cls}">${lbl}</span>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    async function muatAbsensiDariServer_(paksaSegarkan, senyap) {
+      const p = muatProfilTersimpan_();
+      const btn = document.getElementById('btnRefreshAbsensi');
+      if (!p) {
+        dataAbsensiAktif = null;
+        perbaruiKartuKehadiranBeranda_({ hadir: 0, izin: 0, sakit: 0, alpha: 0 });
+        if (!senyap) renderKontenRiwayat_();
+        return;
+      }
+
+      const cacheKey = STORAGE_KEY_ABSENSI + '_' + p.nisn;
+      if (!paksaSegarkan && !dataAbsensiAktif) {
+        try {
+          const raw = localStorage.getItem(cacheKey);
+          if (raw) {
+            dataAbsensiAktif = JSON.parse(raw);
+            perbaruiKartuKehadiranBeranda_(dataAbsensiAktif.rekap);
+          }
+        } catch (e) {}
+      }
+      if (!senyap) {
+        renderKontenRiwayat_();
+        if (btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+      }
+
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_absensi&nisn=' + encodeURIComponent(p.nisn)
+          + '&pass=' + encodeURIComponent(p.passSync || '')
+          + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const hasil = await res.json();
+        if (hasil && hasil.success && hasil.data) {
+          dataAbsensiAktif = hasil.data;
+          try { localStorage.setItem(cacheKey, JSON.stringify(hasil.data)); } catch (e) {}
+          perbaruiKartuKehadiranBeranda_(hasil.data.rekap);
+          if (!senyap) {
+            renderKontenRiwayat_();
+            if (paksaSegarkan) showToast('Data kehadiran & izin diperbarui.');
+          }
+        }
+      } catch (err) {
+        if (!senyap && !dataAbsensiAktif) {
+          document.getElementById('kontenRiwayat').innerHTML =
+            `<div class="empty-state-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${escHtml_(err.message)}</div>`;
+        }
+      } finally {
+        if (!senyap && btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
+    async function kirimFormIzin(e) {
       e.preventDefault();
+      const p = muatProfilTersimpan_();
+      if (!p) {
+        tutupModal('modalIzin');
+        bukaModalTautkanAkun();
+        showToast('Tautkan akun siswa terlebih dahulu.');
+        return;
+      }
+
+      const btn = e.target.querySelector('button[type="submit"]');
       const jenis = document.getElementById('inpJenisIzin').value;
-      tutupModal('modalIzin');
-      document.getElementById('inpAlasanIzin').value = '';
-      showToast('Pengajuan ' + jenis + ' dicatat untuk Wali Kelas.');
+      const tanggal = document.getElementById('inpTglIzin').value;
+      const alasan = document.getElementById('inpAlasanIzin').value.trim();
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengirim ke Wali Kelas...'; }
+      try {
+        const base = pastikanUrlApi_();
+        const res = await fetch(base, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_kirim_izin',
+            nisn: p.nisn,
+            pass: p.passSync || '',
+            jenis: jenis,
+            tanggal: tanggal,
+            alasan: alasan
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal mengirim pengajuan.');
+
+        tutupModal('modalIzin');
+        document.getElementById('inpAlasanIzin').value = '';
+        showToast(hasil.message || 'Pengajuan terkirim ke Wali Kelas.');
+        muatAbsensiDariServer_(true, true);
+      } catch (err) {
+        showToast(err.message || 'Gagal mengirim pengajuan.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Kirim Pengajuan ke Wali Kelas'; }
+      }
     }
 
     const STORAGE_KEY_POIN = 'mti_portal_poin_v1';
@@ -3223,6 +3387,28 @@
       setTimeout(() => muatTunggakanDariServer_(false, true), 1800);
       setTimeout(() => muatPoinDariServer_(false, true), 2100);
     }
+    // Auto-Sync Senyap Saat Aplikasi Dibuka / Kembali Aktif dari Background
+    let lastAutoSyncPortal = 0;
+    function jalankanAutoSyncBeranda_() {
+      const now = Date.now();
+      if (now - lastAutoSyncPortal < 12000) return;
+      lastAutoSyncPortal = now;
+      muatInfoDariServer_(false, true);
+      if (muatProfilTersimpan_()) {
+        muatPoinDariServer_(false, true);
+        muatTunggakanDariServer_(false, true);
+        muatAbsensiDariServer_(false, true);
+      }
+    }
+    if (muatProfilTersimpan_()) {
+      setTimeout(() => muatAbsensiDariServer_(false, true), 2400);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') jalankanAutoSyncBeranda_();
+    });
+    window.addEventListener('pageshow', (ev) => {
+      if (ev.persisted) jalankanAutoSyncBeranda_();
+    });
   </script>
 </body>
 </html>
