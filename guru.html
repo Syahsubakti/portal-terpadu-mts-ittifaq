@@ -71,13 +71,17 @@
     /* ================= HEADER ZAMRUD (SERASI INDEX.HTML) ================= */
     .hero-header {
       position: relative;
-      /* Disamakan dengan gradasi terang index.html agar masjid lebih menonjol */
       background: linear-gradient(135deg, #065f46 0%, #047857 46%, #15803d 100%);
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 62px;
+      padding: calc(16px + var(--app-status-bar, 0px)) 16px 62px;
       color: #ffffff;
       overflow: hidden;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
+    }
+
+    /* Simetris vertikal logo & judul antara bilah status transparan dan kartu profil */
+    .sticky-top-group .hero-header {
+      padding-top: calc(2px + var(--app-status-bar, 14px)) !important;
     }
 
     .hero-header::before {
@@ -101,7 +105,7 @@
       height: 100%;
       object-fit: cover;
       object-position: right bottom;
-      opacity: 0.3;
+      opacity: 0.28;
       pointer-events: none;
       z-index: 0;
       display: none;
@@ -1000,7 +1004,6 @@
     const CONFIG_GURU = {
       PIN_OPERATOR: '160188',
       URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
-      /* Tempelkan URL gambar PNG/JPG ilustrasi masjid di baris bawah ini */
       URL_BG_MASJID: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg',
       LINK_BOS: 'GANTI_LINK_BOS_MADRASAH',
       LINK_PKKM: 'GANTI_LINK_PKKM'
@@ -1610,11 +1613,6 @@
     if (sesiGuru && sesiGuru.id) {
       terapkanIdentitasPeran_();
       muatDataHomeGuru_(false);
-    }
-
-    /* Simetris vertikal logo & judul antara bilah status transparan dan kartu profil */
-    .sticky-top-group .hero-header {
-      padding-top: calc(2px + var(--app-status-bar, 14px)) !important;
     }
   </script>
 </body>
