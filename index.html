@@ -1938,11 +1938,18 @@
       </div>
 
       <div id="boxFormTaut">
-        <p style="margin:0 0 14px;font-size:12px;color:#475569;line-height:1.55;">
-          Masukkan <b>NISN</b> dan <b>Password Kartu Ujian</b> satu kali saja. Nama lengkap, kelas, foto profil, jadwal, dan nilai CBT akan ditarik otomatis dari database madrasah.
-        </p>
+        <div class="sem-tabs" style="grid-template-columns:1fr 1fr;" id="tabModeLogin">
+          <button type="button" class="sem-tab-btn active" onclick="pilihModeLogin_('siswa', this)">Masuk Siswa</button>
+          <button type="button" class="sem-tab-btn" onclick="pilihModeLogin_('guru', this)">Guru / Kamad</button>
+        </div>
+
         <div id="errSyncBox" class="err-box-sync"></div>
-        <form onsubmit="prosesTautkanDariSheet_(event)">
+
+        <!-- Form Siswa -->
+        <form id="formLoginSiswa" onsubmit="prosesTautkanDariSheet_(event)">
+          <p style="margin:0 0 12px;font-size:12px;color:#475569;line-height:1.5;">
+            Masukkan <b>NISN</b> dan <b>Password Kartu Ujian</b> satu kali saja.
+          </p>
           <div class="form-field">
             <label>NISN Peserta</label>
             <input type="text" id="inpNisnSync" inputmode="numeric" autocomplete="off" placeholder="Contoh: 0136973845" required />
@@ -1951,7 +1958,23 @@
             <label>Password Kartu Ujian</label>
             <input type="password" id="inpPassSync" autocomplete="off" placeholder="Masukkan password siswa" required />
           </div>
-          <button type="submit" id="btnSubmitSync" class="btn-primary-full">Verifikasi &amp; Tautkan Perangkat</button>
+          <button type="submit" id="btnSubmitSync" class="btn-primary-full">Verifikasi &amp; Tautkan Siswa</button>
+        </form>
+
+        <!-- Form Guru / Kamad / OP -->
+        <form id="formLoginGuru" style="display:none;" onsubmit="prosesLoginGuruPortal_(event)">
+          <p style="margin:0 0 12px;font-size:12px;color:#475569;line-height:1.5;">
+            Masuk menggunakan <b>ID Guru</b> dan <b>Password</b> dari Data Guru MTs Ittifaq.
+          </p>
+          <div class="form-field">
+            <label>ID / Username Guru</label>
+            <input type="text" id="inpIdGuruSync" autocomplete="off" style="text-transform:uppercase;" placeholder="Contoh: GRSYA" required />
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <input type="password" id="inpPassGuruSync" inputmode="numeric" autocomplete="off" placeholder="Masukkan password guru" required />
+          </div>
+          <button type="submit" id="btnSubmitGuruSync" class="btn-primary-full">Masuk Portal Pendidik</button>
         </form>
       </div>
     </div>
@@ -2059,6 +2082,11 @@
   <div id="toastBar" class="toast-bar"></div>
 
   <script>
+    const STORAGE_KEY_GURU = 'mti_portal_guru_v1';
+    if (localStorage.getItem(STORAGE_KEY_GURU)) {
+      window.location.replace('guru.html');
+    }
+    
     // =========================================================================
     // KONFIGURASI TERPUSAT (TEMPEL 1x URL WEB APP APPS SCRIPT .../exec DI SINI)
     // =========================================================================
@@ -3179,6 +3207,46 @@
       const res = await fetch(url, { method: 'GET', cache: 'no-store' });
       if (!res.ok) throw new Error('Server mengembalikan status ' + res.status);
       return await res.json();
+    }
+
+    function pilihModeLogin_(mode, btnEl) {
+      document.querySelectorAll('#tabModeLogin .sem-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('formLoginSiswa').style.display = (mode === 'siswa') ? 'block' : 'none';
+      document.getElementById('formLoginGuru').style.display  = (mode === 'guru')  ? 'block' : 'none';
+      const errBox = document.getElementById('errSyncBox');
+      if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+    }
+
+    async function prosesLoginGuruPortal_(e) {
+      e.preventDefault();
+      const id = document.getElementById('inpIdGuruSync').value.trim().toUpperCase();
+      const pass = document.getElementById('inpPassGuruSync').value.trim();
+      const btn = document.getElementById('btnSubmitGuruSync');
+      const errBox = document.getElementById('errSyncBox');
+
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi Akun Pendidik...';
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_login_guru&id=' + encodeURIComponent(id) + '&pass=' + encodeURIComponent(pass);
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'ID atau Password tidak sesuai.');
+        }
+        const sesiGuru = Object.assign({}, hasil.data, { passSync: pass, lastSync: Date.now() });
+        localStorage.setItem(STORAGE_KEY_GURU, JSON.stringify(sesiGuru));
+        localStorage.removeItem(STORAGE_KEY_PROFIL);
+        window.location.replace('guru.html');
+      } catch (err) {
+        errBox.textContent = err.message || 'Gagal menghubungi server madrasah.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Portal Pendidik';
+      }
     }
 
     async function prosesTautkanDariSheet_(e) {
