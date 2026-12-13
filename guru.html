@@ -71,8 +71,9 @@
     /* ================= HEADER ZAMRUD (SERASI INDEX.HTML) ================= */
     .hero-header {
       position: relative;
-      background: linear-gradient(135deg, #022c22 0%, #065f46 52%, #047857 100%);
-      padding: calc(16px + var(--app-status-bar, 0px)) 16px 62px;
+      /* Disamakan dengan gradasi terang index.html agar masjid lebih menonjol */
+      background: linear-gradient(135deg, #065f46 0%, #047857 46%, #15803d 100%);
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 62px;
       color: #ffffff;
       overflow: hidden;
       border-bottom-left-radius: 26px;
@@ -100,7 +101,7 @@
       height: 100%;
       object-fit: cover;
       object-position: right bottom;
-      opacity: 0.2;
+      opacity: 0.3;
       pointer-events: none;
       z-index: 0;
       display: none;
