@@ -3282,6 +3282,17 @@
         localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(profilBaru));
         terapkanProfilUI_();
 
+        // Reset memori akun sebelumnya & langsung tarik seluruh data siswa baru
+        dataTunggakanAktif = null;
+        dataPoinAktif = null;
+        dataAbsensiAktif = null;
+        const elT = document.getElementById('valTunggakan');
+        if (elT) { elT.textContent = 'Memuat...'; elT.className = 'summary-val'; }
+        muatTunggakanDariServer_(true, true);
+        muatPoinDariServer_(true, true);
+        muatAbsensiDariServer_(true, true);
+        muatInfoDariServer_(true, true);
+
         if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function') {
           try { window.AndroidApp.daftarNotifikasi(profilBaru.nisn, profilBaru.kelas); } catch (err) {}
         }
