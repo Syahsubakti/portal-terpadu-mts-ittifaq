@@ -215,7 +215,7 @@
       position: relative;
       z-index: 3;
       padding: 0 14px;
-      margin-top: 0; 
+      margin-top: 0;
       padding-top: 4px;
     }
 
@@ -1325,85 +1325,89 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
     .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Simetris vertikal logo & judul antara bilah status transparan dan kartu profil */
+    .sticky-top-group .hero-header {
+      padding-top: calc(2px + var(--app-status-bar, 14px)) !important;
+    }
   </style>
 </head>
 <body>
-
-  <body>
 
   <div class="app-shell">
 
     <div class="sticky-top-group">
 
       <!-- ================= 1. HEADER HIJAU ZAMRUD + MASJID ================= -->
-      <header class="hero-header">  
-      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg" class="hero-mosque-img" alt="" />
-    
-      <div class="header-top-row">
-        <div class="school-brand">
-          <div class="school-logo-ring">
-            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo MTs Ittifaq" />
+      <header class="hero-header">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg" class="hero-mosque-img" alt="" />
+
+        <div class="header-top-row">
+          <div class="school-brand">
+            <div class="school-logo-ring">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo MTs Ittifaq" />
+            </div>
+            <div class="school-info">
+              <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
+              <p class="school-addr">Jl. Gajah Mada KM 11, Kec. Pinggir<br/>Kab. Bengkalis, Riau</p>
+            </div>
           </div>
-          <div class="school-info">
-            <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
-            <p class="school-addr">Jl. Gajah Mada KM 11, Kec. Pinggir<br/>Kab. Bengkalis, Riau</p>
-          </div>
-        </div>
 
-        <div class="header-actions">
-          <button type="button" class="glass-circle-btn" onclick="bukaModalNotifikasi()" aria-label="Notifikasi">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.75a.75.75 0 01.75.75v.68A6.75 6.75 0 0118.75 11v3.78l1.28 2.13A1.25 1.25 0 0118.96 18.75H5.04a1.25 1.25 0 01-1.07-1.84l1.28-2.13V11a6.75 6.75 0 016-6.82V3.5a.75.75 0 01.75-.75z" opacity="0.92"/>
-              <path d="M9.5 19.75a2.5 2.5 0 005 0h-5z" opacity="0.72"/>
-            </svg>
-            <span class="notif-badge-dot" id="dotNotifHeader"></span>
-          </button>
-          <button type="button" class="glass-circle-btn" onclick="bukaModalTautkanAkun()" aria-label="Profil & Tautan Perangkat">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="12" cy="8.2" r="4" opacity="0.95"/>
-              <path d="M4.6 19.5c.8-3.4 3.7-5.5 7.4-5.5s6.6 2.1 7.4 5.5a1 1 0 01-.97 1.25H5.57a1 1 0 01-.97-1.25z" opacity="0.82"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- ================= KONTEN UTAMA ================= -->
-    <div class="sticky-profile-slot">
-
-      <!-- 2. KARTU PROFIL SISWA -->
-      <section class="profile-card">
-        <div class="avatar-wrap" onclick="bukaModalTautkanAkun()" title="Ketuk untuk tautkan / sinkronkan akun siswa">
-          <div class="avatar-inner" id="avatarSiswa">MT</div>
-          <span id="lencanaPrestasiUI" class="avatar-award"></span>
-        </div>
-        <div class="profile-text">
-          <div class="profile-greet">Assalamu'alaikum,</div>
-          <div class="profile-name" id="namaSiswaUI">Belum Ditautkan</div>
-          <div class="profile-meta">
-            <span class="profile-meta-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="9" cy="8" r="3.5"/>
-                <path d="M2.5 19c.6-2.8 3-4.5 6.5-4.5s5.9 1.7 6.5 4.5H2.5z"/>
-                <circle cx="17" cy="9.5" r="2.5" opacity="0.65"/>
-                <path d="M16.5 14.8c2.2.3 4 1.6 4.5 4.2h-3.8c-.2-1.6-.9-3-1.9-3.9.4-.2.8-.3 1.2-.3z" opacity="0.65"/>
+          <div class="header-actions">
+            <button type="button" class="glass-circle-btn" onclick="bukaModalNotifikasi()" aria-label="Notifikasi">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.75a.75.75 0 01.75.75v.68A6.75 6.75 0 0118.75 11v3.78l1.28 2.13A1.25 1.25 0 0118.96 18.75H5.04a1.25 1.25 0 01-1.07-1.84l1.28-2.13V11a6.75 6.75 0 016-6.82V3.5a.75.75 0 01.75-.75z" opacity="0.92"/>
+                <path d="M9.5 19.75a2.5 2.5 0 005 0h-5z" opacity="0.72"/>
               </svg>
-            </span>
-            <span id="metaSiswaUI">Ketuk tombol Tautkan di kanan</span>
+              <span class="notif-badge-dot" id="dotNotifHeader"></span>
+            </button>
+            <button type="button" class="glass-circle-btn" onclick="bukaModalTautkanAkun()" aria-label="Profil & Tautan Perangkat">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8.2" r="4" opacity="0.95"/>
+                <path d="M4.6 19.5c.8-3.4 3.7-5.5 7.4-5.5s6.6 2.1 7.4 5.5a1 1 0 01-.97 1.25H5.57a1 1 0 01-.97-1.25z" opacity="0.82"/>
+              </svg>
+            </button>
           </div>
         </div>
-        <button type="button" class="role-pill belum-taut" id="btnRolePill" onclick="bukaModalTautkanAkun()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3L1 8.5l11 5.5 9-4.5V16h2V8.5L12 3z"/>
-            <path d="M5 12.2V16c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-3.8l-7 3.5-7-3.5z" opacity="0.82"/>
-          </svg>
-          <span id="labelPeranUI">Tautkan</span>
-        </button>
-      </section>
+      </header>
+
+      <!-- ================= KONTEN UTAMA ================= -->
+      <div class="sticky-profile-slot">
+
+        <!-- 2. KARTU PROFIL SISWA -->
+        <section class="profile-card">
+          <div class="avatar-wrap" onclick="bukaModalTautkanAkun()" title="Ketuk untuk tautkan / sinkronkan akun siswa">
+            <div class="avatar-inner" id="avatarSiswa">MT</div>
+            <span id="lencanaPrestasiUI" class="avatar-award"></span>
+          </div>
+          <div class="profile-text">
+            <div class="profile-greet">Assalamu'alaikum,</div>
+            <div class="profile-name" id="namaSiswaUI">Belum Ditautkan</div>
+            <div class="profile-meta">
+              <span class="profile-meta-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="9" cy="8" r="3.5"/>
+                  <path d="M2.5 19c.6-2.8 3-4.5 6.5-4.5s5.9 1.7 6.5 4.5H2.5z"/>
+                  <circle cx="17" cy="9.5" r="2.5" opacity="0.65"/>
+                  <path d="M16.5 14.8c2.2.3 4 1.6 4.5 4.2h-3.8c-.2-1.6-.9-3-1.9-3.9.4-.2.8-.3 1.2-.3z" opacity="0.65"/>
+                </svg>
+              </span>
+              <span id="metaSiswaUI">Ketuk tombol Tautkan di kanan</span>
+            </div>
+          </div>
+          <button type="button" class="role-pill belum-taut" id="btnRolePill" onclick="bukaModalTautkanAkun()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L1 8.5l11 5.5 9-4.5V16h2V8.5L12 3z"/>
+              <path d="M5 12.2V16c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-3.8l-7 3.5-7-3.5z" opacity="0.82"/>
+            </svg>
+            <span id="labelPeranUI">Tautkan</span>
+          </button>
+        </section>
 
       </div>
-  </div>
-  <main class="main-container">
+    </div>
+
+    <main class="main-container">
 
       <!-- ========================================================
            TAB 1: BERANDA UTAMA
@@ -1830,7 +1834,7 @@
               </div>
             </div>
             <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
-          </button>          
+          </button>
         </div>
       </div>
 
@@ -2106,7 +2110,7 @@
     if (localStorage.getItem(STORAGE_KEY_GURU)) {
       window.location.replace('guru.html');
     }
-    
+
     // =========================================================================
     // KONFIGURASI TERPUSAT (TEMPEL 1x URL WEB APP APPS SCRIPT .../exec DI SINI)
     // =========================================================================
@@ -3372,6 +3376,9 @@
     }
 
     function lepasTautanAkun_() {
+      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.hapusLanggananNotifikasi === 'function') {
+        try { window.AndroidApp.hapusLanggananNotifikasi(); } catch (e) {}
+      }
       dataJadwalAktif = null;
       localStorage.removeItem(STORAGE_KEY_PROFIL);
       terapkanProfilUI_();
@@ -3513,11 +3520,6 @@
     document.querySelectorAll('.sheet-backdrop').forEach(el => {
       obsScrollSiswa.observe(el, { attributes: true, attributeFilter: ['class'] });
     });
-
-    /* Simetris vertikal logo & judul antara bilah status transparan dan kartu profil */
-    .sticky-top-group .hero-header {
-      padding-top: calc(2px + var(--app-status-bar, 14px)) !important;
-    }
   </script>
 </body>
 </html>
