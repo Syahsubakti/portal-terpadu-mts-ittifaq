@@ -26,6 +26,8 @@
       --logo-geser-x: 0px;
       --logo-geser-y: 0px;
       --logo-skala: 1.04;
+      /* Ganti URL di bawah dengan link gambar PNG/JPG masjid pilihan */
+      --bg-masjid-url: none;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -39,6 +41,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* PENGUNCI SCROLL LATAR BELAKANG SAAT MODAL / SHEET TERBUKA */
+    html.modal-open, body.modal-open {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      touch-action: none;
+    }
+
     .app-shell {
       position: relative;
       width: 100%;
@@ -48,14 +57,25 @@
       background: var(--bg-app);
       box-shadow: 0 0 40px rgba(2, 44, 34, 0.12);
       padding-bottom: calc(96px + var(--safe-bottom));
-      overflow-x: hidden;
+      /* WAJIB clip (bukan hidden) agar position: sticky berjalan sempurna di Android/iOS */
+      overflow-x: clip;
+    }
+
+    /* ================= KUNCI HEADER + KARTU PROFIL DI ATAS (STICKY) ================= */
+    .sticky-top-group {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--bg-app);
+      padding-bottom: 10px;
+      box-shadow: 0 10px 20px -14px rgba(2, 44, 34, 0.18);
     }
 
     /* ================= HEADER ZAMRUD (SERASI INDEX.HTML) ================= */
     .hero-header {
       position: relative;
       background: linear-gradient(135deg, #022c22 0%, #065f46 52%, #047857 100%);
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 68px;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 62px;
       color: #ffffff;
       overflow: hidden;
       border-bottom-left-radius: 26px;
@@ -71,16 +91,34 @@
       height: 190px;
       background: radial-gradient(circle, rgba(254, 240, 138, 0.28) 0%, rgba(16, 185, 129, 0.08) 52%, transparent 72%);
       pointer-events: none;
+      z-index: 1;
     }
+
+    /* Wadah Ilustrasi Masjid PNG / JPG (Otomatis menyatu halus di atas gradasi zamrud) */
+    .hero-mosque-img {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right bottom;
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+    .hero-mosque-img.aktif { display: block; }
 
     .hero-mosque-bg {
       position: absolute;
       right: -8px;
-      bottom: 8px;
+      bottom: 6px;
       width: 185px;
       height: 105px;
       opacity: 0.12;
       pointer-events: none;
+      z-index: 0;
     }
 
     .header-top-row {
@@ -101,8 +139,8 @@
     }
 
     .school-logo-ring {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: #ffffff;
       overflow: hidden;
@@ -158,28 +196,28 @@
     }
     .glass-icon-btn:active { transform: scale(0.92); }
 
-    /* ================= KONTEN UTAMA & KARTU PROFIL ================= */
-    .main-container {
+    /* SLOT KARTU PROFIL DI DALAM STICKY TOP GROUP */
+    .sticky-profile-slot {
       position: relative;
       z-index: 3;
       padding: 0 14px;
-      margin-top: -44px;
+      margin-top: -42px;
     }
 
     .profile-card {
       background: linear-gradient(115deg, #ffffff 0%, #ffffff 68%, #effcf5 100%);
       border-radius: 22px;
-      padding: 15px 15px;
+      padding: 14px 15px;
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 12px 30px -10px rgba(6, 78, 59, 0.15), 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 12px 26px -10px rgba(6, 78, 59, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
       border: 1px solid #ffffff;
     }
 
     .avatar-wrap {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       flex-shrink: 0;
       background: linear-gradient(135deg, #fde047, #059669);
@@ -195,7 +233,7 @@
       border: 2px solid #ffffff;
       background: linear-gradient(145deg, #065f46, #047857);
       color: #fde047;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -211,10 +249,10 @@
     }
 
     .profile-text { min-width: 0; flex: 1; }
-    .profile-greet { font-size: 11.5px; font-weight: 600; color: var(--slate-500); line-height: 1.2; }
+    .profile-greet { font-size: 11px; font-weight: 600; color: var(--slate-500); line-height: 1.2; }
     .profile-name {
       margin: 2px 0 3px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--slate-900);
       white-space: nowrap;
@@ -222,7 +260,7 @@
       text-overflow: ellipsis;
     }
     .profile-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--slate-700);
       white-space: nowrap;
@@ -243,12 +281,19 @@
     .rb-kamad { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
     .rb-op    { background: #022c22; color: #fde047; border: 1px solid #fbbf24; }
 
-    /* ================= 3 KARTU RINGKASAN (SERASI INDEX.HTML) ================= */
+    /* ================= KONTEN YANG BISA DI-SCROLL ================= */
+    .main-container {
+      position: relative;
+      z-index: 2;
+      padding: 4px 14px 0;
+    }
+
+    /* ================= 3 KARTU RINGKASAN ================= */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 4px;
     }
 
     .summary-card {
@@ -272,26 +317,14 @@
       justify-content: center;
     }
 
-    .summary-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--slate-500);
-      line-height: 1.2;
-    }
-
-    .summary-val {
-      margin-top: 4px;
-      font-size: 14.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
+    .summary-label { font-size: 11px; font-weight: 700; color: var(--slate-500); line-height: 1.2; }
+    .summary-val { margin-top: 4px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
     .val-green  { color: #047857; }
     .val-amber  { color: #d97706; }
     .val-danger { color: #dc2626; }
     .val-blue   { color: #1d4ed8; }
 
-    /* ================= HERO BANNER AKADEMIK / OP (SERASI BANNER CBT) ================= */
+    /* ================= HERO BANNER AKADEMIK ================= */
     .hero-banner-card {
       margin-top: 14px;
       padding: 13px 14px;
@@ -385,19 +418,9 @@
       gap: 8px;
       margin-bottom: 14px;
     }
-    .section-head h3 {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--slate-900);
-    }
+    .section-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--slate-900); }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px 6px;
-    }
-
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 6px; }
     .menu-tile {
       display: flex;
       flex-direction: column;
@@ -447,13 +470,7 @@
     .sq-slate  { background: linear-gradient(155deg, #94a3b8, #334155); box-shadow: 0 10px 18px -6px rgba(71, 85, 105, 0.45); }
     .sq-gold   { background: linear-gradient(155deg, #064e3b, #022c22); border: 1.5px solid #fbbf24; box-shadow: 0 10px 18px -6px rgba(2, 44, 34, 0.5); }
 
-    .menu-label {
-      margin-top: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #1e293b;
-      line-height: 1.25;
-    }
+    .menu-label { margin-top: 7px; font-size: 11px; font-weight: 700; color: #1e293b; line-height: 1.25; }
 
     /* ================= TAB VIEWS & LIST ROWS ================= */
     .tab-view { display: none; }
@@ -475,52 +492,26 @@
     .row-title { font-size: 13px; font-weight: 800; color: var(--slate-900); line-height: 1.3; }
     .row-sub { font-size: 11.5px; font-weight: 600; color: var(--slate-500); margin-top: 3px; line-height: 1.45; }
 
-    .tag {
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .tag { padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
     .tag-ok   { background: #dcfce7; color: #047857; }
     .tag-warn { background: #fef3c7; color: #b45309; }
     .tag-err  { background: #fee2e2; color: #dc2626; }
     .tag-info { background: #e0f2fe; color: #0369a1; }
 
     .btn-mini {
-      border: 1px solid #bbf7d0;
-      background: #ecfdf5;
-      color: #047857;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
+      border: 1px solid #bbf7d0; background: #ecfdf5; color: #047857;
+      padding: 6px 11px; border-radius: 999px; font-family: inherit;
+      font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .btn-mini:disabled { opacity: 0.6; }
 
     .btn-act-row { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
-    .btn-ok {
-      border: none; background: #059669; color: #ffffff;
-      padding: 8px 13px; border-radius: 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .btn-no {
-      border: 1px solid #fecaca; background: #fef2f2; color: #dc2626;
-      padding: 8px 13px; border-radius: 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .btn-wa {
-      border: none; background: #16a34a; color: #ffffff;
-      padding: 8px 13px; border-radius: 11px; font-size: 11.5px; font-weight: 800;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .empty-box {
-      padding: 24px 14px; text-align: center; border-radius: 16px;
-      background: #f8fafc; border: 1.5px dashed #cbd5e1; color: #64748b; font-size: 12px; font-weight: 600;
-    }
+    .btn-ok { border: none; background: #059669; color: #ffffff; padding: 8px 13px; border-radius: 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .btn-no { border: 1px solid #fecaca; background: #fef2f2; color: #dc2626; padding: 8px 13px; border-radius: 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .btn-wa { border: none; background: #16a34a; color: #ffffff; padding: 8px 13px; border-radius: 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .empty-box { padding: 24px 14px; text-align: center; border-radius: 16px; background: #f8fafc; border: 1.5px dashed #cbd5e1; color: #64748b; font-size: 12px; font-weight: 600; }
 
-    /* ================= BOTTOM NAV 5 SLOT + TOMBOL KAMERA TENGAH ================= */
+    /* ================= BOTTOM NAV 5 SLOT + KAMERA SCAN DI TENGAH ================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -544,74 +535,47 @@
     }
 
     .nav-btn {
-      border: none;
-      background: transparent;
-      border-radius: 14px;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--slate-500);
-      font-family: inherit;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; background: transparent; border-radius: 14px; padding: 6px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      color: var(--slate-500); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .nav-btn.active { background: #dcfce7; color: #047857; font-weight: 800; }
     .nav-btn svg { width: 20px; height: 20px; }
 
-    /* Tombol Kamera Scan Absensi Menonjol di Tengah Menu Bawah */
     .nav-center-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      border: none;
-      background: transparent;
-      padding: 0 2px 4px;
-      cursor: pointer;
-      font-family: inherit;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      border: none; background: transparent; padding: 0 2px 4px; cursor: pointer; font-family: inherit;
     }
     .nav-cam-fab {
-      width: 54px;
-      height: 54px;
-      margin-top: -26px;
-      margin-bottom: 3px;
-      border-radius: 50%;
+      width: 54px; height: 54px; margin-top: -26px; margin-bottom: 3px; border-radius: 50%;
       background: linear-gradient(145deg, #10b981 0%, #047857 65%, #022c22 100%);
       border: 3.5px solid #ffffff;
       box-shadow: 0 10px 22px -4px rgba(4, 120, 87, 0.55), 0 0 0 1.5px rgba(16, 185, 129, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
+      display: flex; align-items: center; justify-content: center; color: #ffffff;
       transition: transform 0.16s ease;
     }
     .nav-center-wrap:active .nav-cam-fab { transform: scale(0.92); }
     .nav-cam-fab svg { width: 25px; height: 25px; }
-    .nav-center-lbl {
-      font-size: 10px;
-      font-weight: 800;
-      color: #047857;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
+    .nav-center-lbl { font-size: 10px; font-weight: 800; color: #047857; letter-spacing: 0.01em; white-space: nowrap; }
 
-    /* ================= MODAL BOTTOM SHEET ================= */
+    /* ================= MODAL BOTTOM SHEET (ANTI SCROLL TEMBUS) ================= */
     .sheet-backdrop {
       position: fixed; inset: 0; z-index: 90;
-      background: rgba(2, 24, 18, 0.62); backdrop-filter: blur(8px);
+      background: rgba(2, 24, 18, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       display: none; align-items: flex-end; justify-content: center;
+      overscroll-behavior: contain;
+      touch-action: none;
     }
     .sheet-backdrop.open { display: flex; }
 
     .sheet-panel {
-      width: 100%; max-width: 480px; max-height: 88dvh;
+      width: 100%; max-width: 480px; max-height: 86dvh;
       background: #ffffff; border-top-left-radius: 26px; border-top-right-radius: 26px;
-      padding: 12px 18px calc(22px + var(--safe-bottom)); overflow-y: auto;
+      padding: 12px 18px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
     }
     .sheet-panel.dark-vault {
       background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
@@ -626,19 +590,57 @@
     }
     .dark-vault .btn-x { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
-    .form-field { margin-bottom: 12px; }
-    .form-field label {
-      display: block; font-size: 11px; font-weight: 800; color: var(--slate-500);
-      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px;
+    /* ================= MODAL KONFIRMASI CUSTOM SERASI ZAMRUD ================= */
+    .confirm-backdrop {
+      position: fixed; inset: 0; z-index: 110;
+      background: rgba(2, 24, 18, 0.62);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; overscroll-behavior: contain; touch-action: none;
     }
+    .confirm-backdrop.open { display: flex; }
+    .confirm-card {
+      width: 100%; max-width: 340px;
+      background: linear-gradient(165deg, #ffffff 0%, #f0fdf4 100%);
+      border-radius: 26px; padding: 22px 20px 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 50px -12px rgba(2, 44, 34, 0.45);
+      text-align: center;
+      animation: popInCard 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popInCard {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .confirm-icon {
+      width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .confirm-icon.danger { background: linear-gradient(145deg, #fee2e2, #fecaca); color: #dc2626; }
+    .confirm-icon.emerald { background: linear-gradient(145deg, #dcfce7, #bbf7d0); color: #047857; }
+    .confirm-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--slate-900); }
+    .confirm-msg { margin: 7px 0 18px; font-size: 12.5px; font-weight: 600; color: var(--slate-500); line-height: 1.5; }
+    .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-cf-cancel {
+      padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--slate-200);
+      background: #ffffff; color: var(--slate-700);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-cf-ok {
+      padding: 11px 12px; border-radius: 14px; border: none; color: #ffffff;
+      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-cf-ok.danger  { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 8px 16px -6px rgba(220, 38, 38, 0.5); }
+    .btn-cf-ok.emerald { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 8px 16px -6px rgba(4, 120, 87, 0.5); }
+
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 11px; font-weight: 800; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
     .form-field input, .form-field select, .form-field textarea {
       width: 100%; padding: 11px 13px; border-radius: 13px;
       border: 1.5px solid var(--slate-200); background: #f8fafc;
       font-family: inherit; font-size: 13px; font-weight: 600; color: var(--slate-900); outline: none;
     }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-      border-color: var(--emerald-600); background: #ffffff;
-    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--emerald-600); background: #ffffff; }
     .btn-primary {
       width: 100%; padding: 12.5px; border: none; border-radius: 14px;
       background: linear-gradient(135deg, #059669, #047857); color: #ffffff;
@@ -673,47 +675,54 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- HEADER -->
-    <header class="hero-header">
-      <svg class="hero-mosque-bg" viewBox="0 0 220 120" fill="#ffffff">
-        <path d="M110 10c-22 18-36 36-36 56v44h72V66c0-20-14-38-36-56zM42 42c-12 12-20 24-20 38v30h40V80c0-14-8-26-20-38zm136 0c-12 12-20 24-20 38v30h40V80c0-14-8-26-20-38zM10 110h200v10H10z"/>
-      </svg>
-      <div class="header-top-row">
-        <div class="school-brand">
-          <div class="school-logo-ring">
-            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
+    <!-- ================= BLOK TERKUNCI ATAS: HEADER + KARTU PROFIL ================= -->
+    <div class="sticky-top-group">
+      <header class="hero-header">
+        <!-- Gambar Masjid Custom PNG/JPG (aktif otomatis jika URL_BG_MASJID di CONFIG_GURU diisi) -->
+        <img id="imgBgMasjid" class="hero-mosque-img" alt="" />
+        <!-- Fallback SVG halus bila gambar PNG/JPG belum diisi -->
+        <svg id="svgBgMasjid" class="hero-mosque-bg" viewBox="0 0 220 120" fill="#ffffff">
+          <path d="M110 10c-22 18-36 36-36 56v44h72V66c0-20-14-38-36-56zM42 42c-12 12-20 24-20 38v30h40V80c0-14-8-26-20-38zm136 0c-12 12-20 24-20 38v30h40V80c0-14-8-26-20-38zM10 110h200v10H10z"/>
+        </svg>
+
+        <div class="header-top-row">
+          <div class="school-brand">
+            <div class="school-logo-ring">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2iRfbI1K4XoLTSgJQCwUoPOM6eyZt1bwlxaH8_cRdPkQwbwkAaNuLtHCu_x9XlLo74TWJFgdkI5UGCUism5Hlzz_8r2FQX_BlHKzrSFqg-d7IeAEqAfySrBP48210mOBNCT7fh1iu6mMqXMYTUyikTP_Az91bmQxtRbVP-NEnd8FjN8rfyZSPFUjcHzk2/s3000/1000113304.png" alt="Logo" />
+            </div>
+            <div class="school-title-wrap">
+              <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
+              <p class="school-addr" id="subHeaderRole">Jl. Gajah Mada KM 11, Kec. Pinggir • Portal Pendidik</p>
+            </div>
           </div>
-          <div class="school-title-wrap">
-            <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
-            <p class="school-addr" id="subHeaderRole">Jl. Gajah Mada KM 11, Kec. Pinggir • Portal Pendidik</p>
+          <div class="header-actions">
+            <button type="button" class="glass-icon-btn" onclick="muatDataHomeGuru_(true)" title="Segarkan Data">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0019.4 13M18.4 9A8 8 0 004.6 11"/></svg>
+            </button>
+            <button type="button" class="glass-icon-btn" onclick="konfirmasiKeluarGuru_()" title="Keluar Akun">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            </button>
           </div>
         </div>
-        <div class="header-actions">
-          <button type="button" class="glass-icon-btn" onclick="muatDataHomeGuru_(true)" title="Segarkan Data">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0019.4 13M18.4 9A8 8 0 004.6 11"/></svg>
-          </button>
-          <button type="button" class="glass-icon-btn" onclick="konfirmasiKeluarGuru_()" title="Keluar Akun">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-          </button>
-        </div>
+      </header>
+
+      <!-- KARTU PROFIL PENDIDIK (IKUT TERKUNCI TIDAK BERGESER SAAT SCROLL) -->
+      <div class="sticky-profile-slot">
+        <section class="profile-card">
+          <div class="avatar-wrap"><div class="avatar-inner" id="avatarGuru">GR</div></div>
+          <div class="profile-text">
+            <div class="profile-greet">Assalamu'alaikum,</div>
+            <div class="profile-name" id="namaGuruUI">Memuat...</div>
+            <div class="profile-meta" id="metaGuruUI">-</div>
+          </div>
+          <span class="role-pill rb-guru" id="badgeRoleUI">Guru</span>
+        </section>
       </div>
-    </header>
+    </div>
 
     <main class="main-container">
-      <!-- KARTU PROFIL PENDIDIK -->
-      <section class="profile-card">
-        <div class="avatar-wrap"><div class="avatar-inner" id="avatarGuru">GR</div></div>
-        <div class="profile-text">
-          <div class="profile-greet">Assalamu'alaikum,</div>
-          <div class="profile-name" id="namaGuruUI">Memuat...</div>
-          <div class="profile-meta" id="metaGuruUI">-</div>
-        </div>
-        <span class="role-pill rb-guru" id="badgeRoleUI">Guru</span>
-      </section>
-
       <!-- ================= TAB 1: BERANDA ================= -->
       <div id="view-beranda" class="tab-view active">
-        <!-- 3 KARTU RINGKASAN BER-IKON 3D (PROPORSIONAL SEPERTI INDEX.HTML) -->
         <section class="summary-grid">
           <div class="summary-card" onclick="pindahTabGuru_('absensi')">
             <div class="summary-icon-box">
@@ -749,7 +758,6 @@
           </div>
         </section>
 
-        <!-- BANNER UTAMA: RUANG SOAL TERPADU (GURU/OP) ATAU PANTAUAN EKSEKUTIF (KAMAD) -->
         <div class="hero-banner-card" id="heroBannerUtama" onclick="aksiBannerUtama_()">
           <div class="hero-banner-left">
             <div class="hero-badge-3d" id="heroBannerIcon">
@@ -764,7 +772,6 @@
           <span class="hero-go-pill" id="heroPillTxt">Buka &rsaquo;</span>
         </div>
 
-        <!-- MENU KERJA 4 KOLOM 3D (PROPORSIONAL SEPERTI INDEX.HTML) -->
         <section class="section-card">
           <div class="section-head">
             <h3 id="judulMenuUtama">Menu Kerja Pendidik</h3>
@@ -773,7 +780,6 @@
           <div class="menu-grid" id="gridMenuUtama"></div>
         </section>
 
-        <!-- RINGKASAN EKSEKUTIF KHUSUS KAMAD & OP -->
         <section class="section-card" id="blokPantauKamad" style="display:none;">
           <div class="section-head">
             <h3>Pantauan Eksekutif Hari Ini</h3>
@@ -846,7 +852,6 @@
         <span>Absensi</span>
       </button>
 
-      <!-- TOMBOL TENGAH: KAMERA SCAN ABSENSI (ATAU PANTAU UNTUK KAMAD) -->
       <button type="button" class="nav-center-wrap" id="btnNavTengah" onclick="aksiTombolTengahNav_()">
         <div class="nav-cam-fab" id="iconNavTengah">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -979,12 +984,29 @@
     </div>
   </div>
 
+  <!-- MODAL 4: KONFIRMASI CUSTOM SERASI ZAMRUD (PENGGANTI BROWSER CONFIRM) -->
+  <div id="modalKonfirmasi" class="confirm-backdrop" onclick="if(event.target===this) tutupKonfirmasi_()">
+    <div class="confirm-card">
+      <div id="cfIconWrap" class="confirm-icon danger">
+        <svg id="cfIconSvg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      </div>
+      <h3 id="cfJudul" class="confirm-title">Konfirmasi</h3>
+      <p id="cfPesan" class="confirm-msg">Apakah yakin ingin melanjutkan?</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-cf-cancel" onclick="tutupKonfirmasi_()">Batal</button>
+        <button type="button" id="cfBtnOk" class="btn-cf-ok danger" onclick="eksekusiKonfirmasi_()">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastBar" class="toast-bar"></div>
 
   <script>
     const CONFIG_GURU = {
       PIN_OPERATOR: '160188',
       URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
+      /* Tempelkan URL gambar PNG/JPG ilustrasi masjid di bawah ini (kosongkan '' untuk siluet bawaan) */
+      URL_BG_MASJID: '',
       LINK_BOS: 'GANTI_LINK_BOS_MADRASAH',
       LINK_PKKM: 'GANTI_LINK_PKKM'
     };
@@ -1013,6 +1035,56 @@
       { nama: 'EDM & PKKM',    warna: 'sq-slate',  url: CONFIG_GURU.LINK_PKKM },
       { nama: 'Ruang Soal',    warna: 'sq-blue',   url: 'soal-guru.html', internal: true }
     ];
+
+    // ================= PENGUNCI SCROLL LATAR OTOMATIS UNTUK SEMUA MODAL =================
+    function sinkronKunciScroll_() {
+      const adaTerbuka = Boolean(document.querySelector('.sheet-backdrop.open, .confirm-backdrop.open'));
+      document.documentElement.classList.toggle('modal-open', adaTerbuka);
+      document.body.classList.toggle('modal-open', adaTerbuka);
+    }
+    const obsModal = new MutationObserver(sinkronKunciScroll_);
+    document.querySelectorAll('.sheet-backdrop, .confirm-backdrop').forEach(el => {
+      obsModal.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+
+    // ================= MODAL KONFIRMASI CUSTOM SERASI ZAMRUD =================
+    let callbackKonfirmasi = null;
+    function bukaKonfirmasi_(opts) {
+      document.getElementById('cfJudul').textContent = opts.judul || 'Konfirmasi';
+      document.getElementById('cfPesan').textContent = opts.pesan || '';
+      const btnOk = document.getElementById('cfBtnOk');
+      const iconW = document.getElementById('cfIconWrap');
+      const iconS = document.getElementById('cfIconSvg');
+      const mode  = opts.danger ? 'danger' : 'emerald';
+      btnOk.textContent = opts.teksOk || 'Ya, Lanjutkan';
+      btnOk.className = 'btn-cf-ok ' + mode;
+      iconW.className = 'confirm-icon ' + mode;
+      iconS.innerHTML = opts.danger
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
+      callbackKonfirmasi = opts.onOk || null;
+      document.getElementById('modalKonfirmasi').classList.add('open');
+    }
+    function tutupKonfirmasi_() {
+      document.getElementById('modalKonfirmasi').classList.remove('open');
+      callbackKonfirmasi = null;
+    }
+    function eksekusiKonfirmasi_() {
+      const fn = callbackKonfirmasi;
+      tutupKonfirmasi_();
+      if (typeof fn === 'function') fn();
+    }
+
+    // Terapkan gambar masjid PNG/JPG bila URL_BG_MASJID diisi
+    (function terapkanBgMasjid_() {
+      const url = (CONFIG_GURU.URL_BG_MASJID || '').trim();
+      if (!url) return;
+      const img = document.getElementById('imgBgMasjid');
+      const svg = document.getElementById('svgBgMasjid');
+      img.src = url;
+      img.classList.add('aktif');
+      if (svg) svg.style.display = 'none';
+    })();
 
     let toastTimer = null;
     function showToast_(msg) {
@@ -1115,13 +1187,13 @@
       let menu = [];
       if (role === 'KAMAD') {
         menu = [
-          { lbl: 'Pantau<br/>Soal',     cls: 'sq-blue',   svg: ikon.soal,  fn: "bukaRuangSoalTerpadu_()" },
+          { lbl: 'Pantau<br/>Soal',     cls: 'sq-blue',   svg: ikon.soal,    fn: "bukaRuangSoalTerpadu_()" },
           { lbl: 'Pantau<br/>Absensi',  cls: 'sq-green',  svg: ikon.koreksi, fn: "pindahTabGuru_('absensi')" },
-          { lbl: 'Pantau<br/>Izin',     cls: 'sq-orange', svg: ikon.izin,  fn: "pindahTabGuru_('izin')" },
-          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang,  fn: "pindahTabGuru_('pantau')" },
-          { lbl: 'Pantau<br/>Poin',     cls: 'sq-amber',  svg: ikon.poin,  fn: "pindahTabGuru_('pantau')" },
-          { lbl: 'Siaran<br/>Info',     cls: 'sq-teal',   svg: ikon.info,  fn: "bukaModalInfo_()" },
-          { lbl: 'Hasil<br/>Ujian',     cls: 'sq-pink',   svg: ikon.rapor, fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
+          { lbl: 'Pantau<br/>Izin',     cls: 'sq-orange', svg: ikon.izin,    fn: "pindahTabGuru_('izin')" },
+          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang,    fn: "pindahTabGuru_('pantau')" },
+          { lbl: 'Pantau<br/>Poin',     cls: 'sq-amber',  svg: ikon.poin,    fn: "pindahTabGuru_('pantau')" },
+          { lbl: 'Siaran<br/>Info',     cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
+          { lbl: 'Hasil<br/>Ujian',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
         ];
       } else {
         menu = [
@@ -1146,20 +1218,11 @@
       `).join('');
     }
 
-    function bukaRuangSoalTerpadu_() {
-      window.location.href = 'soal-guru.html';
-    }
-
-    function aksiBannerUtama_() {
-      bukaRuangSoalTerpadu_();
-    }
-
+    function bukaRuangSoalTerpadu_() { window.location.href = 'soal-guru.html'; }
+    function aksiBannerUtama_() { bukaRuangSoalTerpadu_(); }
     function aksiTombolTengahNav_() {
-      if ((sesiGuru.role || 'GURU') === 'KAMAD') {
-        pindahTabGuru_('pantau');
-      } else {
-        bukaScannerAbsensi_();
-      }
+      if ((sesiGuru.role || 'GURU') === 'KAMAD') pindahTabGuru_('pantau');
+      else bukaScannerAbsensi_();
     }
 
     // =========================================================================
@@ -1342,24 +1405,34 @@
     // =========================================================================
     // VERIFIKASI IZIN, POIN & PENGUMUMAN
     // =========================================================================
-    async function verifikasiIzin_(idIzin, keputusan) {
-      if (!confirm('Ubah status pengajuan menjadi ' + keputusan + '?')) return;
-      try {
-        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            api: 'portal_verif_izin',
-            id: sesiGuru.id, pass: sesiGuru.passSync || '',
-            idIzin: idIzin, keputusan: keputusan
-          })
-        });
-        const hasil = await res.json();
-        showToast_(hasil.message || 'Status diperbarui.');
-        if (hasil.success) muatDataHomeGuru_(true);
-      } catch (err) {
-        showToast_('Gagal memverifikasi: ' + err.message);
-      }
+    function verifikasiIzin_(idIzin, keputusan) {
+      const isTolak = (keputusan === 'DITOLAK');
+      bukaKonfirmasi_({
+        judul: isTolak ? 'Tolak Pengajuan Izin?' : 'Setujui Pengajuan Izin?',
+        pesan: isTolak
+          ? 'Pengajuan siswa ini akan ditandai sebagai ditolak.'
+          : 'Status izin/sakit akan langsung disinkronkan ke rekap Absensi Harian.',
+        teksOk: isTolak ? 'Ya, Tolak' : 'Ya, Setujui',
+        danger: isTolak,
+        onOk: async function() {
+          try {
+            const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                api: 'portal_verif_izin',
+                id: sesiGuru.id, pass: sesiGuru.passSync || '',
+                idIzin: idIzin, keputusan: keputusan
+              })
+            });
+            const hasil = await res.json();
+            showToast_(hasil.message || 'Status diperbarui.');
+            if (hasil.success) muatDataHomeGuru_(true);
+          } catch (err) {
+            showToast_('Gagal memverifikasi: ' + err.message);
+          }
+        }
+      });
     }
 
     function siapkanKelasDropdown_() {
@@ -1500,9 +1573,16 @@
     }
 
     function konfirmasiKeluarGuru_() {
-      if (!confirm('Keluar dari Portal Pendidik?')) return;
-      localStorage.removeItem(STORAGE_KEY_GURU);
-      window.location.replace('index.html');
+      bukaKonfirmasi_({
+        judul: 'Keluar Portal Pendidik?',
+        pesan: 'Sesi akun ' + (sesiGuru.nama || 'Pendidik') + ' akan ditutup dan diarahkan kembali ke halaman awal.',
+        teksOk: 'Ya, Keluar',
+        danger: true,
+        onOk: function() {
+          localStorage.removeItem(STORAGE_KEY_GURU);
+          window.location.replace('index.html');
+        }
+      });
     }
 
     // Auto-sync saat kembali aktif
