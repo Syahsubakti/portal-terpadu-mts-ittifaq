@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#065f46" />
+  <title>Portal Pendidik - MTs ITTIFAQ PINGGIR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #e5ece9;
+      --bg-app: #f4f7f6;
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --logo-geser-x: 0px;
+      --logo-geser-y: 0px;
+      --logo-skala: 1.04;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg-outer);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900); -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      position: relative; width: 100%; max-width: 480px; min-height: 100dvh;
+      margin: 0 auto; background: var(--bg-app);
+      box-shadow: 0 0 40px rgba(2, 44, 34, 0.12);
+      padding-bottom: calc(88px + var(--safe-bottom)); overflow-x: hidden;
+    }
+    /* Header Zamrud */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 52%, #047857 100%);
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 66px;
+      color: #fff; overflow: hidden;
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+    }
+    .hero-header::before {
+      content: ''; position: absolute; right: -24px; top: -18px; width: 220px; height: 190px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.28) 0%, transparent 70%); pointer-events: none;
+    }
+    .header-top-row { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .school-brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .school-logo-ring {
+      width: 52px; height: 52px; border-radius: 50%; background: #fff; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.24);
+    }
+    .school-logo-ring img {
+      width: 86%; height: 86%; object-fit: contain;
+      transform: translate(var(--logo-geser-x), var(--logo-geser-y)) scale(var(--logo-skala));
+    }
+    .school-name { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .school-addr { margin: 3px 0 0; font-size: 10.5px; font-weight: 600; color: #fde68a; letter-spacing: 0.04em; text-transform: uppercase; }
+    .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .glass-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .glass-btn:active { transform: scale(0.92); }
+
+    /* Konten & Profil */
+    .main-container { position: relative; z-index: 3; padding: 0 14px; margin-top: -42px; }
+    .profile-card {
+      background: linear-gradient(115deg, #fff 0%, #fff 68%, #effcf5 100%);
+      border-radius: 22px; padding: 15px; display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 12px 30px -10px rgba(6, 78, 59, 0.15); border: 1px solid #fff;
+    }
+    .avatar-wrap {
+      width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #fde047, #059669); padding: 2.5px;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 2px solid #fff;
+      background: linear-gradient(145deg, #065f46, #047857); color: #fde047;
+      font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transform: scale(1.18); }
+    .profile-text { min-width: 0; flex: 1; }
+    .profile-greet { font-size: 11px; font-weight: 700; color: var(--slate-500); }
+    .profile-name { margin: 2px 0 3px; font-size: 15px; font-weight: 800; color: var(--slate-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-meta { font-size: 11px; font-weight: 700; color: var(--slate-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .role-badge {
+      padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; flex-shrink: 0;
+    }
+    .rb-guru  { background: #dcfce7; color: #047857; border: 1px solid #bbf7d0; }
+    .rb-kamad { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .rb-op    { background: #022c22; color: #fde047; border: 1px solid #fbbf24; }
+
+    /* Ringkasan 3 Kartu */
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .summary-card {
+      background: #fff; border-radius: 18px; padding: 13px 8px; text-align: center;
+      border: 1px solid rgba(226, 232, 240, 0.7); box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.14);
+      cursor: pointer; transition: transform 0.16s;
+    }
+    .summary-card:active { transform: scale(0.96); }
+    .summary-lbl { font-size: 10.5px; font-weight: 700; color: var(--slate-500); }
+    .summary-val { margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .c-green { color: #047857; } .c-amber { color: #d97706; } .c-red { color: #dc2626; } .c-blue { color: #1d4ed8; }
+
+    /* Menu Grid 4 Kolom 3D */
+    .section-card {
+      margin-top: 14px; background: #fff; border-radius: 22px; padding: 16px;
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08); border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--slate-900); }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 6px; }
+    .menu-tile {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      background: transparent; border: none; padding: 0 2px; cursor: pointer; font-family: inherit;
+    }
+    .squircle-3d {
+      position: relative; width: 56px; height: 56px; border-radius: 18px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: transform 0.18s ease;
+    }
+    .menu-tile:active .squircle-3d { transform: scale(0.9); }
+    .squircle-3d::before {
+      content: ''; position: absolute; top: -12px; left: -8px; width: 52px; height: 30px; border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.52), transparent); pointer-events: none;
+    }
+    .squircle-3d svg { position: relative; z-index: 2; width: 28px; height: 28px; color: #fff; }
+    .sq-blue   { background: linear-gradient(155deg, #60a5fa, #1d4ed8); box-shadow: 0 10px 18px -6px rgba(37, 99, 235, 0.45); }
+    .sq-green  { background: linear-gradient(155deg, #4ade80, #047857); box-shadow: 0 10px 18px -6px rgba(16, 185, 129, 0.45); }
+    .sq-orange { background: linear-gradient(155deg, #fdba74, #ea580c); box-shadow: 0 10px 18px -6px rgba(234, 88, 12, 0.45); }
+    .sq-amber  { background: linear-gradient(155deg, #fde047, #d97706); box-shadow: 0 10px 18px -6px rgba(217, 119, 6, 0.45); }
+    .sq-purple { background: linear-gradient(155deg, #c084fc, #6d28d9); box-shadow: 0 10px 18px -6px rgba(124, 58, 237, 0.45); }
+    .sq-teal   { background: linear-gradient(155deg, #5eead4, #0f766e); box-shadow: 0 10px 18px -6px rgba(13, 148, 136, 0.45); }
+    .sq-pink   { background: linear-gradient(155deg, #f9a8d4, #be185d); box-shadow: 0 10px 18px -6px rgba(219, 39, 119, 0.45); }
+    .sq-slate  { background: linear-gradient(155deg, #94a3b8, #334155); box-shadow: 0 10px 18px -6px rgba(71, 85, 105, 0.45); }
+    .sq-gold   { background: linear-gradient(155deg, #064e3b, #022c22); border: 1.5px solid #fbbf24; box-shadow: 0 10px 18px -6px rgba(2, 44, 34, 0.5); }
+    .menu-label { margin-top: 7px; font-size: 10.5px; font-weight: 700; color: #1e293b; line-height: 1.25; }
+
+    /* Banner Khusus OP (Hanya Muncul Untuk Role OP) */
+    .op-banner {
+      display: none; margin-top: 14px; padding: 13px 15px; border-radius: 20px;
+      background: linear-gradient(130deg, #022c22 0%, #064e3b 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.65); color: #fff;
+      align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+      box-shadow: 0 12px 24px -10px rgba(2, 44, 34, 0.45);
+    }
+    .op-banner.show { display: flex; }
+    .op-banner:active { transform: scale(0.98); }
+
+    /* List, Tag, Button */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    .list-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 12px; border-radius: 16px; background: #f8fafc; border: 1px solid #eef2f6; margin-bottom: 8px;
+    }
+    .list-row:last-child { margin-bottom: 0; }
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { font-size: 13px; font-weight: 800; color: var(--slate-900); }
+    .row-sub { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 2px; line-height: 1.45; }
+    .tag { padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .tag-ok { background: #dcfce7; color: #047857; }
+    .tag-warn { background: #fef3c7; color: #b45309; }
+    .tag-err { background: #fee2e2; color: #dc2626; }
+    .tag-info { background: #e0f2fe; color: #0369a1; }
+
+    .btn-mini {
+      border: 1px solid #bbf7d0; background: #ecfdf5; color: #047857;
+      padding: 5px 10px; border-radius: 999px; font-family: inherit;
+      font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-mini:disabled { opacity: 0.6; }
+    .btn-act-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .btn-ok  { border: none; background: #059669; color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .btn-no  { border: 1px solid #fecaca; background: #fef2f2; color: #dc2626; padding: 7px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .btn-wa  { border: none; background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .empty-box { padding: 22px 14px; text-align: center; border-radius: 16px; background: #f8fafc; border: 1.5px dashed #cbd5e1; color: #64748b; font-size: 12px; font-weight: 600; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 40;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(18px);
+      border-top: 1px solid #e2e8f0; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .nav-btn {
+      border: none; background: transparent; border-radius: 15px; padding: 7px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: var(--slate-500); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { background: #dcfce7; color: #047857; font-weight: 800; }
+    .nav-btn svg { width: 20px; height: 20px; }
+
+    /* Modal Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2, 24, 18, 0.62);
+      backdrop-filter: blur(8px); display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-panel {
+      width: 100%; max-width: 480px; max-height: 88dvh; background: #fff;
+      border-top-left-radius: 26px; border-top-right-radius: 26px;
+      padding: 12px 18px calc(22px + var(--safe-bottom)); overflow-y: auto;
+    }
+    .sheet-panel.dark-vault {
+      background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
+      color: #fff; border-top: 2px solid rgba(251, 191, 36, 0.6);
+    }
+    .sheet-handle { width: 42px; height: 4.5px; border-radius: 999px; background: #cbd5e1; margin: 0 auto 14px; }
+    .sheet-title-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .sheet-title-bar h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .btn-x { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--slate-100); color: var(--slate-700); font-size: 18px; cursor: pointer; }
+    .dark-vault .btn-x { background: rgba(255,255,255,0.14); color: #fff; }
+
+    .form-field { margin-bottom: 11px; }
+    .form-field label { display: block; font-size: 10.5px; font-weight: 800; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--slate-200);
+      background: #f8fafc; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--slate-900); outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--emerald-600); background: #fff; }
+    .btn-primary {
+      width: 100%; padding: 12px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #059669, #047857); color: #fff;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.65; }
+
+    /* PIN Keypad OP */
+    .pin-dots { display: flex; justify-content: center; gap: 10px; margin: 14px 0 18px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(252,211,77,0.55); background: rgba(2,44,34,0.6); }
+    .pin-dot.filled { background: #fbbf24; border-color: #fde68a; transform: scale(1.15); }
+    .pin-dot.err { background: #f43f5e; border-color: #fda4af; }
+    .kp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 280px; margin: 0 auto; }
+    .kp-btn { height: 46px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.09); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .kp-btn:active { background: #fbbf24; color: #022c22; }
+    .op-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; margin-top: 8px; }
+    .op-app {
+      display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 5px;
+      border-radius: 15px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: #ecfdf5; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .toast-bar {
+      position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translateX(-50%) translateY(-20px); z-index: 120; max-width: 90vw;
+      padding: 10px 16px; border-radius: 999px; background: #022c22; border: 1px solid #fbbf24;
+      color: #fef3c7; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s;
+    }
+    .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="header-top-row">
+        <div class="school-brand">
+          <div class="school-logo-ring">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2iRfbI1K4XoLTSgJQCwUoPOM6eyZt1bwlxaH8_cRdPkQwbwkAaNuLtHCu_x9XlLo74TWJFgdkI5UGCUism5Hlzz_8r2FQX_BlHKzrSFqg-d7IeAEqAfySrBP48210mOBNCT7fh1iu6mMqXMYTUyikTP_Az91bmQxtRbVP-NEnd8FjN8rfyZSPFUjcHzk2/s3000/1000113304.png" alt="Logo" />
+          </div>
+          <div style="min-width:0;flex:1;">
+            <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
+            <p class="school-addr" id="subHeaderRole">PORTAL PENDIDIK TERPADU</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="glass-btn" onclick="muatDataHomeGuru_(true)" title="Segarkan Data">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0019.4 13M18.4 9A8 8 0 004.6 11"/></svg>
+          </button>
+          <button type="button" class="glass-btn" onclick="konfirmasiKeluarGuru_()" title="Keluar Akun">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- KARTU PROFIL PENDIDIK -->
+      <section class="profile-card">
+        <div class="avatar-wrap"><div class="avatar-inner" id="avatarGuru">GR</div></div>
+        <div class="profile-text">
+          <div class="profile-greet">Assalamu'alaikum,</div>
+          <div class="profile-name" id="namaGuruUI">Memuat...</div>
+          <div class="profile-meta" id="metaGuruUI">-</div>
+        </div>
+        <span class="role-badge rb-guru" id="badgeRoleUI">GURU</span>
+      </section>
+
+      <!-- ================= TAB 1: BERANDA ================= -->
+      <div id="view-beranda" class="tab-view active">
+        <section class="summary-grid">
+          <div class="summary-card" onclick="pindahTabGuru_('absensi')">
+            <div class="summary-lbl">Hadir Hari Ini</div>
+            <div class="summary-val c-green" id="statHadirHariIni">0</div>
+          </div>
+          <div class="summary-card" onclick="pindahTabGuru_('izin')">
+            <div class="summary-lbl">Antrean Izin</div>
+            <div class="summary-val c-amber" id="statAntreanIzin">0</div>
+          </div>
+          <div class="summary-card" id="cardStat3" onclick="aksiKartuKetiga_()">
+            <div class="summary-lbl" id="lblStat3">Siswa Aktif</div>
+            <div class="summary-val c-blue" id="valStat3">0</div>
+          </div>
+        </section>
+
+        <!-- BANNER EKSKLUSIF OPERATOR (HANYA ROLE OP) -->
+        <div id="bannerKhususOP" class="op-banner" onclick="bukaFolderOperator_()">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+            <div class="squircle-3d sq-gold" style="width:44px;height:44px;border-radius:14px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:9.5px;font-weight:800;color:#fde68a;letter-spacing:0.1em;text-transform:uppercase;">Khusus Pengelola (OP)</div>
+              <div style="font-size:14px;font-weight:800;color:#fff;">Folder Operator Madrasah</div>
+              <div style="font-size:10.5px;color:#d1fae5;">CBT, Cetak Kartu, BOS &amp; EDM/PKKM</div>
+            </div>
+          </div>
+          <span style="padding:7px 11px;border-radius:11px;background:#fbbf24;color:#022c22;font-size:11px;font-weight:800;flex-shrink:0;">Buka &rsaquo;</span>
+        </div>
+
+        <!-- MENU UTAMA DINAMIS SESUAI PERAN -->
+        <section class="section-card">
+          <div class="section-head">
+            <h3 id="judulMenuUtama">Menu Kerja Pendidik</h3>
+            <span class="tag tag-ok" id="tglHariIniUI">-</span>
+          </div>
+          <div class="menu-grid" id="gridMenuUtama"></div>
+        </section>
+
+        <!-- RINGKASAN KHUSUS KAMAD & OP: PANTAUAN CEPAT -->
+        <section class="section-card" id="blokPantauKamad" style="display:none;">
+          <div class="section-head">
+            <h3>Pantauan Eksekutif Hari Ini</h3>
+            <button type="button" class="btn-mini" onclick="pindahTabGuru_('pantau')">Detail &rsaquo;</button>
+          </div>
+          <div id="isiPantauCepat"></div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 2: ABSENSI QR & REKAP ================= -->
+      <div id="view-absensi" class="tab-view">
+        <div class="section-card">
+          <div class="section-head">
+            <h3>Absensi Harian Madrasah</h3>
+            <button type="button" class="btn-mini" onclick="muatDataHomeGuru_(true)">&#8635; Segarkan</button>
+          </div>
+          <div id="areaTombolScan">
+            <button type="button" class="btn-primary" style="margin-bottom:12px;" onclick="bukaScannerAbsensi_()">
+              📷 Buka Kamera Scanner QR Piket
+            </button>
+            <form onsubmit="simpanAbsenManual_(event)" style="display:flex;gap:8px;margin-bottom:14px;">
+              <input type="text" id="inpNisnManual" inputmode="numeric" placeholder="Atau ketik NISN siswa..." style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid #e2e8f0;font-family:inherit;font-size:12.5px;font-weight:700;" required />
+              <button type="submit" class="btn-ok" style="padding:10px 14px;border-radius:12px;">Catat</button>
+            </form>
+          </div>
+          <div id="listAbsenHariIni"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: ANTREAN IZIN / SAKIT ================= -->
+      <div id="view-izin" class="tab-view">
+        <div class="section-card">
+          <div class="section-head">
+            <h3 id="judulTabIzin">Verifikasi Izin / Sakit</h3>
+            <button type="button" class="btn-mini" onclick="muatDataHomeGuru_(true)">&#8635; Segarkan</button>
+          </div>
+          <div id="listAntreanIzin"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: PANTAUAN (KAMAD/OP) ATAU AKUN (GURU) ================= -->
+      <div id="view-pantau" class="tab-view">
+        <div class="section-card" id="cardPantauKeuangan" style="display:none;">
+          <div class="section-head">
+            <h3>Ringkasan Kas Bendahara (Pantau)</h3>
+            <span class="tag tag-info">Read-Only</span>
+          </div>
+          <div id="listKeuanganKamad"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h3>Log Poin Prestasi &amp; Pelanggaran</h3>
+            <button type="button" class="btn-mini" id="btnTambahPoinTab" onclick="bukaModalPoin_()">+ Input Poin</button>
+          </div>
+          <div id="listLogPoin"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" id="nav-beranda" onclick="pindahTabGuru_('beranda')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 011.4 0l8 7.5a1 1 0 01-.7 1.7h-1.5v7a1.5 1.5 0 01-1.5 1.5h-3.5v-5.5a1 1 0 00-1-1h-1a1 1 0 00-1 1V21H7a1.5 1.5 0 01-1.5-1.5v-7H4a1 1 0 01-.7-1.7l8-7.5z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-absensi" onclick="pindahTabGuru_('absensi')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm11 1h2v2h-2v-2zm3 0h2v5h-5v-2h3v-3zm-4 3h2v2h-2v-2z"/></svg>
+        <span>Absensi</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-izin" onclick="pindahTabGuru_('izin')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+        <span>Izin</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-pantau" onclick="pindahTabGuru_('pantau')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"/></svg>
+        <span id="lblNav4">Poin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: INPUT POIN PRESTASI / PELANGGARAN -->
+  <div id="modalPoin" class="sheet-backdrop" onclick="if(event.target===this) tutupModal_('modalPoin')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3>Catat Poin Siswa</h3>
+        <button type="button" class="btn-x" onclick="tutupModal_('modalPoin')">&times;</button>
+      </div>
+      <form onsubmit="kirimPoinSiswa_(event)">
+        <div class="form-field">
+          <label>Filter Kelas</label>
+          <select id="selKelasPoin" onchange="isiDropdownSiswaPoin_()"></select>
+        </div>
+        <div class="form-field">
+          <label>Pilih Siswa</label>
+          <select id="selSiswaPoin" required></select>
+        </div>
+        <div class="form-field">
+          <label>Jenis Catatan</label>
+          <select id="selJenisPoin">
+            <option value="PRESTASI">PRESTASI (Penghargaan Positif)</option>
+            <option value="PELANGGARAN">PELANGGARAN (Pembinaan Kedisiplinan)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Besaran Poin</label>
+          <input type="number" id="inpNilaiPoin" min="1" max="100" value="10" required />
+        </div>
+        <div class="form-field">
+          <label>Keterangan</label>
+          <textarea id="inpKetPoin" rows="2" placeholder="Contoh: Juara 1 Lomba Sains / Terlambat upacara..." required></textarea>
+        </div>
+        <button type="submit" id="btnSubmitPoin" class="btn-primary">Simpan ke Database Poin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: KIRIM PENGUMUMAN / TUGAS -->
+  <div id="modalInfo" class="sheet-backdrop" onclick="if(event.target===this) tutupModal_('modalInfo')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <h3>Kirim Pengumuman &amp; Tugas</h3>
+        <button type="button" class="btn-x" onclick="tutupModal_('modalInfo')">&times;</button>
+      </div>
+      <form onsubmit="kirimInfoBaru_(event)">
+        <div class="form-field">
+          <label>Target Kelas (SEMUA / 7 / 8 / 9 / 8A, 8B)</label>
+          <input type="text" id="inpTargetInfo" value="SEMUA" required />
+        </div>
+        <div class="form-field">
+          <label>Kategori</label>
+          <select id="selKatInfo">
+            <option value="TUGAS">TUGAS</option>
+            <option value="PENGUMUMAN">PENGUMUMAN</option>
+            <option value="PENTING">PENTING</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Judul Singkat</label>
+          <input type="text" id="inpJudulInfo" placeholder="Contoh: Tugas IPA Bab 4" required />
+        </div>
+        <div class="form-field">
+          <label>Isi / Batas Waktu</label>
+          <textarea id="inpIsiInfo" rows="3" placeholder="Tuliskan detail tugas atau pengumuman..." required></textarea>
+        </div>
+        <div class="form-field">
+          <label>Tautan Lampiran (Opsional)</label>
+          <input type="url" id="inpLinkInfo" placeholder="https://..." />
+        </div>
+        <button type="submit" id="btnSubmitInfo" class="btn-primary">Terbitkan ke Portal Siswa</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FOLDER OPERATOR (KHUSUS OP) -->
+  <div id="modalOperator" class="sheet-backdrop" onclick="if(event.target===this) tutupModal_('modalOperator')">
+    <div class="sheet-panel dark-vault">
+      <div class="sheet-handle" style="background:rgba(251,191,36,0.45);"></div>
+      <div class="sheet-title-bar">
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:#fcd34d;text-transform:uppercase;">Kendali Eksklusif OP</div>
+          <h3 id="judulModalOp">Buka Folder Operator</h3>
+        </div>
+        <button type="button" class="btn-x" onclick="tutupModal_('modalOperator')">&times;</button>
+      </div>
+      <div id="opPinStage" style="text-align:center;">
+        <p id="opPinMsg" style="margin:0;font-size:12px;color:#a7f3d0;">Masukkan 6 digit PIN Operator</p>
+        <div class="pin-dots" id="opPinDots"></div>
+        <div class="kp-grid">
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('1')">1</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('2')">2</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('3')">3</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('4')">4</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('5')">5</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('6')">6</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('7')">7</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('8')">8</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('9')">9</button>
+          <button type="button" class="kp-btn" style="font-size:13px;color:#fcd34d;" onclick="pinOpBuf='';renderPinDots_('')">C</button>
+          <button type="button" class="kp-btn" onclick="tekanPinOp_('0')">0</button>
+          <button type="button" class="kp-btn" style="font-size:13px;color:#fcd34d;" onclick="pinOpBuf=pinOpBuf.slice(0,-1);renderPinDots_('')">&#9003;</button>
+        </div>
+      </div>
+      <div id="opVaultStage" style="display:none;">
+        <div class="op-grid" id="gridMenuOperator"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script>
+    const CONFIG_GURU = {
+      PIN_OPERATOR: '160188',
+      URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
+      LINK_BOS: 'GANTI_LINK_BOS_MADRASAH',
+      LINK_PKKM: 'GANTI_LINK_PKKM'
+    };
+
+    const STORAGE_KEY_GURU = 'mti_portal_guru_v1';
+    let sesiGuru = null;
+    let dataHome = null;
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_GURU);
+      sesiGuru = raw ? JSON.parse(raw) : null;
+    } catch (e) {}
+
+    if (!sesiGuru || !sesiGuru.id) {
+      window.location.replace('index.html');
+    }
+
+    const APPS_OPERATOR = [
+      { nama: 'Operator CBT',  warna: 'sq-green',  url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=Operator' },
+      { nama: 'Jadwal Ujian',  warna: 'sq-amber',  url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=CetakJadwal' },
+      { nama: 'Pusat Cetak',   warna: 'sq-blue',   url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=PusatCetak' },
+      { nama: 'Kartu Ujian',   warna: 'sq-teal',   url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=CetakKartuSemester' },
+      { nama: 'Kartu Guru',    warna: 'sq-orange', url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=KartuGuru' },
+      { nama: 'Kartu Pelajar', warna: 'sq-purple', url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=KartuPelajar' },
+      { nama: 'BOS Madrasah',  warna: 'sq-pink',   url: CONFIG_GURU.LINK_BOS },
+      { nama: 'EDM & PKKM',    warna: 'sq-slate',  url: CONFIG_GURU.LINK_PKKM },
+      { nama: 'Ruang Guru',    warna: 'sq-blue',   url: CONFIG_GURU.URL_WEBAPP_CBT + '?page=Guru' }
+    ];
+
+    let toastTimer = null;
+    function showToast_(msg) {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg; el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function esc_(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function rp_(n) { return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID'); }
+    function tutupModal_(id) { const el = document.getElementById(id); if (el) el.classList.remove('open'); }
+
+    function pindahTabGuru_(tab) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const v = document.getElementById('view-' + tab), n = document.getElementById('nav-' + tab);
+      if (v) v.classList.add('active');
+      if (n) n.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // INISIALISASI TAMPILAN BERBASIS 3 PERAN (GURU, KAMAD, OP)
+    // =========================================================================
+    function terapkanIdentitasPeran_() {
+      const role = sesiGuru.role || 'GURU';
+      document.getElementById('namaGuruUI').textContent = sesiGuru.nama;
+
+      const metaArr = [];
+      if (role === 'KAMAD') metaArr.push('Kepala Madrasah');
+      else if (role === 'OP') metaArr.push('Operator & Guru ' + (sesiGuru.mapel || ''));
+      else metaArr.push(sesiGuru.mapel && sesiGuru.mapel !== '-' ? sesiGuru.mapel : 'Pendidik');
+      if (sesiGuru.waliKelas) metaArr.push('Walas ' + sesiGuru.waliKelas);
+      document.getElementById('metaGuruUI').textContent = metaArr.join(' • ');
+
+      const badge = document.getElementById('badgeRoleUI');
+      const subH  = document.getElementById('subHeaderRole');
+      if (role === 'OP') {
+        badge.className = 'role-badge rb-op'; badge.textContent = 'OP • GURU';
+        subH.textContent = 'KENDALI PENGELOLA & PENDIDIK';
+        document.getElementById('bannerKhususOP').classList.add('show');
+      } else if (role === 'KAMAD') {
+        badge.className = 'role-badge rb-kamad'; badge.textContent = 'KAMAD';
+        subH.textContent = 'DASBOR PANTAUAN KEPALA MADRASAH';
+      } else {
+        badge.className = 'role-badge rb-guru'; badge.textContent = 'GURU';
+        subH.textContent = 'PORTAL PENDIDIK MTs ITTIFAQ';
+      }
+
+      // Avatar
+      const av = document.getElementById('avatarGuru');
+      const inisial = String(sesiGuru.nama || 'GR').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      if (sesiGuru.foto) {
+        av.innerHTML = `<img src="${esc_(sesiGuru.foto)}" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${esc_(inisial)}'"/>`;
+      } else {
+        av.textContent = inisial;
+      }
+
+      // Tanggal WIB
+      try {
+        document.getElementById('tglHariIniUI').textContent =
+          new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric' });
+      } catch (e) {}
+
+      // Penyesuaian Elemen Khusus Peran
+      const isKamad = (role === 'KAMAD');
+      const isExec  = (role === 'KAMAD' || role === 'OP');
+      document.getElementById('blokPantauKamad').style.display = isExec ? 'block' : 'none';
+      document.getElementById('cardPantauKeuangan').style.display = isExec ? 'block' : 'none';
+      document.getElementById('lblNav4').textContent = isExec ? 'Pantau' : 'Poin';
+      document.getElementById('lblStat3').textContent = isExec ? 'Terlambat' : 'Total Siswa';
+
+      if (isKamad) {
+        document.getElementById('areaTombolScan').style.display = 'none';
+        document.getElementById('btnTambahPoinTab').style.display = 'none';
+        document.getElementById('judulTabIzin').textContent = 'Pantauan Izin / Sakit Semua Kelas';
+      } else if (sesiGuru.waliKelas && role === 'GURU') {
+        document.getElementById('judulTabIzin').textContent = 'Izin / Sakit Kelas ' + sesiGuru.waliKelas;
+      }
+
+      renderMenuUtamaSesuaiPeran_(role);
+    }
+
+    function renderMenuUtamaSesuaiPeran_(role) {
+      const ikon = {
+        soal: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+        scan: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm11 1h2v2h-2v-2zm3 0h2v5h-5v-2h3v-3z"/></svg>',
+        izin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+        poin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>',
+        info: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2V8zm-6 13a2 2 0 002-2h-4a2 2 0 002 2z"/></svg>',
+        uang: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14.9V18h-2v-1.1c-1.5-.3-2.5-1.2-2.6-2.4h1.8c.1.6.7 1 1.7 1 1.1 0 1.7-.4 1.7-1s-.5-1-2-1.3c-2-.4-3.2-1.1-3.2-2.6 0-1.3 1-2.2 2.6-2.5V6h2v1.1c1.3.3 2.2 1.1 2.4 2.3h-1.8c-.2-.5-.6-.9-1.5-.9-.9 0-1.5.4-1.5.9s.5.9 2 1.2c2.1.4 3.3 1.2 3.3 2.7 0 1.4-1 2.3-2.9 2.6z"/></svg>',
+        rapor:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"/></svg>',
+        kunci:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>'
+      };
+
+      let menu = [];
+      if (role === 'KAMAD') {
+        menu = [
+          { lbl: 'Pantau<br/>Absensi', cls: 'sq-green',  svg: ikon.scan,  fn: "pindahTabGuru_('absensi')" },
+          { lbl: 'Pantau<br/>Izin',    cls: 'sq-orange', svg: ikon.izin,  fn: "pindahTabGuru_('izin')" },
+          { lbl: 'Pantau<br/>Keuangan',cls: 'sq-purple', svg: ikon.uang,  fn: "pindahTabGuru_('pantau')" },
+          { lbl: 'Pantau<br/>Poin',    cls: 'sq-amber',  svg: ikon.poin,  fn: "pindahTabGuru_('pantau')" },
+          { lbl: 'Siaran<br/>Info',    cls: 'sq-teal',   svg: ikon.info,  fn: "bukaModalInfo_()" },
+          { lbl: 'Hasil<br/>Ujian',    cls: 'sq-blue',   svg: ikon.rapor, fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
+        ];
+      } else {
+        menu = [
+          { lbl: 'Bank Soal<br/>& Koreksi', cls: 'sq-blue',   svg: ikon.soal, fn: "bukaRuangSoalGuru_()" },
+          { lbl: 'Scan QR<br/>Absensi',     cls: 'sq-green',  svg: ikon.scan, fn: "bukaScannerAbsensi_()" },
+          { lbl: 'Verifikasi<br/>Izin',     cls: 'sq-orange', svg: ikon.izin, fn: "pindahTabGuru_('izin')" },
+          { lbl: 'Input<br/>Poin',          cls: 'sq-amber',  svg: ikon.poin, fn: "bukaModalPoin_()" },
+          { lbl: 'Kirim<br/>Tugas/Info',    cls: 'sq-teal',   svg: ikon.info, fn: "bukaModalInfo_()" }
+        ];
+        if (role === 'OP') {
+          menu.push({ lbl: 'Pantau<br/>Kas', cls: 'sq-purple', svg: ikon.uang, fn: "pindahTabGuru_('pantau')" });
+          menu.push({ lbl: 'Folder<br/>OP',  cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
+        }
+      }
+
+      document.getElementById('gridMenuUtama').innerHTML = menu.map(m => `
+        <button type="button" class="menu-tile" onclick="${m.fn}">
+          <div class="squircle-3d ${m.cls}">${m.svg}</div>
+          <span class="menu-label">${m.lbl}</span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PEMUATAN DATA SERVER (HOME, ABSENSI, IZIN, POIN, KEUANGAN KAMAD)
+    // =========================================================================
+    async function muatDataHomeGuru_(paksa) {
+      try {
+        const url = CONFIG_GURU.URL_WEBAPP_CBT + '?api=portal_guru_home'
+          + '&id=' + encodeURIComponent(sesiGuru.id)
+          + '&pass=' + encodeURIComponent(sesiGuru.passSync || '')
+          + (paksa ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'Gagal memuat data pendidik.');
+        }
+        dataHome = hasil.data;
+        renderSemuaPanelGuru_();
+        if (paksa) showToast_('Data pendidik berhasil disegarkan.');
+      } catch (err) {
+        showToast_(err.message || 'Gagal terhubung ke server.');
+      }
+    }
+
+    function renderSemuaPanelGuru_() {
+      if (!dataHome) return;
+      const role = sesiGuru.role || 'GURU';
+      const isExec = (role === 'KAMAD' || role === 'OP');
+      const r = dataHome.rekapHariIni || { hadir: 0, terlambat: 0, izin: 0, sakit: 0, alpha: 0 };
+
+      document.getElementById('statHadirHariIni').textContent = (r.hadir || 0) + (r.terlambat || 0);
+      const menunggu = (dataHome.antreanIzin || []).filter(z => z.status === 'MENUNGGU').length;
+      document.getElementById('statAntreanIzin').textContent = menunggu;
+      document.getElementById('valStat3').textContent = isExec ? (r.terlambat || 0) : (dataHome.totalSiswa || 0);
+
+      // 1. Pantauan Eksekutif Cepat (KAMAD & OP)
+      if (isExec) {
+        document.getElementById('isiPantauCepat').innerHTML = `
+          <div class="list-row">
+            <div class="row-main">
+              <div class="row-title">Kehadiran Siswa Hari Ini</div>
+              <div class="row-sub">Hadir: <b>${r.hadir}</b> • Terlambat: <b>${r.terlambat}</b> • Izin: <b>${r.izin}</b> • Sakit: <b>${r.sakit}</b></div>
+            </div>
+            <span class="tag tag-ok">${(r.hadir + r.terlambat)}/${dataHome.totalSiswa || 0}</span>
+          </div>`;
+      }
+
+      // 2. Daftar Absensi Hari Ini
+      const absList = dataHome.absenHariIni || [];
+      document.getElementById('listAbsenHariIni').innerHTML = absList.length
+        ? absList.map(a => {
+            const cls = /TERLAMBAT/i.test(a.status) ? 'tag-warn' : (/HADIR/i.test(a.status) ? 'tag-ok' : 'tag-info');
+            return `<div class="list-row">
+              <div class="row-main">
+                <div class="row-title">${esc_(a.nama)} <span style="font-weight:600;color:#64748b;">(${esc_(a.kelas)})</span></div>
+                <div class="row-sub">Jam ${esc_(a.jam)} • Petugas: ${esc_(a.petugas || '-')}</div>
+              </div>
+              <span class="tag ${cls}">${esc_(a.status)}</span>
+            </div>`;
+          }).join('')
+        : '<div class="empty-box">Belum ada data kehadiran tercatat hari ini.</div>';
+
+      // 3. Antrean Verifikasi Izin / Sakit + Tombol Resmi WA Grup Majelis Guru
+      const iznList = dataHome.antreanIzin || [];
+      const bisaVerif = (role === 'OP') || (role === 'GURU' && Boolean(sesiGuru.waliKelas));
+      document.getElementById('listAntreanIzin').innerHTML = iznList.length
+        ? iznList.map(z => {
+            const cls = z.status === 'DISETUJUI' ? 'tag-ok' : (z.status === 'DITOLAK' ? 'tag-err' : 'tag-warn');
+            const pesanWa = encodeURIComponent(
+              `Assalamu'alaikum Wr. Wb.\nMohon izin menyampaikan kepada Majelis Guru MTs Ittifaq Pinggir:\n\n` +
+              `• Nama Siswa: ${z.nama}\n• Kelas: ${z.kelas}\n• Tanggal: ${z.tgl}\n• Keterangan: ${z.jenis} (${z.alasan})\n\n` +
+              `Status: Telah diverifikasi & disetujui oleh Wali Kelas (${sesiGuru.nama}).\nTerima kasih.`
+            );
+            let tombol = '';
+            if (z.status === 'MENUNGGU' && bisaVerif) {
+              tombol = `<div class="btn-act-row">
+                <button type="button" class="btn-ok" onclick="verifikasiIzin_('${esc_(z.id)}','DISETUJUI')">✓ Setujui</button>
+                <button type="button" class="btn-no" onclick="verifikasiIzin_('${esc_(z.id)}','DITOLAK')">✕ Tolak</button>
+              </div>`;
+            } else if (z.status === 'DISETUJUI') {
+              tombol = `<div class="btn-act-row">
+                <a class="btn-wa" href="https://wa.me/?text=${pesanWa}" target="_blank" rel="noopener">📲 Teruskan ke WA Grup Guru</a>
+              </div>`;
+            }
+            return `<div class="list-row">
+              <div class="row-main">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <div class="row-title">${esc_(z.nama)} (${esc_(z.kelas)})</div>
+                  <span class="tag ${cls}">${esc_(z.status)}</span>
+                </div>
+                <div class="row-sub"><b>${esc_(z.jenis)}</b> • ${esc_(z.tgl)}<br/>Alasan: ${esc_(z.alasan)}</div>
+                ${tombol}
+              </div>
+            </div>`;
+          }).join('')
+        : '<div class="empty-box">Belum ada pengajuan izin atau sakit yang masuk.</div>';
+
+      // 4. Keuangan (KAMAD & OP)
+      if (isExec && Array.isArray(dataHome.keuangan)) {
+        document.getElementById('listKeuanganKamad').innerHTML = dataHome.keuangan.length
+          ? dataHome.keuangan.map(k => {
+              const saldo = (Number(k.m) || 0) - (Number(k.k) || 0);
+              return `<div class="list-row">
+                <div class="row-main">
+                  <div class="row-title">${esc_(k.label)}</div>
+                  <div class="row-sub">Masuk: ${rp_(k.m)} • Keluar: ${rp_(k.k)}</div>
+                </div>
+                <span class="tag ${saldo >= 0 ? 'tag-ok' : 'tag-err'}">${rp_(saldo)}</span>
+              </div>`;
+            }).join('')
+          : '<div class="empty-box">Data ringkasan Bendahara belum tersedia.</div>';
+      }
+
+      // 5. Log Poin Terbaru
+      const logPoin = dataHome.logPoin || [];
+      document.getElementById('listLogPoin').innerHTML = logPoin.length
+        ? logPoin.map(p => `
+            <div class="list-row">
+              <div class="row-main">
+                <div class="row-title">${esc_(p.nama)} (${esc_(p.kelas)})</div>
+                <div class="row-sub">${esc_(p.tgl)} • ${esc_(p.ket)}</div>
+              </div>
+              <span class="tag ${p.jenis === 'PRESTASI' ? 'tag-ok' : 'tag-err'}">${p.jenis === 'PRESTASI' ? '+' : '-'}${p.poin}</span>
+            </div>`).join('')
+        : '<div class="empty-box">Belum ada catatan poin prestasi atau pelanggaran.</div>';
+
+      // Siapkan filter kelas untuk dropdown input poin
+      siapkanKelasDropdown_();
+    }
+
+    function aksiKartuKetiga_() {
+      const role = sesiGuru.role || 'GURU';
+      pindahTabGuru_((role === 'KAMAD' || role === 'OP') ? 'absensi' : 'pantau');
+    }
+
+    // =========================================================================
+    // INTEGRASI BANK SOAL (Guru.html AUTO-LOGIN) & SCANNER QR KOTLIN
+    // =========================================================================
+    function bukaRuangSoalGuru_() {
+      const sid = sesiGuru.cbtSid || '';
+      const url = CONFIG_GURU.URL_WEBAPP_CBT + '?page=Guru' + (sid ? '&sid=' + encodeURIComponent(sid) : '');
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function bukaScannerAbsensi_() {
+      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.bukaScannerAbsensi === 'function') {
+        try { window.AndroidApp.bukaScannerAbsensi(); return; } catch (e) {}
+      }
+      pindahTabGuru_('absensi');
+      showToast_('Kamera native aktif di APK Android. Di browser dapat input NISN manual.');
+    }
+
+    // Callback global yang dipanggil oleh Kotlin CameraX/ML Kit setelah QR terbaca
+    window.onQrAbsensiTerbaca = function(nisnRaw) {
+      const bersih = String(nisnRaw || '').trim();
+      if (!bersih) return;
+      kirimScanAbsenKeServer_(bersih);
+    };
+
+    async function kirimScanAbsenKeServer_(nisn) {
+      try {
+        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_scan_absen',
+            id: sesiGuru.id,
+            pass: sesiGuru.passSync || '',
+            nisn: nisn
+          })
+        });
+        const hasil = await res.json();
+        showToast_(hasil.message || 'Status dicatat.');
+        if (hasil.success) muatDataHomeGuru_(true);
+      } catch (err) {
+        showToast_('Gagal mencatat absensi: ' + err.message);
+      }
+    }
+
+    function simpanAbsenManual_(e) {
+      e.preventDefault();
+      const inp = document.getElementById('inpNisnManual');
+      const nisn = inp.value.trim();
+      if (!nisn) return;
+      inp.value = '';
+      kirimScanAbsenKeServer_(nisn);
+    }
+
+    // =========================================================================
+    // AKSI VERIFIKASI IZIN, INPUT POIN, & KIRIM PENGUMUMAN (POST AMAN)
+    // =========================================================================
+    async function verifikasiIzin_(idIzin, keputusan) {
+      if (!confirm('Ubah status pengajuan menjadi ' + keputusan + '?')) return;
+      try {
+        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_verif_izin',
+            id: sesiGuru.id,
+            pass: sesiGuru.passSync || '',
+            idIzin: idIzin,
+            keputusan: keputusan
+          })
+        });
+        const hasil = await res.json();
+        showToast_(hasil.message || 'Status diperbarui.');
+        if (hasil.success) muatDataHomeGuru_(true);
+      } catch (err) {
+        showToast_('Gagal memverifikasi: ' + err.message);
+      }
+    }
+
+    function siapkanKelasDropdown_() {
+      const selK = document.getElementById('selKelasPoin');
+      if (!selK || !dataHome || !Array.isArray(dataHome.siswaList)) return;
+      const kelasUnik = [...new Set(dataHome.siswaList.map(s => s.k))].sort();
+      selK.innerHTML = kelasUnik.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
+      isiDropdownSiswaPoin_();
+    }
+
+    function isiDropdownSiswaPoin_() {
+      const k = document.getElementById('selKelasPoin').value;
+      const list = (dataHome && dataHome.siswaList || []).filter(s => s.k === k);
+      document.getElementById('selSiswaPoin').innerHTML = list.map(s =>
+        `<option value="${esc_(s.nisn)}|${esc_(s.n)}|${esc_(s.k)}">${esc_(s.n)} (${esc_(s.nisn)})</option>`
+      ).join('');
+    }
+
+    function bukaModalPoin_() {
+      if (!dataHome || !dataHome.siswaList) { showToast_('Memuat daftar siswa...'); muatDataHomeGuru_(true); return; }
+      siapkanKelasDropdown_();
+      document.getElementById('modalPoin').classList.add('open');
+    }
+
+    async function kirimPoinSiswa_(e) {
+      e.preventDefault();
+      const val = document.getElementById('selSiswaPoin').value.split('|');
+      const btn = document.getElementById('btnSubmitPoin');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_tambah_poin',
+            id: sesiGuru.id, pass: sesiGuru.passSync || '',
+            nisn: val[0], nama: val[1], kelas: val[2],
+            jenis: document.getElementById('selJenisPoin').value,
+            poin: document.getElementById('inpNilaiPoin').value,
+            ket: document.getElementById('inpKetPoin').value.trim()
+          })
+        });
+        const hasil = await res.json();
+        showToast_(hasil.message || 'Poin tersimpan.');
+        if (hasil.success) {
+          document.getElementById('inpKetPoin').value = '';
+          tutupModal_('modalPoin');
+          muatDataHomeGuru_(true);
+        }
+      } catch (err) {
+        showToast_('Gagal menyimpan poin: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan ke Database Poin';
+      }
+    }
+
+    function bukaModalInfo_() { document.getElementById('modalInfo').classList.add('open'); }
+
+    async function kirimInfoBaru_(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitInfo');
+      btn.disabled = true; btn.textContent = 'Menerbitkan...';
+      try {
+        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_kirim_info',
+            id: sesiGuru.id, pass: sesiGuru.passSync || '',
+            target: document.getElementById('inpTargetInfo').value.trim(),
+            kategori: document.getElementById('selKatInfo').value,
+            judul: document.getElementById('inpJudulInfo').value.trim(),
+            isi: document.getElementById('inpIsiInfo').value.trim(),
+            link: document.getElementById('inpLinkInfo').value.trim()
+          })
+        });
+        const hasil = await res.json();
+        showToast_(hasil.message || 'Berhasil diterbitkan.');
+        if (hasil.success) {
+          document.getElementById('inpJudulInfo').value = '';
+          document.getElementById('inpIsiInfo').value = '';
+          document.getElementById('inpLinkInfo').value = '';
+          tutupModal_('modalInfo');
+        }
+      } catch (err) {
+        showToast_('Gagal menerbitkan: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Terbitkan ke Portal Siswa';
+      }
+    }
+
+    // =========================================================================
+    // FOLDER OPERATOR EKSKLUSIF OP + PIN
+    // =========================================================================
+    let pinOpBuf = '', opUnlocked = false;
+    function bukaFolderOperator_() {
+      if (sesiGuru.role !== 'OP') return;
+      document.getElementById('modalOperator').classList.add('open');
+      if (opUnlocked) { tampilkanVaultOp_(); return; }
+      pinOpBuf = '';
+      document.getElementById('opPinStage').style.display = 'block';
+      document.getElementById('opVaultStage').style.display = 'none';
+      renderPinDots_('');
+    }
+    function renderPinDots_(extra) {
+      let html = '';
+      for (let i = 0; i < CONFIG_GURU.PIN_OPERATOR.length; i++) {
+        let c = 'pin-dot' + (extra ? ' ' + extra : (i < pinOpBuf.length ? ' filled' : ''));
+        html += `<span class="${c}"></span>`;
+      }
+      document.getElementById('opPinDots').innerHTML = html;
+    }
+    function tekanPinOp_(n) {
+      if (pinOpBuf.length >= CONFIG_GURU.PIN_OPERATOR.length) return;
+      pinOpBuf += n; renderPinDots_('');
+      if (pinOpBuf.length === CONFIG_GURU.PIN_OPERATOR.length) {
+        if (pinOpBuf === CONFIG_GURU.PIN_OPERATOR) { opUnlocked = true; tampilkanVaultOp_(); }
+        else { renderPinDots_('err'); setTimeout(() => { pinOpBuf = ''; renderPinDots_(''); }, 450); }
+      }
+    }
+    function tampilkanVaultOp_() {
+      document.getElementById('judulModalOp').textContent = 'Folder Operator Madrasah';
+      document.getElementById('opPinStage').style.display = 'none';
+      document.getElementById('opVaultStage').style.display = 'block';
+      document.getElementById('gridMenuOperator').innerHTML = APPS_OPERATOR.map((a, i) => `
+        <button type="button" class="op-app" onclick="bukaAppOp_(${i})">
+          <div class="squircle-3d ${a.warna}" style="width:44px;height:44px;border-radius:13px;margin-bottom:6px;">
+            <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="#fff"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2" opacity="0.7"/><rect x="4" y="13" width="7" height="7" rx="2" opacity="0.7"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+          </div>
+          <span>${a.nama}</span>
+        </button>`).join('');
+    }
+    function bukaAppOp_(i) {
+      const a = APPS_OPERATOR[i];
+      if (!a || a.url.includes('GANTI_')) { showToast_('Lengkapi tautan "' + a.nama + '" pada CONFIG_GURU.'); return; }
+      window.open(a.url, '_blank', 'noopener');
+    }
+
+    function konfirmasiKeluarGuru_() {
+      if (!confirm('Keluar dari Portal Pendidik?')) return;
+      localStorage.removeItem(STORAGE_KEY_GURU);
+      window.location.replace('index.html');
+    }
+
+    // Jalankan
+    terapkanIdentitasPeran_();
+    muatDataHomeGuru_(false);
+  </script>
+</body>
+</html>
