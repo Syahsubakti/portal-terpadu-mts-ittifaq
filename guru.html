@@ -26,8 +26,6 @@
       --logo-geser-x: 0px;
       --logo-geser-y: 0px;
       --logo-skala: 1.04;
-      /* Ganti URL di bawah dengan link gambar PNG/JPG masjid pilihan */
-      --bg-masjid-url: none;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -57,7 +55,6 @@
       background: var(--bg-app);
       box-shadow: 0 0 40px rgba(2, 44, 34, 0.12);
       padding-bottom: calc(96px + var(--safe-bottom));
-      /* WAJIB clip (bukan hidden) agar position: sticky berjalan sempurna di Android/iOS */
       overflow-x: clip;
     }
 
@@ -94,7 +91,7 @@
       z-index: 1;
     }
 
-    /* Wadah Ilustrasi Masjid PNG / JPG (Otomatis menyatu halus di atas gradasi zamrud) */
+    /* Wadah Ilustrasi Masjid PNG / JPG */
     .hero-mosque-img {
       position: absolute;
       right: 0;
@@ -678,9 +675,7 @@
     <!-- ================= BLOK TERKUNCI ATAS: HEADER + KARTU PROFIL ================= -->
     <div class="sticky-top-group">
       <header class="hero-header">
-        <!-- Gambar Masjid Custom PNG/JPG (aktif otomatis jika URL_BG_MASJID di CONFIG_GURU diisi) -->
         <img id="imgBgMasjid" class="hero-mosque-img" alt="" />
-        <!-- Fallback SVG halus bila gambar PNG/JPG belum diisi -->
         <svg id="svgBgMasjid" class="hero-mosque-bg" viewBox="0 0 220 120" fill="#ffffff">
           <path d="M110 10c-22 18-36 36-36 56v44h72V66c0-20-14-38-36-56zM42 42c-12 12-20 24-20 38v30h40V80c0-14-8-26-20-38zm136 0c-12 12-20 24-20 38v30h40V80c0-14-8-26-20-38zM10 110h200v10H10z"/>
         </svg>
@@ -688,7 +683,7 @@
         <div class="header-top-row">
           <div class="school-brand">
             <div class="school-logo-ring">
-              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/s2000/Logo%20Ittifaq.png" alt="Logo" />
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
             </div>
             <div class="school-title-wrap">
               <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
@@ -706,7 +701,6 @@
         </div>
       </header>
 
-      <!-- KARTU PROFIL PENDIDIK (IKUT TERKUNCI TIDAK BERGESER SAAT SCROLL) -->
       <div class="sticky-profile-slot">
         <section class="profile-card">
           <div class="avatar-wrap"><div class="avatar-inner" id="avatarGuru">GR</div></div>
@@ -798,7 +792,7 @@
           </div>
           <div id="areaTombolScan">
             <button type="button" class="btn-primary" style="margin-bottom:12px;" onclick="bukaScannerAbsensi_()">
-              📷 Buka Kamera Scanner QR Piket
+              📷 Buka Kamera Scanner Multi-QR Piket
             </button>
             <form onsubmit="simpanAbsenManual_(event)" style="display:flex;gap:8px;margin-bottom:14px;">
               <input type="text" id="inpNisnManual" inputmode="numeric" placeholder="Atau ketik NISN siswa..." style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid #e2e8f0;font-family:inherit;font-size:13px;font-weight:700;" required />
@@ -984,7 +978,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: KONFIRMASI CUSTOM SERASI ZAMRUD (PENGGANTI BROWSER CONFIRM) -->
+  <!-- MODAL 4: KONFIRMASI CUSTOM SERASI ZAMRUD -->
   <div id="modalKonfirmasi" class="confirm-backdrop" onclick="if(event.target===this) tutupKonfirmasi_()">
     <div class="confirm-card">
       <div id="cfIconWrap" class="confirm-icon danger">
@@ -1005,7 +999,8 @@
     const CONFIG_GURU = {
       PIN_OPERATOR: '160188',
       URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
-      URL_BG_MASJID: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg',
+      /* Tempelkan URL gambar PNG/JPG ilustrasi masjid di baris bawah ini */
+      URL_BG_MASJID: '',
       LINK_BOS: 'GANTI_LINK_BOS_MADRASAH',
       LINK_PKKM: 'GANTI_LINK_PKKM'
     };
@@ -1017,9 +1012,13 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY_GURU);
       sesiGuru = raw ? JSON.parse(raw) : null;
-    } catch (e) {}
+    } catch (e) {
+      sesiGuru = null;
+    }
 
+    // Pengaman Anti-Loop: bersihkan data sesi rusak sebelum kembali ke index.html
     if (!sesiGuru || !sesiGuru.id) {
+      try { localStorage.removeItem(STORAGE_KEY_GURU); } catch (e) {}
       window.location.replace('index.html');
     }
 
@@ -1035,7 +1034,6 @@
       { nama: 'Ruang Soal',    warna: 'sq-blue',   url: 'soal-guru.html', internal: true }
     ];
 
-    // ================= PENGUNCI SCROLL LATAR OTOMATIS UNTUK SEMUA MODAL =================
     function sinkronKunciScroll_() {
       const adaTerbuka = Boolean(document.querySelector('.sheet-backdrop.open, .confirm-backdrop.open'));
       document.documentElement.classList.toggle('modal-open', adaTerbuka);
@@ -1046,7 +1044,6 @@
       obsModal.observe(el, { attributes: true, attributeFilter: ['class'] });
     });
 
-    // ================= MODAL KONFIRMASI CUSTOM SERASI ZAMRUD =================
     let callbackKonfirmasi = null;
     function bukaKonfirmasi_(opts) {
       document.getElementById('cfJudul').textContent = opts.judul || 'Konfirmasi';
@@ -1074,7 +1071,6 @@
       if (typeof fn === 'function') fn();
     }
 
-    // Terapkan gambar masjid PNG/JPG bila URL_BG_MASJID diisi
     (function terapkanBgMasjid_() {
       const url = (CONFIG_GURU.URL_BG_MASJID || '').trim();
       if (!url) return;
@@ -1108,12 +1104,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
-    // IDENTITAS & TATA LETAK BERBASIS 3 PERAN (GURU, KAMAD, OP)
-    // =========================================================================
     function terapkanIdentitasPeran_() {
+      if (!sesiGuru || !sesiGuru.id) return;
       const role = sesiGuru.role || 'GURU';
-      document.getElementById('namaGuruUI').textContent = sesiGuru.nama;
+      document.getElementById('namaGuruUI').textContent = sesiGuru.nama || sesiGuru.id;
 
       const metaArr = [];
       if (role === 'KAMAD') metaArr.push('Kepala Madrasah');
@@ -1169,6 +1163,10 @@
       }
 
       renderMenuUtamaSesuaiPeran_(role);
+
+      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasiGuru === 'function') {
+        try { window.AndroidApp.daftarNotifikasiGuru(sesiGuru.id, role, sesiGuru.waliKelas || ''); } catch (e) {}
+      }
     }
 
     function renderMenuUtamaSesuaiPeran_(role) {
@@ -1220,14 +1218,12 @@
     function bukaRuangSoalTerpadu_() { window.location.href = 'soal-guru.html'; }
     function aksiBannerUtama_() { bukaRuangSoalTerpadu_(); }
     function aksiTombolTengahNav_() {
-      if ((sesiGuru.role || 'GURU') === 'KAMAD') pindahTabGuru_('pantau');
+      if ((sesiGuru && sesiGuru.role) === 'KAMAD') pindahTabGuru_('pantau');
       else bukaScannerAbsensi_();
     }
 
-    // =========================================================================
-    // PEMUATAN DATA SERVER
-    // =========================================================================
     async function muatDataHomeGuru_(paksa) {
+      if (!sesiGuru || !sesiGuru.id) return;
       try {
         const url = CONFIG_GURU.URL_WEBAPP_CBT + '?api=portal_guru_home'
           + '&id=' + encodeURIComponent(sesiGuru.id)
@@ -1251,7 +1247,7 @@
     }
 
     function renderSemuaPanelGuru_() {
-      if (!dataHome) return;
+      if (!dataHome || !sesiGuru) return;
       const role = sesiGuru.role || 'GURU';
       const isExec = (role === 'KAMAD' || role === 'OP');
       const r = dataHome.rekapHariIni || { hadir: 0, terlambat: 0, izin: 0, sakit: 0, alpha: 0 };
@@ -1351,13 +1347,11 @@
     }
 
     function aksiKartuKetiga_() {
-      const role = sesiGuru.role || 'GURU';
+      const role = (sesiGuru && sesiGuru.role) || 'GURU';
       pindahTabGuru_((role === 'KAMAD' || role === 'OP') ? 'absensi' : 'pantau');
     }
 
-    // =========================================================================
-    // SCANNER ABSENSI QR (JEMBATAN KAMERA KOTLIN + FALLBACK MANUAL)
-    // =========================================================================
+    // ================= SCANNER MULTI-QR & SINGLE QR =================
     function bukaScannerAbsensi_() {
       if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.bukaScannerAbsensi === 'function') {
         try { window.AndroidApp.bukaScannerAbsensi(); return; } catch (e) {}
@@ -1370,6 +1364,27 @@
       const bersih = String(nisnRaw || '').trim();
       if (!bersih) return;
       kirimScanAbsenKeServer_(bersih);
+    };
+
+    window.onQrAbsensiBatchTerbaca = async function(arrNisn) {
+      if (!Array.isArray(arrNisn) || !arrNisn.length) return;
+      try {
+        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_scan_absen_batch',
+            id: sesiGuru.id,
+            pass: sesiGuru.passSync || '',
+            nisnList: arrNisn
+          })
+        });
+        const hasil = await res.json();
+        showToast_(hasil.message || (arrNisn.length + ' kartu diproses.'));
+        if (hasil.success) muatDataHomeGuru_(true);
+      } catch (err) {
+        showToast_('Gagal kirim batch absensi: ' + err.message);
+      }
     };
 
     async function kirimScanAbsenKeServer_(nisn) {
@@ -1401,9 +1416,7 @@
       kirimScanAbsenKeServer_(nisn);
     }
 
-    // =========================================================================
-    // VERIFIKASI IZIN, POIN & PENGUMUMAN
-    // =========================================================================
+    // ================= VERIFIKASI IZIN, POIN & PENGUMUMAN =================
     function verifikasiIzin_(idIzin, keputusan) {
       const isTolak = (keputusan === 'DITOLAK');
       bukaKonfirmasi_({
@@ -1523,12 +1536,10 @@
       }
     }
 
-    // =========================================================================
-    // FOLDER OPERATOR EKSKLUSIF OP + PIN
-    // =========================================================================
+    // ================= FOLDER OPERATOR EKSKLUSIF OP + PIN =================
     let pinOpBuf = '', opUnlocked = false;
     function bukaFolderOperator_() {
-      if (sesiGuru.role !== 'OP') return;
+      if (!sesiGuru || sesiGuru.role !== 'OP') return;
       document.getElementById('modalOperator').classList.add('open');
       if (opUnlocked) { tampilkanVaultOp_(); return; }
       pinOpBuf = '';
@@ -1574,17 +1585,19 @@
     function konfirmasiKeluarGuru_() {
       bukaKonfirmasi_({
         judul: 'Keluar Portal Pendidik?',
-        pesan: 'Sesi akun ' + (sesiGuru.nama || 'Pendidik') + ' akan ditutup dan diarahkan kembali ke halaman awal.',
+        pesan: 'Sesi akun ' + ((sesiGuru && sesiGuru.nama) || 'Pendidik') + ' akan ditutup dan diarahkan kembali ke halaman awal.',
         teksOk: 'Ya, Keluar',
         danger: true,
         onOk: function() {
+          if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.hapusLanggananNotifikasi === 'function') {
+            try { window.AndroidApp.hapusLanggananNotifikasi(); } catch (e) {}
+          }
           localStorage.removeItem(STORAGE_KEY_GURU);
           window.location.replace('index.html');
         }
       });
     }
 
-    // Auto-sync saat kembali aktif
     let lastSyncGuru = 0;
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && Date.now() - lastSyncGuru > 12000) {
@@ -1593,8 +1606,10 @@
       }
     });
 
-    terapkanIdentitasPeran_();
-    muatDataHomeGuru_(false);
+    if (sesiGuru && sesiGuru.id) {
+      terapkanIdentitasPeran_();
+      muatDataHomeGuru_(false);
+    }
   </script>
 </body>
 </html>
