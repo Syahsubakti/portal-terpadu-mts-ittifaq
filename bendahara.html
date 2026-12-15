@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#065f46" />
+  <title>Portal Bendahara - MTs ITTIFAQ PINGGIR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #e5ece9;
+      --bg-app: #f4f7f6;
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --gold-400: #fbbf24;
+      --gold-300: #fde047;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --danger: #dc2626;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --logo-geser-x: 0px;
+      --logo-geser-y: 0px;
+      --logo-skala: 1.04;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-outer);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html.modal-open, body.modal-open {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      touch-action: none;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      box-shadow: 0 0 40px rgba(2, 44, 34, 0.12);
+      padding-bottom: calc(92px + var(--safe-bottom));
+      overflow-x: clip;
+    }
+
+    /* ================= BLOK TERKUNCI ATAS (IDENTIK INDEX & GURU) ================= */
+    .sticky-top-group {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--bg-app);
+      padding-bottom: 10px;
+      box-shadow: 0 10px 20px -14px rgba(2, 44, 34, 0.18);
+    }
+
+    .hero-header {
+      position: relative;
+      background: linear-gradient(135deg, #065f46 0%, #047857 46%, #15803d 100%);
+      padding: calc(16px + var(--app-status-bar, 0px)) 16px 62px;
+      color: #ffffff;
+      overflow: hidden;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    .sticky-top-group .hero-header {
+      padding-top: calc(2px + var(--app-status-bar, 14px)) !important;
+    }
+
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      right: -24px;
+      top: -18px;
+      width: 220px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.28) 0%, rgba(16, 185, 129, 0.08) 52%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-mosque-img {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right bottom;
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header-top-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .school-logo-ring {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(2, 44, 34, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.24);
+    }
+
+    .school-logo-ring img {
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      transform: translate(var(--logo-geser-x), var(--logo-geser-y)) scale(var(--logo-skala));
+    }
+
+    .school-title-wrap { min-width: 0; flex: 1; }
+    .school-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .school-addr {
+      margin: 3px 0 0;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(236, 253, 245, 0.9);
+      line-height: 1.3;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .glass-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .glass-icon-btn:active { transform: scale(0.92); }
+
+    .sticky-profile-slot {
+      position: relative;
+      z-index: 3;
+      padding: 0 14px;
+      margin-top: -42px;
+    }
+
+    .profile-card {
+      background: linear-gradient(115deg, #ffffff 0%, #ffffff 68%, #effcf5 100%);
+      border-radius: 22px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 26px -10px rgba(6, 78, 59, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 1px solid #ffffff;
+    }
+
+    .avatar-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #fde047, #059669);
+      padding: 2.5px;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.24);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+      background: linear-gradient(145deg, #065f46, #047857);
+      color: #fde047;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transform: scale(1.15); }
+
+    .profile-text { min-width: 0; flex: 1; }
+    .profile-greet { font-size: 10.5px; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.06em; }
+    .profile-name {
+      margin: 2px 0 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .profile-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .role-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rb-tulis { background: #022c22; color: #fde047; border: 1px solid #fbbf24; }
+    .rb-pantau { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+    /* ================= KONTEN UTAMA ================= */
+    .main-container {
+      position: relative;
+      z-index: 2;
+      padding: 4px 14px 0;
+    }
+
+    .tab-view { display: none; animation: fadeUp 0.22s ease-out; }
+    .tab-view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= HERO SALDO ZAMRUD + EMAS ================= */
+    .saldo-hero-card {
+      margin-top: 4px;
+      padding: 16px 16px 15px;
+      border-radius: 22px;
+      background: linear-gradient(128deg, #022c22 0%, #065f46 56%, #047857 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 14px 28px -10px rgba(2, 44, 34, 0.42);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .saldo-hero-card::before {
+      content: '';
+      position: absolute;
+      right: -25px;
+      top: -25px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.25) 0%, transparent 72%);
+      pointer-events: none;
+    }
+    .saldo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+    .saldo-num {
+      margin: 8px 0 3px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .saldo-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 700;
+      color: #d1fae5;
+    }
+
+    /* ================= 3 KARTU RINGKASAN ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .summary-card {
+      background: #ffffff;
+      border-radius: 19px;
+      padding: 12px 7px 11px;
+      text-align: center;
+      border: 1px solid rgba(226, 232, 240, 0.75);
+      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.14);
+    }
+    .summary-label { font-size: 10px; font-weight: 700; color: var(--slate-500); line-height: 1.25; }
+    .summary-val { margin-top: 4px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .val-green { color: #047857; }
+    .val-red   { color: #dc2626; }
+    .val-amber { color: #d97706; }
+
+    /* ================= SECTION CARD & LIST ================= */
+    .section-card {
+      margin-top: 13px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.72);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--slate-900); }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      margin-bottom: 8px;
+    }
+    .list-row:last-child { margin-bottom: 0; }
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { font-size: 12.5px; font-weight: 800; color: var(--slate-900); line-height: 1.3; }
+    .row-sub { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 2px; line-height: 1.4; }
+
+    .tag { padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .tag-ok   { background: #dcfce7; color: #047857; }
+    .tag-warn { background: #fef3c7; color: #b45309; }
+    .tag-err  { background: #fee2e2; color: #dc2626; }
+    .tag-info { background: #e0f2fe; color: #0369a1; }
+
+    .btn-mini {
+      border: 1px solid #bbf7d0; background: #ecfdf5; color: #047857;
+      padding: 6px 11px; border-radius: 999px; font-family: inherit;
+      font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-mini:disabled { opacity: 0.6; }
+
+    /* ================= FORM & GRID BULAN SPP ================= */
+    .form-field { margin-bottom: 11px; }
+    .form-field label {
+      display: block; font-size: 10.5px; font-weight: 800; color: var(--slate-500);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 10.5px 12px; border-radius: 13px;
+      border: 1.5px solid var(--slate-200); background: #f8fafc;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: var(--slate-900); outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--emerald-600); background: #ffffff;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #eef5f2;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid #d1fae5;
+    }
+    .sub-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fde047;
+      box-shadow: 0 6px 12px -4px rgba(4, 120, 87, 0.45);
+    }
+
+    .spp-sem-lbl {
+      font-size: 10px; font-weight: 800; color: #065f46; text-transform: uppercase;
+      letter-spacing: 0.08em; margin: 10px 0 6px;
+    }
+    .spp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .spp-btn {
+      padding: 9px 6px;
+      border-radius: 13px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .spp-btn span.st-sm { font-size: 9px; font-weight: 700; opacity: 0.85; }
+    .spp-btn.lunas { background: #dcfce7; border-color: #86efac; color: #047857; cursor: default; }
+    .spp-btn.gratis { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; cursor: default; }
+    .spp-btn.dipilih {
+      background: linear-gradient(135deg, #065f46, #047857);
+      border-color: #fbbf24;
+      color: #fde047;
+      box-shadow: 0 6px 14px -4px rgba(6, 95, 70, 0.5);
+      transform: scale(0.98);
+    }
+
+    .toggle-gratis-row {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .toggle-gratis-row input { width: 18px; height: 18px; accent-color: #047857; cursor: pointer; }
+
+    .total-bayar-bar {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(125deg, #022c22, #065f46);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+    }
+    .total-bayar-bar .lbl { font-size: 10.5px; font-weight: 700; color: #a7f3d0; }
+    .total-bayar-bar .val { font-size: 18px; font-weight: 800; color: #fde047; font-variant-numeric: tabular-nums; }
+
+    .btn-primary {
+      width: 100%; padding: 13px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #059669, #047857); color: #ffffff;
+      font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(4, 120, 87, 0.45);
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-wa-full {
+      width: 100%; padding: 12px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    .info-pantau-banner {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .empty-box {
+      padding: 22px 14px; text-align: center; border-radius: 16px;
+      background: #f8fafc; border: 1.5px dashed #cbd5e1;
+      color: #64748b; font-size: 12px; font-weight: 600;
+    }
+
+    /* ================= BOTTOM NAV 4 SLOT SERASI ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid #e2e8f0;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 7px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .nav-btn {
+      border: none; background: transparent; border-radius: 14px; padding: 7px 4px 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      color: var(--slate-500); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { background: #dcfce7; color: #047857; font-weight: 800; }
+    .nav-btn svg { width: 20px; height: 20px; }
+
+    /* ================= MODAL KUITANSI DIGITAL WA ================= */
+    .confirm-backdrop {
+      position: fixed; inset: 0; z-index: 110;
+      background: rgba(2, 24, 18, 0.65);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px; overscroll-behavior: contain; touch-action: none;
+    }
+    .confirm-backdrop.open { display: flex; }
+    .receipt-card {
+      width: 100%; max-width: 350px;
+      background: #ffffff;
+      border-radius: 24px; overflow: hidden;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 24px 50px -12px rgba(2, 44, 34, 0.5);
+    }
+    .receipt-head {
+      background: linear-gradient(135deg, #022c22, #065f46);
+      padding: 16px 18px; text-align: center; color: #ffffff;
+      border-bottom: 2px solid #fbbf24;
+    }
+    .receipt-body { padding: 16px 18px; font-size: 12px; color: #334155; }
+    .rc-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; }
+    .rc-row:last-child { border-bottom: none; }
+    .rc-row b { color: #0f172a; text-align: right; }
+
+    .toast-bar {
+      position: fixed; top: calc(16px + var(--app-status-bar, 0px)); left: 50%;
+      transform: translateX(-50%) translateY(-20px); z-index: 125; max-width: 90vw;
+      padding: 10px 16px; border-radius: 999px; background: #022c22; border: 1px solid #fbbf24;
+      color: #fef3c7; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s;
+    }
+    .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================= HEADER TERKUNCI + PROFIL BENDAHARA ================= -->
+    <div class="sticky-top-group">
+      <header class="hero-header">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg" class="hero-mosque-img" alt="" />
+
+        <div class="header-top-row">
+          <div class="school-brand">
+            <div class="school-logo-ring">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
+            </div>
+            <div class="school-title-wrap">
+              <h1 class="school-name">MTs ITTIFAQ PINGGIR</h1>
+              <p class="school-addr">Portal Bendahara &amp; Keuangan Terpadu</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="glass-icon-btn" onclick="muatDataBendahara_(true)" title="Segarkan Data">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0019.4 13M18.4 9A8 8 0 004.6 11"/></svg>
+            </button>
+            <button type="button" class="glass-icon-btn" onclick="window.location.href='guru.html'" title="Kembali ke Portal Pendidik">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="sticky-profile-slot">
+        <section class="profile-card">
+          <div class="avatar-wrap"><div class="avatar-inner" id="avatarBend">BD</div></div>
+          <div class="profile-text">
+            <div class="profile-greet" id="labelTAUI">TA - • Semester -</div>
+            <div class="profile-name" id="namaPetugasUI">Memuat...</div>
+            <div class="profile-meta" id="metaPetugasUI">Sinkronisasi Spreadsheet Bendahara</div>
+          </div>
+          <span class="role-pill rb-tulis" id="badgeHakUI">Kelola</span>
+        </section>
+      </div>
+    </div>
+
+    <main class="main-container">
+      <!-- ================= TAB 1: RINGKASAN KAS ================= -->
+      <div id="view-kas" class="tab-view active">
+        <div class="saldo-hero-card">
+          <span class="saldo-chip">SALDO KAS UMUM MADRASAH</span>
+          <div class="saldo-num" id="heroSaldoUmum">Rp 0</div>
+          <div class="saldo-sub-row">
+            <span>Masuk: <b id="heroTotalMasuk">Rp 0</b></span>
+            <span>Keluar: <b id="heroTotalKeluar">Rp 0</b></span>
+          </div>
+        </div>
+
+        <section class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Masuk Hari Ini</div>
+            <div class="summary-val val-green" id="statMasukToday">Rp 0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Keluar Hari Ini</div>
+            <div class="summary-val val-red" id="statKeluarToday">Rp 0</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Lunas SPP Ganjil</div>
+            <div class="summary-val val-amber" id="statLunasSpp">0/0</div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h3>Rincian 7 Pos Kas Madrasah</h3>
+            <button type="button" class="btn-mini" onclick="muatDataBendahara_(true)">&#8635; Segarkan</button>
+          </div>
+          <div id="listPosKas"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h3>Mutasi Transaksi Terbaru</h3>
+            <span class="tag tag-info" id="countMutasiUI">0 Data</span>
+          </div>
+          <div id="listMutasiTerbaru"></div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 2: INPUT SPP BULANAN ================= -->
+      <div id="view-spp" class="tab-view">
+        <section class="section-card">
+          <div class="section-head">
+            <h3>Pembayaran SPP Bulanan</h3>
+            <span class="tag tag-ok" id="tagTarifSpp">Rp 50.000/bln</span>
+          </div>
+          <div id="bannerPantauSpp" class="info-pantau-banner" style="display:none;">
+            Mode Pantau Kepala Madrasah: status pelunasan SPP setiap siswa dapat dipantau secara real-time.
+          </div>
+
+          <div class="two-col">
+            <div class="form-field">
+              <label>Filter Kelas</label>
+              <select id="selKelasSpp" onchange="isiSiswaSpp_()"></select>
+            </div>
+            <div class="form-field">
+              <label>Cari Nama</label>
+              <input type="text" id="cariNamaSpp" placeholder="Ketik nama..." oninput="isiSiswaSpp_()" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Pilih Siswa</label>
+            <select id="selSiswaSpp" onchange="renderGridBulanSpp_()"></select>
+          </div>
+
+          <div id="wadahGridSpp"></div>
+
+          <div id="formAksiSpp">
+            <div class="toggle-gratis-row">
+              <span>Kategori Gratis / Yatim ([GRATIS])</span>
+              <input type="checkbox" id="chkGratisSpp" onchange="hitungTotalSpp_()" />
+            </div>
+            <div class="form-field" style="margin-top:10px;">
+              <label>Catatan Tambahan (Opsional)</label>
+              <input type="text" id="inpCatSpp" placeholder="Contoh: Tunai di ruang TU..." />
+            </div>
+            <div class="total-bayar-bar">
+              <div>
+                <div class="lbl" id="lblPilihBlnSpp">0 bulan dipilih</div>
+                <div style="font-size:10px;color:#d1fae5;">Otomatis sinkron ke HP siswa</div>
+              </div>
+              <div class="val" id="valTotalBayarSpp">Rp 0</div>
+            </div>
+            <button type="button" id="btnSimpanSpp" class="btn-primary" onclick="kirimBayarSpp_()">
+              Simpan Pembayaran SPP
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 3: PPDB / SERAGAM & LKS ================= -->
+      <div id="view-ppdb" class="tab-view">
+        <section class="section-card">
+          <div class="section-head">
+            <h3>PPDB / Seragam &amp; Buku LKS</h3>
+            <span class="tag tag-info" id="tagTaPpdb">TA -</span>
+          </div>
+
+          <div class="sub-tabs" id="tabPpdbLks">
+            <button type="button" class="sub-tab-btn active" onclick="pilihSubPpdb_('ppdb', this)">PPDB / Seragam</button>
+            <button type="button" class="sub-tab-btn" onclick="pilihSubPpdb_('lks', this)">Buku LKS</button>
+          </div>
+
+          <div class="two-col">
+            <div class="form-field">
+              <label>Filter Kelas</label>
+              <select id="selKelasPpdb" onchange="isiSiswaPpdb_()"></select>
+            </div>
+            <div class="form-field">
+              <label>Pilih Siswa</label>
+              <select id="selSiswaPpdb" onchange="renderDetailPpdbLks_()"></select>
+            </div>
+          </div>
+
+          <!-- Sub-panel PPDB -->
+          <div id="panelSubPpdb">
+            <div id="statusPpdbSiswa" style="margin-bottom:12px;"></div>
+            <form id="formBayarPpdb" onsubmit="kirimBayarPpdb_(event)">
+              <div class="form-field">
+                <label>Jenis Kelamin (Untuk Tagihan Jilbab)</label>
+                <select id="selGenderPpdb">
+                  <option value="L">Laki-laki (L)</option>
+                  <option value="P">Perempuan (P)</option>
+                </select>
+              </div>
+              <div class="two-col">
+                <div class="form-field">
+                  <label>Bayar Baju Melayu (Rp)</label>
+                  <input type="number" id="inpBayarMl" min="0" step="1000" value="0" />
+                </div>
+                <div class="form-field">
+                  <label>Bayar Olahraga (Rp)</label>
+                  <input type="number" id="inpBayarOl" min="0" step="1000" value="0" />
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="form-field">
+                  <label>Bayar Jilbab (Rp)</label>
+                  <input type="number" id="inpBayarJl" min="0" step="1000" value="0" />
+                </div>
+                <div class="form-field">
+                  <label>Pembangunan (Rp)</label>
+                  <input type="number" id="inpBayarPb" min="0" step="1000" value="0" />
+                </div>
+              </div>
+              <button type="submit" id="btnSimpanPpdb" class="btn-primary">Simpan Pembayaran PPDB / Seragam</button>
+            </form>
+          </div>
+
+          <!-- Sub-panel LKS -->
+          <div id="panelSubLks" style="display:none;">
+            <div id="statusLksSiswa" style="margin-bottom:12px;"></div>
+            <form id="formBayarLks" onsubmit="kirimBayarLks_(event)">
+              <div class="form-field">
+                <label>Semester LKS</label>
+                <select id="selSemLks">
+                  <option value="GANJIL">GANJIL</option>
+                  <option value="GENAP">GENAP</option>
+                </select>
+              </div>
+              <div class="two-col">
+                <div class="form-field">
+                  <label>Total Tagihan LKS (Rp)</label>
+                  <input type="number" id="inpTagLks" min="0" step="1000" placeholder="Opsional jika sudah ada" />
+                </div>
+                <div class="form-field">
+                  <label>Bayar Sekarang (Rp)</label>
+                  <input type="number" id="inpByrLks" min="0" step="1000" value="0" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Keterangan</label>
+                <input type="text" id="inpKetLks" placeholder="Contoh: Paket LKS Kelas 8..." />
+              </div>
+              <button type="submit" id="btnSimpanLks" class="btn-primary">Simpan Pembayaran LKS</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 4: KAS UMUM & LAINNYA ================= -->
+      <div id="view-transaksi" class="tab-view">
+        <section class="section-card">
+          <div class="section-head">
+            <h3>Catat Kas Masuk / Keluar</h3>
+            <span class="tag tag-ok">Auto-Buku Kas</span>
+          </div>
+          <div id="bannerPantauKas" class="info-pantau-banner" style="display:none;">
+            Mode Pantau Kepala Madrasah: Pencatatan kas keluar/masuk hanya dapat dilakukan oleh Bendahara atau Operator.
+          </div>
+
+          <form id="formKasUmum" onsubmit="kirimTransaksiKas_(event)">
+            <div class="two-col">
+              <div class="form-field">
+                <label>Pos Kategori</label>
+                <select id="selKatKas">
+                  <option value="Kas Umum">Kas Umum</option>
+                  <option value="Pembangunan">Pembangunan</option>
+                  <option value="Infak">Infak (Lainnya)</option>
+                  <option value="Ujian">Ujian (Lainnya)</option>
+                  <option value="Perpisahan">Perpisahan (Lainnya)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Arus Dana</label>
+                <select id="selJenisKas">
+                  <option value="Masuk">Masuk (+)</option>
+                  <option value="Keluar">Keluar (-)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Nominal (Rp)</label>
+              <input type="number" id="inpNomKas" min="500" step="500" placeholder="Contoh: 150000" required />
+            </div>
+            <div class="form-field">
+              <label>Pihak / Sumber / Penerima</label>
+              <input type="text" id="inpPihakKas" placeholder="Contoh: Toko ATK / Donatur / Panitia..." />
+            </div>
+            <div class="form-field">
+              <label>Keterangan Transaksi</label>
+              <textarea id="inpKetKas" rows="2" placeholder="Uraikan keperluan atau sumber dana..." required></textarea>
+            </div>
+            <button type="submit" id="btnSimpanKas" class="btn-primary">Catat ke Buku Kas Bendahara</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= BOTTOM NAVIGATION BAR 4 TAB ================= -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" id="nav-kas" onclick="pindahTabBend_('kas')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14.9V18h-2v-1.1c-1.5-.3-2.5-1.2-2.6-2.4h1.8c.1.6.7 1 1.7 1 1.1 0 1.7-.4 1.7-1s-.5-1-2-1.3c-2-.4-3.2-1.1-3.2-2.6 0-1.3 1-2.2 2.6-2.5V6h2v1.1c1.3.3 2.2 1.1 2.4 2.3h-1.8c-.2-.5-.6-.9-1.5-.9-.9 0-1.5.4-1.5.9s.5.9 2 1.2c2.1.4 3.3 1.2 3.3 2.7 0 1.4-1 2.3-2.9 2.6z"/></svg>
+        <span>Ringkasan</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-spp" onclick="pindahTabBend_('spp')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-8.5 14l-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4L10.5 17z"/></svg>
+        <span>Input SPP</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-ppdb" onclick="pindahTabBend_('ppdb')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+        <span>PPDB &amp; LKS</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-transaksi" onclick="pindahTabBend_('transaksi')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2zm13 0v-2h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>
+        <span>Kas Umum</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL KUITANSI DIGITAL + KIRIM WA ================= -->
+  <div id="modalKuitansi" class="confirm-backdrop" onclick="if(event.target===this) tutupKuitansi_()">
+    <div class="receipt-card">
+      <div class="receipt-head">
+        <div style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:#fde047;text-transform:uppercase;">Bukti Pembayaran Resmi</div>
+        <div style="font-size:15px;font-weight:800;margin-top:3px;">MTs ITTIFAQ PINGGIR</div>
+      </div>
+      <div class="receipt-body">
+        <div class="rc-row"><span>Tanggal</span><b id="rcTgl">-</b></div>
+        <div class="rc-row"><span>Siswa</span><b id="rcNama">-</b></div>
+        <div class="rc-row"><span>Rincian</span><b id="rcItem">-</b></div>
+        <div class="rc-row"><span>Nominal</span><b id="rcNominal" style="color:#047857;font-size:14px;">Rp 0</b></div>
+        <div class="rc-row"><span>Petugas</span><b id="rcPetugas">-</b></div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+          <a id="btnKirimWaKuitansi" href="#" target="_blank" rel="noopener" class="btn-wa-full">
+            📲 Kirim Kuitansi via WhatsApp
+          </a>
+          <button type="button" onclick="tutupKuitansi_()" style="width:100%;padding:10px;border-radius:12px;border:1.5px solid #e2e8f0;background:#ffffff;color:#334155;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script>
+    const URL_WEBAPP_CBT = 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec';
+    const STORAGE_KEY_GURU = 'mti_portal_guru_v1';
+    const BLN_GANJIL = ['Juli','Agustus','September','Oktober','November','Desember'];
+    const BLN_GENAP  = ['Januari','Februari','Maret','April','Mei','Juni'];
+
+    let sesiGuru = null;
+    let dataBend = null;
+    let bulanDipilihSpp = [];
+    let subPpdbAktif = 'ppdb';
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_GURU);
+      sesiGuru = raw ? JSON.parse(raw) : null;
+    } catch (e) { sesiGuru = null; }
+
+    if (!sesiGuru || !sesiGuru.id || !['OP', 'BENDAHARA', 'KAMAD'].includes(sesiGuru.role)) {
+      window.location.replace('guru.html');
+    }
+
+    function esc_(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function rp_(n) { return 'Rp ' + (Number(n) || 0).toLocaleString('id-ID'); }
+
+    let toastTimer = null;
+    function showToast_(msg) {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg; el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function pindahTabBend_(tab) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const v = document.getElementById('view-' + tab);
+      const n = document.getElementById('nav-' + tab);
+      if (v) v.classList.add('active');
+      if (n) n.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pilihSubPpdb_(sub, btn) {
+      subPpdbAktif = sub;
+      document.querySelectorAll('#tabPpdbLks .sub-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('panelSubPpdb').style.display = (sub === 'ppdb') ? 'block' : 'none';
+      document.getElementById('panelSubLks').style.display  = (sub === 'lks')  ? 'block' : 'none';
+      renderDetailPpdbLks_();
+    }
+
+    function terapkanHeaderPetugas_() {
+      if (!sesiGuru) return;
+      document.getElementById('namaPetugasUI').textContent = sesiGuru.nama || sesiGuru.id;
+      const isTulis = (sesiGuru.role === 'OP' || sesiGuru.role === 'BENDAHARA');
+      const badge = document.getElementById('badgeHakUI');
+      badge.className = 'role-pill ' + (isTulis ? 'rb-tulis' : 'rb-pantau');
+      badge.textContent = isTulis ? (sesiGuru.role === 'OP' ? 'OP • Kelola' : 'Bendahara') : 'Mode Pantau';
+      document.getElementById('metaPetugasUI').textContent = isTulis
+        ? 'Akses Penuh • Input SPP, PPDB, LKS & Kas'
+        : 'Kepala Madrasah • Mode Pantau Keuangan';
+
+      const av = document.getElementById('avatarBend');
+      const inisial = String(sesiGuru.nama || 'BD').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      if (sesiGuru.foto) {
+        av.innerHTML = `<img src="${esc_(sesiGuru.foto)}" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${esc_(inisial)}'"/>`;
+      } else {
+        av.textContent = inisial;
+      }
+
+      if (!isTulis) {
+        document.getElementById('bannerPantauSpp').style.display = 'block';
+        document.getElementById('bannerPantauKas').style.display = 'block';
+        document.getElementById('formAksiSpp').style.display = 'none';
+        document.getElementById('formBayarPpdb').style.display = 'none';
+        document.getElementById('formBayarLks').style.display = 'none';
+        document.getElementById('formKasUmum').style.display = 'none';
+      }
+    }
+
+    async function muatDataBendahara_(paksa) {
+      if (!sesiGuru) return;
+      try {
+        const url = URL_WEBAPP_CBT + '?api=portal_bendahara_home'
+          + '&id=' + encodeURIComponent(sesiGuru.id)
+          + '&pass=' + encodeURIComponent(sesiGuru.passSync || '')
+          + (paksa ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'Gagal memuat data bendahara.');
+        }
+        dataBend = hasil.data;
+        renderSemuaPanelBendahara_();
+        if (paksa) showToast_('Data keuangan berhasil disegarkan.');
+      } catch (err) {
+        showToast_(err.message || 'Gagal menghubungi server bendahara.');
+      }
+    }
+
+    function renderSemuaPanelBendahara_() {
+      if (!dataBend) return;
+      document.getElementById('labelTAUI').textContent = 'TA ' + dataBend.tahunAjaran + ' • Semester ' + dataBend.semesterAktif;
+      document.getElementById('tagTarifSpp').textContent = rp_(dataBend.tarifSpp) + '/bln';
+      document.getElementById('tagTaPpdb').textContent = 'TA ' + dataBend.tahunAjaran;
+      document.getElementById('selSemLks').value = dataBend.semesterAktif || 'GANJIL';
+
+      const pos = dataBend.ringkasan || [];
+      const kasUmum = pos[0] || { m: 0, k: 0 };
+      const saldoUmum = (Number(kasUmum.m) || 0) - (Number(kasUmum.k) || 0);
+      document.getElementById('heroSaldoUmum').textContent = rp_(saldoUmum);
+      document.getElementById('heroTotalMasuk').textContent = rp_(kasUmum.m);
+      document.getElementById('heroTotalKeluar').textContent = rp_(kasUmum.k);
+
+      document.getElementById('statMasukToday').textContent = rp_(dataBend.masukHariIni);
+      document.getElementById('statKeluarToday').textContent = rp_(dataBend.keluarHariIni);
+      document.getElementById('statLunasSpp').textContent = (dataBend.jmlLunasGanjil || 0) + '/' + (dataBend.totalSiswa || 0);
+
+      document.getElementById('listPosKas').innerHTML = pos.length
+        ? pos.map(k => {
+            const saldo = (Number(k.m) || 0) - (Number(k.k) || 0);
+            return `<div class="list-row">
+              <div class="row-main">
+                <div class="row-title">${esc_(k.label)}</div>
+                <div class="row-sub">Masuk: ${rp_(k.m)} • Keluar: ${rp_(k.k)}</div>
+              </div>
+              <span class="tag ${saldo >= 0 ? 'tag-ok' : 'tag-err'}">${rp_(saldo)}</span>
+            </div>`;
+          }).join('')
+        : '<div class="empty-box">Belum ada data kas tercatat.</div>';
+
+      const mut = dataBend.mutasi || [];
+      document.getElementById('countMutasiUI').textContent = mut.length + ' Terbaru';
+      document.getElementById('listMutasiTerbaru').innerHTML = mut.length
+        ? mut.map(m => {
+            const isMasuk = (m.jns === 'Masuk');
+            return `<div class="list-row">
+              <div class="row-main">
+                <div class="row-title">${esc_(m.kat)}${m.nama && m.nama !== '-' ? ' • ' + esc_(m.nama) : ''}</div>
+                <div class="row-sub">${esc_(m.tgl)} • ${esc_(m.ket || '-')}</div>
+              </div>
+              <span class="tag ${isMasuk ? 'tag-ok' : 'tag-err'}">${isMasuk ? '+' : '-'}${rp_(m.nom)}</span>
+            </div>`;
+          }).join('')
+        : '<div class="empty-box">Belum ada mutasi transaksi.</div>';
+
+      siapkanDropdownKelas_();
+    }
+
+    function siapkanDropdownKelas_() {
+      const list = (dataBend && dataBend.siswaList) || [];
+      const kelasUnik = [...new Set(list.map(s => s.k))].sort();
+      const opts = '<option value="SEMUA">Semua Kelas</option>' + kelasUnik.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
+
+      const selSpp = document.getElementById('selKelasSpp');
+      const selPpdb = document.getElementById('selKelasPpdb');
+      const prevSpp = selSpp.value;
+      const prevPpdb = selPpdb.value;
+      selSpp.innerHTML = opts;
+      selPpdb.innerHTML = opts;
+      if (prevSpp && [...selSpp.options].some(o => o.value === prevSpp)) selSpp.value = prevSpp;
+      if (prevPpdb && [...selPpdb.options].some(o => o.value === prevPpdb)) selPpdb.value = prevPpdb;
+
+      isiSiswaSpp_();
+      isiSiswaPpdb_();
+    }
+
+    function cariSiswaByNisn_(nisn) {
+      return ((dataBend && dataBend.siswaList) || []).find(s => s.nisn === nisn) || null;
+    }
+
+    // ================= MODUL SPP =================
+    function isiSiswaSpp_() {
+      const kls = document.getElementById('selKelasSpp').value;
+      const q = (document.getElementById('cariNamaSpp').value || '').toLowerCase().trim();
+      const sel = document.getElementById('selSiswaSpp');
+      const prev = sel.value;
+      const list = ((dataBend && dataBend.siswaList) || []).filter(s =>
+        (kls === 'SEMUA' || s.k === kls) && (!q || s.n.toLowerCase().includes(q) || s.nisn.includes(q))
+      );
+      sel.innerHTML = list.length
+        ? list.map(s => `<option value="${esc_(s.nisn)}">[${esc_(s.k)}] ${esc_(s.n)} (${s.lunasCount}/12 bln)</option>`).join('')
+        : '<option value="">-- Siswa tidak ditemukan --</option>';
+      if (prev && list.some(s => s.nisn === prev)) sel.value = prev;
+      renderGridBulanSpp_();
+    }
+
+    function renderGridBulanSpp_() {
+      bulanDipilihSpp = [];
+      const nisn = document.getElementById('selSiswaSpp').value;
+      const siswa = cariSiswaByNisn_(nisn);
+      const box = document.getElementById('wadahGridSpp');
+      if (!siswa) {
+        box.innerHTML = '<div class="empty-box">Pilih siswa untuk melihat status 12 bulan SPP.</div>';
+        hitungTotalSpp_();
+        return;
+      }
+      const mapSpp = siswa.spp || {};
+      const bolehTulis = Boolean(dataBend && dataBend.bolehTulis);
+
+      function buatGrid_(arr) {
+        return '<div class="spp-grid">' + arr.map(bln => {
+          const st = mapSpp[bln] || '';
+          const cls = st === 'LUNAS' ? 'lunas' : (st === 'GRATIS' ? 'gratis' : '');
+          const lbl = st === 'LUNAS' ? '✓ Lunas' : (st === 'GRATIS' ? 'Gratis' : 'Belum');
+          const dis = (st || !bolehTulis) ? 'disabled' : '';
+          return `<button type="button" class="spp-btn ${cls}" data-bln="${bln}" ${dis} onclick="toggleBulanSpp_('${bln}', this)">
+            <span>${bln.slice(0, 3)}</span><span class="st-sm">${lbl}</span>
+          </button>`;
+        }).join('') + '</div>';
+      }
+
+      box.innerHTML = `
+        <div class="spp-sem-lbl">Semester Ganjil (Jul – Des)</div>
+        ${buatGrid_(BLN_GANJIL)}
+        <div class="spp-sem-lbl">Semester Genap (Jan – Jun)</div>
+        ${buatGrid_(BLN_GENAP)}`;
+      hitungTotalSpp_();
+    }
+
+    function toggleBulanSpp_(bln, btn) {
+      const idx = bulanDipilihSpp.indexOf(bln);
+      if (idx > -1) {
+        bulanDipilihSpp.splice(idx, 1);
+        btn.classList.remove('dipilih');
+        btn.querySelector('.st-sm').textContent = 'Belum';
+      } else {
+        bulanDipilihSpp.push(bln);
+        btn.classList.add('dipilih');
+        btn.querySelector('.st-sm').textContent = 'Dipilih';
+      }
+      hitungTotalSpp_();
+    }
+
+    function hitungTotalSpp_() {
+      const tarif = (dataBend && dataBend.tarifSpp) || 50000;
+      const gratis = document.getElementById('chkGratisSpp').checked;
+      const total = gratis ? 0 : (bulanDipilihSpp.length * tarif);
+      document.getElementById('lblPilihBlnSpp').textContent = bulanDipilihSpp.length + ' bulan dipilih' + (gratis ? ' (Gratis)' : '');
+      document.getElementById('valTotalBayarSpp').textContent = rp_(total);
+    }
+
+    async function kirimBayarSpp_() {
+      const nisn = document.getElementById('selSiswaSpp').value;
+      const siswa = cariSiswaByNisn_(nisn);
+      if (!siswa) { showToast_('Pilih siswa terlebih dahulu.'); return; }
+      if (!bulanDipilihSpp.length) { showToast_('Ketuk minimal 1 bulan SPP yang belum lunas.'); return; }
+
+      const btn = document.getElementById('btnSimpanSpp');
+      btn.disabled = true; btn.textContent = 'Menyimpan ke Spreadsheet...';
+      try {
+        const res = await fetch(URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_bendahara_spp',
+            id: sesiGuru.id,
+            pass: sesiGuru.passSync || '',
+            namaSiswa: siswa.n,
+            kelas: siswa.k,
+            bulanList: bulanDipilihSpp,
+            gratis: document.getElementById('chkGratisSpp').checked,
+            catatan: document.getElementById('inpCatSpp').value.trim()
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal menyimpan SPP.');
+        document.getElementById('inpCatSpp').value = '';
+        document.getElementById('chkGratisSpp').checked = false;
+        showToast_(hasil.message);
+        if (hasil.kuitansi) tampilkanKuitansi_(hasil.kuitansi);
+        await muatDataBendahara_(true);
+      } catch (err) {
+        showToast_(err.message || 'Gagal mencatat SPP.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Pembayaran SPP';
+      }
+    }
+
+    // ================= MODUL PPDB & LKS =================
+    function isiSiswaPpdb_() {
+      const kls = document.getElementById('selKelasPpdb').value;
+      const sel = document.getElementById('selSiswaPpdb');
+      const prev = sel.value;
+      const list = ((dataBend && dataBend.siswaList) || []).filter(s => kls === 'SEMUA' || s.k === kls);
+      sel.innerHTML = list.length
+        ? list.map(s => `<option value="${esc_(s.nisn)}">[${esc_(s.k)}] ${esc_(s.n)}</option>`).join('')
+        : '<option value="">-- Kosong --</option>';
+      if (prev && list.some(s => s.nisn === prev)) sel.value = prev;
+      renderDetailPpdbLks_();
+    }
+
+    function renderDetailPpdbLks_() {
+      const siswa = cariSiswaByNisn_(document.getElementById('selSiswaPpdb').value);
+      const boxP = document.getElementById('statusPpdbSiswa');
+      const boxL = document.getElementById('statusLksSiswa');
+      if (!siswa) {
+        boxP.innerHTML = '<div class="empty-box">Pilih siswa terlebih dahulu.</div>';
+        boxL.innerHTML = '<div class="empty-box">Pilih siswa terlebih dahulu.</div>';
+        return;
+      }
+
+      if (siswa.ppdb) {
+        const p = siswa.ppdb;
+        document.getElementById('selGenderPpdb').value = /^p/i.test(p.g) ? 'P' : 'L';
+        const items = [
+          { nm: 'Baju Melayu', byr: p.ml, tag: p.tMl },
+          { nm: 'Baju Olahraga', byr: p.ol, tag: p.tOl }
+        ];
+        if (/^p/i.test(p.g) && p.tJl > 0) items.push({ nm: 'Jilbab Madrasah', byr: p.jl, tag: p.tJl });
+        if (p.tPb > 0) items.push({ nm: 'Pembangunan', byr: p.pb, tag: p.tPb });
+
+        boxP.innerHTML = items.map(it => {
+          const sisa = Math.max(0, it.tag - it.byr);
+          return `<div class="list-row">
+            <div class="row-main">
+              <div class="row-title">${it.nm}</div>
+              <div class="row-sub">Sudah bayar: ${rp_(it.byr)} dari ${rp_(it.tag)}</div>
+            </div>
+            <span class="tag ${sisa > 0 ? 'tag-err' : 'tag-ok'}">${sisa > 0 ? 'Sisa ' + rp_(sisa) : 'Lunas'}</span>
+          </div>`;
+        }).join('');
+      } else {
+        boxP.innerHTML = '<div class="empty-box">Siswa belum memiliki baris data di sheet PPDB. Input pembayaran di bawah akan otomatis membuat baris baru.</div>';
+      }
+
+      const lksArr = siswa.lks || [];
+      if (lksArr.length) {
+        boxL.innerHTML = lksArr.map(x => {
+          const sisa = Math.max(0, x.tag - x.byr);
+          return `<div class="list-row">
+            <div class="row-main">
+              <div class="row-title">LKS ${esc_(x.sem)} ${esc_(x.ta)}</div>
+              <div class="row-sub">Bayar ${rp_(x.byr)} / Tagihan ${rp_(x.tag)}</div>
+            </div>
+            <span class="tag ${sisa > 0 ? 'tag-err' : 'tag-ok'}">${sisa > 0 ? 'Sisa ' + rp_(sisa) : 'Lunas'}</span>
+          </div>`;
+        }).join('');
+      } else {
+        boxL.innerHTML = '<div class="empty-box">Belum ada catatan Tagihan_LKS untuk siswa ini.</div>';
+      }
+    }
+
+    async function kirimBayarPpdb_(e) {
+      e.preventDefault();
+      const siswa = cariSiswaByNisn_(document.getElementById('selSiswaPpdb').value);
+      if (!siswa) return;
+      const btn = document.getElementById('btnSimpanPpdb');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const res = await fetch(URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_bendahara_ppdb',
+            id: sesiGuru.id, pass: sesiGuru.passSync || '',
+            namaSiswa: siswa.n, kelas: siswa.k,
+            gender: document.getElementById('selGenderPpdb').value,
+            addMelayu: document.getElementById('inpBayarMl').value,
+            addOlahraga: document.getElementById('inpBayarOl').value,
+            addJilbab: document.getElementById('inpBayarJl').value,
+            addPemb: document.getElementById('inpBayarPb').value
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal menyimpan PPDB.');
+        ['inpBayarMl','inpBayarOl','inpBayarJl','inpBayarPb'].forEach(id => document.getElementById(id).value = '0');
+        showToast_(hasil.message);
+        if (hasil.kuitansi) tampilkanKuitansi_(hasil.kuitansi);
+        await muatDataBendahara_(true);
+      } catch (err) {
+        showToast_(err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Pembayaran PPDB / Seragam';
+      }
+    }
+
+    async function kirimBayarLks_(e) {
+      e.preventDefault();
+      const siswa = cariSiswaByNisn_(document.getElementById('selSiswaPpdb').value);
+      if (!siswa) return;
+      const btn = document.getElementById('btnSimpanLks');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const res = await fetch(URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_bendahara_lks',
+            id: sesiGuru.id, pass: sesiGuru.passSync || '',
+            namaSiswa: siswa.n, kelas: siswa.k,
+            semester: document.getElementById('selSemLks').value,
+            tagihan: document.getElementById('inpTagLks').value,
+            bayar: document.getElementById('inpByrLks').value,
+            ket: document.getElementById('inpKetLks').value.trim()
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal menyimpan LKS.');
+        document.getElementById('inpTagLks').value = '';
+        document.getElementById('inpByrLks').value = '0';
+        document.getElementById('inpKetLks').value = '';
+        showToast_(hasil.message);
+        if (hasil.kuitansi) tampilkanKuitansi_(hasil.kuitansi);
+        await muatDataBendahara_(true);
+      } catch (err) {
+        showToast_(err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Simpan Pembayaran LKS';
+      }
+    }
+
+    // ================= MODUL KAS UMUM & LAINNYA =================
+    async function kirimTransaksiKas_(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanKas');
+      btn.disabled = true; btn.textContent = 'Mencatat Transaksi...';
+      try {
+        const res = await fetch(URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_bendahara_kas',
+            id: sesiGuru.id, pass: sesiGuru.passSync || '',
+            kategori: document.getElementById('selKatKas').value,
+            jenis: document.getElementById('selJenisKas').value,
+            nominal: document.getElementById('inpNomKas').value,
+            pihak: document.getElementById('inpPihakKas').value.trim() || '-',
+            ket: document.getElementById('inpKetKas').value.trim()
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal mencatat transaksi.');
+        document.getElementById('inpNomKas').value = '';
+        document.getElementById('inpPihakKas').value = '';
+        document.getElementById('inpKetKas').value = '';
+        showToast_(hasil.message);
+        await muatDataBendahara_(true);
+        pindahTabBend_('kas');
+      } catch (err) {
+        showToast_(err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Catat ke Buku Kas Bendahara';
+      }
+    }
+
+    // ================= KUITANSI DIGITAL WA =================
+    function tampilkanKuitansi_(k) {
+      document.getElementById('rcTgl').textContent = k.tgl;
+      document.getElementById('rcNama').textContent = k.nama + ' (' + k.kelas + ')';
+      document.getElementById('rcItem').textContent = k.item;
+      document.getElementById('rcNominal').textContent = rp_(k.nominal);
+      document.getElementById('rcPetugas').textContent = k.petugas;
+
+      const teksWa = encodeURIComponent(
+        `*KUITANSI PEMBAYARAN RESMI*\n*MTs ITTIFAQ PINGGIR*\n` +
+        `--------------------------------\n` +
+        `Tanggal : ${k.tgl}\n` +
+        `Nama    : ${k.nama} (Kelas ${k.kelas})\n` +
+        `Rincian : ${k.item}\n` +
+        `Nominal : ${rp_(k.nominal)}\n` +
+        `Petugas : ${k.petugas}\n` +
+        `--------------------------------\n` +
+        `Terima kasih atas pembayarannya. Status tunggakan dapat langsung dipantau melalui Aplikasi Portal MTs ITTIFAQ.`
+      );
+      document.getElementById('btnKirimWaKuitansi').href = 'https://wa.me/?text=' + teksWa;
+      document.getElementById('modalKuitansi').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+      document.body.classList.add('modal-open');
+    }
+
+    function tutupKuitansi_() {
+      document.getElementById('modalKuitansi').classList.remove('open');
+      document.documentElement.classList.remove('modal-open');
+      document.body.classList.remove('modal-open');
+    }
+
+    if (sesiGuru && sesiGuru.id) {
+      terapkanHeaderPetugas_();
+      muatDataBendahara_(false);
+    }
+  </script>
+</body>
+</html>
