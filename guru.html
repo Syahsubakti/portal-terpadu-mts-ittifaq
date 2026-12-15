@@ -1208,13 +1208,13 @@
           { lbl: 'Input<br/>Poin',        cls: 'sq-amber',  svg: ikon.poin,    fn: "bukaModalPoin_()" },
           { lbl: 'Kirim<br/>Tugas/Info',  cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Rekap<br/>Absensi',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "pindahTabGuru_('absensi')" }
-        ];
-        if (role === 'BENDAHARA') {
-          menu.unshift({ lbl: 'Portal<br/>Bendahara', cls: 'sq-gold', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
-        }
+        ];       
         if (role === 'OP') {
           menu.push({ lbl: 'Portal<br/>Bendahara', cls: 'sq-purple', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
           menu.push({ lbl: 'Folder<br/>Operator',cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
+        }
+         if (role === 'BENDAHARA') {
+          menu.unshift({ lbl: 'Portal<br/>Bendahara', cls: 'sq-gold', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
         }
       }
 
