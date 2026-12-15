@@ -1723,6 +1723,63 @@
       gap: 10px;
     }
 
+
+    /* === KARTU POSISI PRIBADI DI LUAR TOP 10 (MOTIVASI) === */
+    .rank-divider-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #047857;
+    }
+    .rank-divider-me::before, .rank-divider-me::after {
+      content: '';
+      flex: 1;
+      border-top: 1.5px dashed #a7f3d0;
+    }
+    .rank-my-outside-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #fbbf24;
+      background: linear-gradient(125deg, #ecfdf5 0%, #ffffff 65%, #fffbeb 100%);
+      box-shadow: 0 10px 22px -10px rgba(6, 95, 70, 0.28);
+    }
+    .rank-my-outside-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+    }
+    .rank-my-outside-badge {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #065f46, #047857);
+      border: 1.5px solid #fbbf24;
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .rank-my-outside-motiv {
+      padding: 7px 13px;
+      background: linear-gradient(135deg, #022c22, #065f46);
+      color: #fde68a;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+    }
+
   </style>
 </head>
 <body>
@@ -2960,7 +3017,7 @@
     // =========================================================================
     // MODUL 2B: PERINGKAT KELAS TOP 10 PER SEMESTER (GANJIL, GENAP, UAM)
     // =========================================================================
-    const STORAGE_PREFIX_RANK = 'mti_portal_rank_v1_';
+    const STORAGE_PREFIX_RANK = 'mti_portal_rank_v2_';
     let semesterRankAktif = 'GANJIL';
 
     function bukaModalRankKelas() {
@@ -3051,6 +3108,32 @@
               <div class="rank-tot-val">Total ${escHtml_(s.total)}</div>
             </div>
           </div>`).join('');
+      }
+
+      const saya = paket.peringkatSaya || null;
+      if (saya && !saya.masukTop10 && Number(saya.rank) > 10) {
+        const totPes = Number(paket.totalPeserta) || saya.rank;
+        html += `
+          <div class="rank-divider-me">Posisi Peringkat Saya</div>
+          <div class="rank-my-outside-card">
+            <div class="rank-my-outside-main">
+              <div class="rank-my-outside-badge">#${saya.rank}</div>
+              <div class="rank-mini-av">${avatarHtmlRingkas_(saya.nama, saya.foto)}</div>
+              <div class="row-main">
+                <div class="row-title" style="font-size:13px;">
+                  ${escHtml_(saya.nama)}<span class="rank-me-pill">Saya</span>
+                </div>
+                <div class="row-sub">Peringkat ${saya.rank} dari ${totPes} peserta • ${saya.terisi} mapel</div>
+              </div>
+              <div class="rank-score-col">
+                <div class="rank-avg-val">${escHtml_(saya.rataRata)}</div>
+                <div class="rank-tot-val">Total ${escHtml_(saya.total)}</div>
+              </div>
+            </div>
+            <div class="rank-my-outside-motiv">
+              Terus semangat belajar dan tingkatkan capaian pada ujian berikutnya!
+            </div>
+          </div>`;
       }
 
       html += `
