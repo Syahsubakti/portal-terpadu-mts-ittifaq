@@ -748,45 +748,60 @@
     .btn-refresh-mini:disabled { opacity: 0.6; cursor: wait; }
 
     .day-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 12px;
+      background: #eef5f2;
+      border: 1px solid #d1fae5;
+      border-radius: 16px;
     }
-    .day-pills::-webkit-scrollbar { display: none; }
 
     .day-pill {
       position: relative;
-      border: 1px solid var(--slate-200);
-      background: var(--slate-100);
+      border: none;
+      background: transparent;
       color: var(--slate-700);
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 8px 2px 7px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.16s ease;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.16s ease;
     }
     .day-pill.active {
-      background: var(--emerald-700);
-      border-color: var(--emerald-700);
-      color: #ffffff;
-      box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.45);
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fde047;
+      box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.5);
     }
     .dot-today {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #f59e0b;
     }
     .day-pill.active .dot-today { background: #fde047; }
+
+    .jadwal-day-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 13px;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #065f46;
+    }
 
     .list-item-row {
       display: flex;
@@ -1578,6 +1593,135 @@
       line-height: 1.45;
     }
 
+    /* === KALENDER RIWAYAT MASUK (TEMA EMERALD + GOLD) === */
+    .kal-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #d1fae5;
+      background: #ffffff;
+      box-shadow: 0 10px 24px -12px rgba(6, 78, 59, 0.22);
+      touch-action: pan-y;
+    }
+    .kal-header {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 65%, #047857 100%);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+    }
+    .kal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde047;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kal-nav-btn:active { transform: scale(0.92); background: rgba(251, 191, 36, 0.25); }
+    .kal-nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .kal-month-label { text-align: center; }
+    .kal-month-title { font-size: 14px; font-weight: 800; color: #ffffff; letter-spacing: 0.02em; }
+    .kal-month-hint  { font-size: 9.5px; font-weight: 600; color: #fde68a; margin-top: 1px; }
+
+    .kal-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
+      background: #f0fdf4;
+      border-bottom: 1px solid #dcfce7;
+      text-align: center;
+    }
+    .kal-sum-item { font-size: 9.5px; font-weight: 700; color: #475569; }
+    .kal-sum-item b { display: block; font-size: 13px; font-weight: 800; margin-bottom: 1px; }
+
+    .kal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 9px 8px 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .kal-weekdays span:first-child { color: #dc2626; }
+
+    .kal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      padding: 4px 8px 10px;
+    }
+    .kal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease;
+    }
+    .kal-cell:active { transform: scale(0.92); }
+    .kal-cell.kosong { background: transparent; cursor: default; pointer-events: none; }
+    .kal-cell.minggu { color: #dc2626; background: #fff5f5; }
+    .kal-cell.st-hadir     { background: #dcfce7; color: #065f46; border-color: #86efac; }
+    .kal-cell.st-terlambat { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .kal-cell.st-izin      { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .kal-cell.st-sakit     { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    .kal-cell.st-alpha     { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .kal-cell.hari-ini     { box-shadow: inset 0 0 0 1.8px #f59e0b; }
+    .kal-cell.terpilih     { background: #065f46 !important; color: #fde047 !important; border-color: #fbbf24 !important; box-shadow: 0 6px 14px -4px rgba(6, 95, 70, 0.55); }
+
+    .kal-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .st-hadir .kal-dot     { background: #059669; }
+    .st-terlambat .kal-dot { background: #d97706; }
+    .st-izin .kal-dot      { background: #0284c7; }
+    .st-sakit .kal-dot     { background: #e11d48; }
+    .st-alpha .kal-dot     { background: #dc2626; }
+    .kal-cell.terpilih .kal-dot { background: #fde047; }
+
+    .kal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 12px;
+      padding: 8px 10px 11px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .kal-leg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .kal-leg-dot  { width: 7px; height: 7px; border-radius: 50%; }
+
+    .kal-detail-card {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: linear-gradient(125deg, #ecfdf5 0%, #ffffff 70%);
+      border: 1px solid #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -2077,8 +2221,8 @@
                 <svg style="width:22px;height:22px;" viewBox="0 0 24 24" fill="#ffffff"><path d="M18 4h-2V3a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v1a4 4 0 003.3 3.93A5.02 5.02 0 0011 13.9V17H8.5a1 1 0 00-1 1v2h9v-2a1 1 0 00-1-1H13v-3.1a5.02 5.02 0 003.7-2.97A4 4 0 0020 7V6a2 2 0 00-2-2zM6 7V6h2v3a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V6h2v1z"/></svg>
               </div>
               <div>
-                <div class="row-title">Peringkat Kelas (Top 10)</div>
-                <div class="row-sub">Daftar 10 terbaik setiap semester</div>
+                <div class="row-title">Peringkat Ujian CBT (Top 10)</div>
+                <div class="row-sub">Skor murni ujian CBT (bukan peringkat rapor)</div>
               </div>
             </div>
             <span style="color:#94a3b8;font-weight:800;">&rsaquo;</span>
@@ -2370,8 +2514,8 @@
       <div class="sheet-handle"></div>
       <div class="sheet-title-bar">
         <div>
-          <h3 style="margin:0;">Peringkat Kelas (Top 10)</h3>
-          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;" id="subJudulRank">10 peringkat terbaik per semester</div>
+         <h3 style="margin:0;">Peringkat Ujian CBT (Top 10)</h3>
+          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;" id="subJudulRank">Skor murni CBT • Bukan peringkat kenaikan/kelulusan</div>
         </div>
         <div class="head-right-group">
           <button type="button" class="btn-refresh-mini" id="btnRefreshRank" onclick="muatRankKelasDariServer_(semesterRankAktif, true)">
@@ -2548,10 +2692,11 @@
       const hariIni = ambilHariIniWIB_();
       if (!hariDipilihAktif) hariDipilihAktif = hariIni;
 
-      wadah.innerHTML = HARI_SEKOLAH.map(h => {
+     wadah.innerHTML = HARI_SEKOLAH.map(h => {
         const isAktif = (h === hariDipilihAktif);
         const isToday = (h === hariIni);
-        return `<button type="button" class="day-pill ${isAktif ? 'active' : ''}" onclick="pilihHariJadwal_('${h}')">${isToday ? '<span class="dot-today"></span>' : ''}${h}</button>`;
+        const singkat = h.slice(0, 3);
+        return `<button type="button" class="day-pill ${isAktif ? 'active' : ''}" onclick="pilihHariJadwal_('${h}')"><span>${singkat}</span>${isToday ? '<span class="dot-today"></span>' : '<span style="height:5px;"></span>'}</button>`;
       }).join('');
     }
 
@@ -2599,6 +2744,23 @@
           </div>`;
         return;
       }
+
+      const badgeHariIni = (hariDipilihAktif === ambilHariIniWIB_())
+        ? '<span class="status-tag tag-lunas" style="margin-left:6px;">Hari Ini</span>' : '';
+
+      box.innerHTML = `
+        <div class="jadwal-day-bar">
+          <span>Hari ${escHtml_(hariDipilihAktif)}${badgeHariIni}</span>
+          <span style="font-size:11px;color:#047857;">${list.length} Mapel</span>
+        </div>` + list.map(item => `
+        <div class="list-item-row">
+          <div class="time-chip">${escHtml_(item.jam || '-')}</div>
+          <div class="row-main">
+            <div class="row-title">${escHtml_(item.mapel || '-')}</div>
+            <div class="row-sub">${escHtml_(item.guru || 'Guru Pengampu')}</div>
+          </div>
+        </div>
+      `).join('');
 
       box.innerHTML = list.map(item => `
         <div class="list-item-row">
@@ -2900,8 +3062,10 @@
           </div>`).join('');
       }
 
-      html += `<div class="rank-footnote">Hanya menampilkan 10 peringkat teratas berdasarkan akumulasi total nilai dan rata-rata ${escHtml_(labelSem)}.</div>`;
-      box.innerHTML = html;
+      html += `
+        <div style="margin-top:12px;padding:11px 13px;border-radius:14px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:11px;font-weight:600;line-height:1.5;text-align:left;">
+          <b style="color:#b45309;">Catatan Penting:</b> Peringkat ini hanya berdasarkan skor murni ujian CBT ${escHtml_(labelSem)}, <b>bukan peringkat resmi rapor, kenaikan kelas, maupun kelulusan</b>. Penilaian akhir madrasah tetap memperhitungkan nilai harian, praktik, kehadiran, serta <b>adab dan akhlak</b> peserta didik.
+        </div>`;
     }
 
     async function muatRankKelasDariServer_(sem, paksaSegarkan) {
@@ -3285,6 +3449,60 @@
       renderKontenRiwayat_();
     }
 
+    const NAMA_BULAN_KAL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const MAP_BLN_SHORT  = { jan:1, feb:2, mar:3, apr:4, mei:5, jun:6, jul:7, agu:8, sep:9, okt:10, nov:11, des:12 };
+    let kalTahunAktif = new Date().getFullYear();
+    let kalBulanAktif = new Date().getMonth();
+    let kalTanggalDipilih = '';
+    let kalTouchStartX = 0;
+
+    function parseKeyTanggalRiwayat_(r) {
+      if (r && r.iso && /^\d{4}-\d{2}-\d{2}$/.test(r.iso)) return r.iso;
+      const m = String((r && r.tgl) || '').trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+      if (!m) return '';
+      const bln = MAP_BLN_SHORT[m[2].toLowerCase()];
+      if (!bln) return '';
+      return m[3] + '-' + String(bln).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0');
+    }
+
+    function kelasStatusKalender_(status) {
+      const up = String(status || '').toUpperCase();
+      if (up.includes('TERLAMBAT')) return 'st-terlambat';
+      if (up.includes('HADIR'))     return 'st-hadir';
+      if (up.includes('IZIN'))      return 'st-izin';
+      if (up.includes('SAKIT'))     return 'st-sakit';
+      if (up.includes('ALP'))       return 'st-alpha';
+      return '';
+    }
+
+    function geserBulanKalender_(delta) {
+      const target = new Date(kalTahunAktif, kalBulanAktif + delta, 1);
+      const now = new Date();
+      if (target.getFullYear() > now.getFullYear() ||
+         (target.getFullYear() === now.getFullYear() && target.getMonth() > now.getMonth())) {
+        return;
+      }
+      kalTahunAktif = target.getFullYear();
+      kalBulanAktif = target.getMonth();
+      kalTanggalDipilih = '';
+      renderKontenRiwayat_();
+    }
+
+    function pilihTanggalKalender_(isoKey) {
+      kalTanggalDipilih = isoKey;
+      renderKontenRiwayat_();
+    }
+
+    function onKalTouchStart_(e) {
+      if (e.changedTouches && e.changedTouches[0]) kalTouchStartX = e.changedTouches[0].clientX;
+    }
+    function onKalTouchEnd_(e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - kalTouchStartX;
+      if (dx > 48) geserBulanKalender_(-1);
+      else if (dx < -48) geserBulanKalender_(1);
+    }
+
     function renderKontenRiwayat_() {
       const box = document.getElementById('kontenRiwayat');
       if (!box) return;
@@ -3294,29 +3512,125 @@
         return;
       }
       if (!dataAbsensiAktif) {
-        box.innerHTML = '<div class="skeleton-row"></div><div class="skeleton-row"></div>';
+        box.innerHTML = '<div class="skeleton-row" style="height:240px;"></div>';
         return;
       }
 
       if (tabRiwayatAktif === 'absen') {
         const list = dataAbsensiAktif.riwayat || [];
-        if (list.length === 0) {
-          box.innerHTML = `<div class="empty-state-box">Belum ada catatan kehadiran untuk <b>${escHtml_(p.nama)}</b>.</div>`;
-          return;
+        const petaTgl = {};
+        list.forEach(r => {
+          const k = parseKeyTanggalRiwayat_(r);
+          if (k && !petaTgl[k]) petaTgl[k] = r;
+        });
+
+        const ymPrefix = kalTahunAktif + '-' + String(kalBulanAktif + 1).padStart(2, '0');
+        const rekapBln = { hadir: 0, telat: 0, izin: 0, sakit: 0, alpha: 0 };
+        Object.keys(petaTgl).forEach(k => {
+          if (!k.startsWith(ymPrefix)) return;
+          const up = String(petaTgl[k].status || '').toUpperCase();
+          if (up.includes('TERLAMBAT')) rekapBln.telat++;
+          else if (up.includes('HADIR')) rekapBln.hadir++;
+          else if (up.includes('IZIN'))  rekapBln.izin++;
+          else if (up.includes('SAKIT')) rekapBln.sakit++;
+          else if (up.includes('ALP'))   rekapBln.alpha++;
+        });
+
+        const now = new Date();
+        const isoHariIni = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        const isBulanSekarang = (kalTahunAktif === now.getFullYear() && kalBulanAktif === now.getMonth());
+        const hariPertama = new Date(kalTahunAktif, kalBulanAktif, 1).getDay();
+        const jumlahHari  = new Date(kalTahunAktif, kalBulanAktif + 1, 0).getDate();
+
+        if (!kalTanggalDipilih) {
+          if (isBulanSekarang) kalTanggalDipilih = isoHariIni;
+          else {
+            const cocokBln = Object.keys(petaTgl).filter(k => k.startsWith(ymPrefix)).sort().reverse();
+            kalTanggalDipilih = cocokBln[0] || (ymPrefix + '-01');
+          }
         }
-        box.innerHTML = list.map(r => {
-          const up = String(r.status || '').toUpperCase();
-          const cls = up.includes('HADIR') ? 'tag-lunas' : (up.includes('IZIN') || up.includes('TERLAMBAT') ? 'tag-info' : 'tag-belum');
-          return `
-            <div class="list-item-row">
-              <div class="time-chip">${escHtml_(r.jam || '-')}</div>
+
+        let selHtml = '';
+        for (let i = 0; i < hariPertama; i++) {
+          selHtml += '<div class="kal-cell kosong"></div>';
+        }
+        for (let t = 1; t <= jumlahHari; t++) {
+          const iso = ymPrefix + '-' + String(t).padStart(2, '0');
+          const rec = petaTgl[iso];
+          const dow = (hariPertama + t - 1) % 7;
+          const cls = [
+            'kal-cell',
+            dow === 0 ? 'minggu' : '',
+            rec ? kelasStatusKalender_(rec.status) : '',
+            iso === isoHariIni ? 'hari-ini' : '',
+            iso === kalTanggalDipilih ? 'terpilih' : ''
+          ].filter(Boolean).join(' ');
+          selHtml += `<button type="button" class="${cls}" onclick="pilihTanggalKalender_('${iso}')"><span>${t}</span>${rec ? '<span class="kal-dot"></span>' : ''}</button>`;
+        }
+
+        const detail = petaTgl[kalTanggalDipilih];
+        const partsTgl = kalTanggalDipilih.split('-');
+        const labelDipilih = (partsTgl.length === 3)
+          ? (parseInt(partsTgl[2], 10) + ' ' + NAMA_BULAN_KAL[parseInt(partsTgl[1], 10) - 1] + ' ' + partsTgl[0])
+          : kalTanggalDipilih;
+
+        let detailHtml = '';
+        if (detail) {
+          const up = String(detail.status || '').toUpperCase();
+          const tagCls = up.includes('HADIR') ? 'tag-lunas' : (up.includes('IZIN') || up.includes('TERLAMBAT') ? 'tag-info' : 'tag-belum');
+          detailHtml = `
+            <div class="kal-detail-card">
+              <div class="time-chip">${escHtml_(detail.jam || '-')}</div>
               <div class="row-main">
-                <div class="row-title">${escHtml_(r.tgl)}</div>
-                <div class="row-sub">${escHtml_(r.ket || 'Tercatat oleh sistem piket')}</div>
+                <div class="row-title">${escHtml_(labelDipilih)}</div>
+                <div class="row-sub">${escHtml_(detail.ket || 'Tercatat oleh sistem piket')}</div>
               </div>
-              <span class="status-tag ${cls}">${escHtml_(r.status)}</span>
+              <span class="status-tag ${tagCls}">${escHtml_(detail.status)}</span>
             </div>`;
-        }).join('');
+        } else {
+          detailHtml = `
+            <div class="kal-detail-card" style="background:#f8fafc;border-color:#e2e8f0;">
+              <div class="row-main">
+                <div class="row-title">${escHtml_(labelDipilih)}</div>
+                <div class="row-sub">Tidak ada catatan kehadiran pada tanggal ini.</div>
+              </div>
+              <span class="status-tag tag-netral">Kosong</span>
+            </div>`;
+        }
+
+        box.innerHTML = `
+          <div class="kal-card" ontouchstart="onKalTouchStart_(event)" ontouchend="onKalTouchEnd_(event)">
+            <div class="kal-header">
+              <button type="button" class="kal-nav-btn" onclick="geserBulanKalender_(-1)" aria-label="Bulan Sebelumnya">&lsaquo;</button>
+              <div class="kal-month-label">
+                <div class="kal-month-title">${NAMA_BULAN_KAL[kalBulanAktif]} ${kalTahunAktif}</div>
+                <div class="kal-month-hint">Geser kiri/kanan atau ketuk panah</div>
+              </div>
+              <button type="button" class="kal-nav-btn" onclick="geserBulanKalender_(1)" ${isBulanSekarang ? 'disabled' : ''} aria-label="Bulan Berikutnya">&rsaquo;</button>
+            </div>
+
+            <div class="kal-summary-strip">
+              <div class="kal-sum-item"><b style="color:#047857;">${rekapBln.hadir}</b>Hadir</div>
+              <div class="kal-sum-item"><b style="color:#d97706;">${rekapBln.telat}</b>Telat</div>
+              <div class="kal-sum-item"><b style="color:#0369a1;">${rekapBln.izin}</b>Izin</div>
+              <div class="kal-sum-item"><b style="color:#be123c;">${rekapBln.sakit}</b>Sakit</div>
+              <div class="kal-sum-item"><b style="color:#dc2626;">${rekapBln.alpha}</b>Alpha</div>
+            </div>
+
+            <div class="kal-weekdays">
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div class="kal-grid">${selHtml}</div>
+
+            <div class="kal-legend">
+              <span class="kal-leg-item"><span class="kal-leg-dot" style="background:#059669;"></span>Hadir</span>
+              <span class="kal-leg-item"><span class="kal-leg-dot" style="background:#d97706;"></span>Telat</span>
+              <span class="kal-leg-item"><span class="kal-leg-dot" style="background:#0284c7;"></span>Izin</span>
+              <span class="kal-leg-item"><span class="kal-leg-dot" style="background:#e11d48;"></span>Sakit</span>
+              <span class="kal-leg-item"><span class="kal-leg-dot" style="background:#dc2626;"></span>Alpha</span>
+            </div>
+          </div>
+          ${detailHtml}`;
       } else {
         const list = dataAbsensiAktif.pengajuan || [];
         if (list.length === 0) {
