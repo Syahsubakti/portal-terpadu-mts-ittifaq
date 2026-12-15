@@ -673,6 +673,121 @@
       color: #fef3c7; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s;
     }
     .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* === SUB-TAB EMERALD + GOLD (RADAR ABSENSI & ARSIP PENGUMUMAN) === */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      margin-bottom: 12px;
+      background: #eef5f2;
+      border: 1px solid #d1fae5;
+      border-radius: 14px;
+    }
+    .sub-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fde047;
+      box-shadow: 0 5px 12px -4px rgba(4, 120, 87, 0.45);
+    }
+
+    .radar-filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .radar-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-900);
+      outline: none;
+    }
+    .radar-input:focus { border-color: var(--emerald-600); background: #ffffff; }
+
+    .radar-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: linear-gradient(125deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400e;
+    }
+    .btn-mass-alpha {
+      border: none;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px -3px rgba(220, 38, 38, 0.45);
+    }
+    .btn-mass-alpha:active { transform: scale(0.95); }
+
+    .quick-st-row { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+    .btn-qst {
+      border: 1px solid transparent;
+      padding: 5.5px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-qst:active { transform: scale(0.94); }
+    .q-alpha { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .q-izin  { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .q-sakit { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .q-hadir { background: #ecfdf5; color: #047857; border-color: #bbf7d0; }
+
+    .info-filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .info-f-btn {
+      border: 1px solid var(--slate-200);
+      background: #f8fafc;
+      color: var(--slate-700);
+      padding: 7px 6px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .info-f-btn.active { background: #047857; border-color: #047857; color: #fde047; }
+    .rb-bend { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+
   </style>
 </head>
 <body>
@@ -788,7 +903,7 @@
         </section>
       </div>
 
-      <!-- ================= TAB 2: ABSENSI QR & REKAP ================= -->
+      <!-- ================= TAB 2: ABSENSI QR & RADAR BELUM ABSEN ================= -->
       <div id="view-absensi" class="tab-view">
         <div class="section-card">
           <div class="section-head">
@@ -799,12 +914,32 @@
             <button type="button" class="btn-primary" style="margin-bottom:12px;" onclick="bukaScannerAbsensi_()">
               📷 Buka Kamera Scanner Multi-QR Piket
             </button>
-            <form onsubmit="simpanAbsenManual_(event)" style="display:flex;gap:8px;margin-bottom:14px;">
+            <form onsubmit="simpanAbsenManual_(event)" style="display:flex;gap:8px;margin-bottom:12px;">
               <input type="text" id="inpNisnManual" inputmode="numeric" placeholder="Atau ketik NISN siswa..." style="flex:1;padding:10px 12px;border-radius:12px;border:1.5px solid #e2e8f0;font-family:inherit;font-size:13px;font-weight:700;" required />
               <button type="submit" class="btn-ok" style="padding:10px 15px;border-radius:12px;">Catat</button>
             </form>
           </div>
-          <div id="listAbsenHariIni"></div>
+
+          <div class="sub-tabs" id="subTabAbsenWrap">
+            <button type="button" class="sub-tab-btn active" id="btnSubSudahAbsen" onclick="pilihSubAbsensi_('sudah', this)">Sudah Absen (0)</button>
+            <button type="button" class="sub-tab-btn" id="btnSubBelumAbsen" onclick="pilihSubAbsensi_('belum', this)">Belum Absen (0)</button>
+          </div>
+
+          <div id="panelSudahAbsen">
+            <div id="listAbsenHariIni"></div>
+          </div>
+
+          <div id="panelBelumAbsen" style="display:none;">
+            <div class="radar-filter-row">
+              <select id="selKelasRadar" class="radar-input" onchange="renderRadarBelumAbsen_()"></select>
+              <input type="text" id="inpCariRadar" class="radar-input" placeholder="Cari nama / NISN..." oninput="renderRadarBelumAbsen_()" />
+            </div>
+            <div id="radarSummaryBar" class="radar-bar" style="display:none;">
+              <span id="radarSummaryTxt">0 siswa belum absen</span>
+              <button type="button" id="btnMassAlpha" class="btn-mass-alpha" onclick="konfirmasiMassalAlpha_()">Tandai Semua Alpha</button>
+            </div>
+            <div id="listBelumAbsen"></div>
+          </div>
         </div>
       </div>
 
@@ -910,41 +1045,58 @@
     </div>
   </div>
 
-  <!-- MODAL 2: KIRIM PENGUMUMAN / TUGAS -->
+  <!-- MODAL 2: KIRIM & KELOLA ARSIP PENGUMUMAN / TUGAS -->
   <div id="modalInfo" class="sheet-backdrop" onclick="if(event.target===this) tutupModal_('modalInfo')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title-bar">
-        <h3>Kirim Pengumuman &amp; Tugas</h3>
+        <h3>Pengumuman &amp; Tugas</h3>
         <button type="button" class="btn-x" onclick="tutupModal_('modalInfo')">&times;</button>
       </div>
-      <form onsubmit="kirimInfoBaru_(event)">
-        <div class="form-field">
-          <label>Target Kelas (SEMUA / 7 / 8 / 9 / 8A, 8B)</label>
-          <input type="text" id="inpTargetInfo" value="SEMUA" required />
+
+      <div class="sub-tabs" id="subTabInfoWrap">
+        <button type="button" class="sub-tab-btn active" onclick="pilihSubInfo_('baru', this)">+ Terbitkan Baru</button>
+        <button type="button" class="sub-tab-btn" id="btnTabArsipInfo" onclick="pilihSubInfo_('kelola', this)">Kelola &amp; Arsip (0)</button>
+      </div>
+
+      <div id="panelInfoBaru">
+        <form onsubmit="kirimInfoBaru_(event)">
+          <div class="form-field">
+            <label>Target Kelas (SEMUA / 7 / 8 / 9 / 8A, 8B)</label>
+            <input type="text" id="inpTargetInfo" value="SEMUA" required />
+          </div>
+          <div class="form-field">
+            <label>Kategori</label>
+            <select id="selKatInfo">
+              <option value="TUGAS">TUGAS</option>
+              <option value="PENGUMUMAN">PENGUMUMAN</option>
+              <option value="PENTING">PENTING</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Judul Singkat</label>
+            <input type="text" id="inpJudulInfo" placeholder="Contoh: Tugas IPA Bab 4" required />
+          </div>
+          <div class="form-field">
+            <label>Isi / Batas Waktu</label>
+            <textarea id="inpIsiInfo" rows="3" placeholder="Tuliskan detail tugas atau pengumuman..." required></textarea>
+          </div>
+          <div class="form-field">
+            <label>Tautan Lampiran (Opsional)</label>
+            <input type="url" id="inpLinkInfo" placeholder="https://..." />
+          </div>
+          <button type="submit" id="btnSubmitInfo" class="btn-primary">Terbitkan ke Portal Siswa</button>
+        </form>
+      </div>
+
+      <div id="panelInfoKelola" style="display:none;">
+        <div class="info-filter-row" id="filterStatusInfoWrap">
+          <button type="button" class="info-f-btn active" onclick="pilihFilterArsipInfo_('AKTIF', this)">Aktif</button>
+          <button type="button" class="info-f-btn" onclick="pilihFilterArsipInfo_('ARSIP', this)">Arsip</button>
+          <button type="button" class="info-f-btn" onclick="pilihFilterArsipInfo_('SEMUA', this)">Semua</button>
         </div>
-        <div class="form-field">
-          <label>Kategori</label>
-          <select id="selKatInfo">
-            <option value="TUGAS">TUGAS</option>
-            <option value="PENGUMUMAN">PENGUMUMAN</option>
-            <option value="PENTING">PENTING</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label>Judul Singkat</label>
-          <input type="text" id="inpJudulInfo" placeholder="Contoh: Tugas IPA Bab 4" required />
-        </div>
-        <div class="form-field">
-          <label>Isi / Batas Waktu</label>
-          <textarea id="inpIsiInfo" rows="3" placeholder="Tuliskan detail tugas atau pengumuman..." required></textarea>
-        </div>
-        <div class="form-field">
-          <label>Tautan Lampiran (Opsional)</label>
-          <input type="url" id="inpLinkInfo" placeholder="https://..." />
-        </div>
-        <button type="submit" id="btnSubmitInfo" class="btn-primary">Terbitkan ke Portal Siswa</button>
-      </form>
+        <div id="listKelolaInfo"></div>
+      </div>
     </div>
   </div>
 
@@ -1027,19 +1179,19 @@
     }
 
     const APPS_OPERATOR = [
-      { nama: 'Bendahara',     warna: 'sq-green',      url: 'https://mtsittifaq.blogspot.com/p/portal-bendahara.html', internal: true },
-      { nama: 'Operator CBT',  warna: 'sq-green',      url: 'https://mtsittifaq.blogspot.com/p/operator-cbt.html', internal: true },
-      { nama: 'Jadwal Ujian',  warna: 'sq-amber',      url: 'https://mtsittifaq.blogspot.com/p/cetak-jadwal.html', internal: true },
-      { nama: 'Pusat Cetak',   warna: 'sq-blue',       url: 'https://mtsittifaq.blogspot.com/p/cetak-rekap-ujian.html', internal: true },
-      { nama: 'Kartu Ujian',   warna: 'sq-teal',       url: 'https://mtsittifaq.blogspot.com/p/cetak-kartu-semester.html', internal: true },
-      { nama: 'Kartu Ujian UAM',   warna: 'sq-teal',   url: 'https://mtsittifaq.blogspot.com/p/kartu-ujian.html', internal: true },
-      { nama: 'Kartu Guru',    warna: 'sq-orange',     url: 'https://mtsittifaq.blogspot.com/p/kartu-guru.html', internal: true },
-      { nama: 'Kartu Pelajar', warna: 'sq-purple',     url: 'https://mtsittifaq.blogspot.com/p/kartu-pelajar.html', internal: true },
-      { nama: 'Jurnal Harian', warna: 'sq-purple',     url: 'https://mtsittifaq.blogspot.com/p/jurnal-harian.html', internal: true },
-      { nama: 'BOS Madrasah',  warna: 'sq-pink',       url: 'https://mtsittifaq.blogspot.com/p/bos-ittifaq.html', internal: true },
-      { nama: 'PKKM',          warna: 'sq-slate',      url: 'https://mtsittifaq.blogspot.com/p/pkkm.html' },
-      { nama: 'EDM',           warna: 'sq-slate',      url: 'https://mtsittifaq.blogspot.com/p/edm.html', internal: true },
-      { nama: 'Ruang Soal',    warna: 'sq-blue',       url: 'soal-guru.html', internal: true }
+      { nama: 'Bendahara',       warna: 'sq-green',  url: 'bendahara.html', internal: true },
+      { nama: 'Operator CBT',    warna: 'sq-green',  url: 'https://mtsittifaq.blogspot.com/p/operator-cbt.html', internal: true },
+      { nama: 'Jadwal Ujian',    warna: 'sq-amber',  url: 'https://mtsittifaq.blogspot.com/p/cetak-jadwal.html', internal: true },
+      { nama: 'Pusat Cetak',     warna: 'sq-blue',   url: 'https://mtsittifaq.blogspot.com/p/cetak-rekap-ujian.html', internal: true },
+      { nama: 'Kartu Ujian',     warna: 'sq-teal',   url: 'https://mtsittifaq.blogspot.com/p/cetak-kartu-semester.html', internal: true },
+      { nama: 'Kartu Ujian UAM', warna: 'sq-teal',   url: 'https://mtsittifaq.blogspot.com/p/kartu-ujian.html', internal: true },
+      { nama: 'Kartu Guru',      warna: 'sq-orange', url: 'https://mtsittifaq.blogspot.com/p/kartu-guru.html', internal: true },
+      { nama: 'Kartu Pelajar',   warna: 'sq-purple', url: 'https://mtsittifaq.blogspot.com/p/kartu-pelajar.html', internal: true },
+      { nama: 'Jurnal Harian',   warna: 'sq-purple', url: 'https://mtsittifaq.blogspot.com/p/jurnal-harian.html', internal: true },
+      { nama: 'BOS Madrasah',    warna: 'sq-pink',   url: 'https://mtsittifaq.blogspot.com/p/bos-ittifaq.html', internal: true },
+      { nama: 'PKKM',            warna: 'sq-slate',  url: 'https://mtsittifaq.blogspot.com/p/pkkm.html', internal: true },
+      { nama: 'EDM',             warna: 'sq-slate',  url: 'https://mtsittifaq.blogspot.com/p/edm.html', internal: true },
+      { nama: 'Ruang Soal',      warna: 'sq-blue',   url: 'soal-guru.html', internal: true }
     ];
 
     function sinkronKunciScroll_() {
@@ -1137,6 +1289,9 @@
         document.getElementById('heroDescTxt').textContent = 'Cek kelengkapan soal & rekap nilai';
         document.getElementById('lblNavTengah').textContent = 'Pantau';
         document.getElementById('iconNavTengah').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      } else if (role === 'BENDAHARA') {
+        badge.className = 'role-pill rb-bend'; badge.textContent = 'Bendahara';
+        subH.textContent = 'Jl. Gajah Mada KM 11 • Pendidik & Bendahara';
       } else {
         badge.className = 'role-pill rb-guru'; badge.textContent = 'Guru';
         subH.textContent = 'Jl. Gajah Mada KM 11 • Portal Pendidik';
@@ -1195,7 +1350,7 @@
           { lbl: 'Pantau<br/>Soal',     cls: 'sq-blue',   svg: ikon.soal,    fn: "bukaRuangSoalTerpadu_()" },
           { lbl: 'Pantau<br/>Absensi',  cls: 'sq-green',  svg: ikon.koreksi, fn: "pindahTabGuru_('absensi')" },
           { lbl: 'Pantau<br/>Izin',     cls: 'sq-orange', svg: ikon.izin,    fn: "pindahTabGuru_('izin')" },
-          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang, fn: "window.location.href='bendahara.html'" },
+          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang,    fn: "window.location.href='bendahara.html'" },
           { lbl: 'Pantau<br/>Poin',     cls: 'sq-amber',  svg: ikon.poin,    fn: "pindahTabGuru_('pantau')" },
           { lbl: 'Siaran<br/>Info',     cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Hasil<br/>Ujian',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
@@ -1208,12 +1363,12 @@
           { lbl: 'Input<br/>Poin',        cls: 'sq-amber',  svg: ikon.poin,    fn: "bukaModalPoin_()" },
           { lbl: 'Kirim<br/>Tugas/Info',  cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Rekap<br/>Absensi',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "pindahTabGuru_('absensi')" }
-        ];       
+        ];
         if (role === 'OP') {
-          menu.push({ lbl: 'Portal<br/>Bendahara', cls: 'sq-purple', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
-          menu.push({ lbl: 'Folder<br/>Operator',cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
+          menu.push({ lbl: 'Portal<br/>Bendahara', cls: 'sq-purple', svg: ikon.uang,  fn: "window.location.href='bendahara.html'" });
+          menu.push({ lbl: 'Folder<br/>Operator',  cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
         }
-         if (role === 'BENDAHARA') {
+        if (role === 'BENDAHARA') {
           menu.unshift({ lbl: 'Portal<br/>Bendahara', cls: 'sq-gold', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
         }
       }
@@ -1355,6 +1510,9 @@
         : '<div class="empty-box">Belum ada catatan poin prestasi atau pelanggaran.</div>';
 
       siapkanKelasDropdown_();
+      siapkanKelasRadar_();
+      renderRadarBelumAbsen_();
+      renderKelolaInfo_();
     }
 
     function aksiKartuKetiga_() {
@@ -1512,7 +1670,251 @@
       }
     }
 
-    function bukaModalInfo_() { document.getElementById('modalInfo').classList.add('open'); }
+    // ================= RADAR BELUM ABSEN HARI INI =================
+    let subAbsensiAktif = 'sudah';
+    let radarKelasInit = false;
+
+    function pilihSubAbsensi_(mode, btnEl) {
+      subAbsensiAktif = mode;
+      document.querySelectorAll('#subTabAbsenWrap .sub-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('panelSudahAbsen').style.display = (mode === 'sudah') ? 'block' : 'none';
+      document.getElementById('panelBelumAbsen').style.display = (mode === 'belum') ? 'block' : 'none';
+      if (mode === 'belum') renderRadarBelumAbsen_();
+    }
+
+    function siapkanKelasRadar_() {
+      const sel = document.getElementById('selKelasRadar');
+      if (!sel || !dataHome || !Array.isArray(dataHome.siswaList)) return;
+      const kelasUnik = [...new Set(dataHome.siswaList.map(s => s.k))].sort();
+      const prev = sel.value;
+      sel.innerHTML = '<option value="SEMUA">Semua Kelas</option>'
+        + kelasUnik.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
+      if (!radarKelasInit) {
+        radarKelasInit = true;
+        if (sesiGuru && sesiGuru.role === 'GURU' && sesiGuru.waliKelas) {
+          const normWalas = sesiGuru.waliKelas.toUpperCase().replace(/[^A-Z0-9]/g, '');
+          const cocok = kelasUnik.find(k => k.toUpperCase().replace(/[^A-Z0-9]/g, '') === normWalas);
+          if (cocok) sel.value = cocok;
+        }
+      } else if (prev && [...sel.options].some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function ambilDaftarBelumAbsen_() {
+      if (!dataHome || !Array.isArray(dataHome.siswaList)) return [];
+      const setSudah = new Set((dataHome.sudahAbsenNisn || []).map(x => String(x || '').replace(/^0+/, '')));
+      (dataHome.absenHariIni || []).forEach(a => {
+        if (a.nisn) setSudah.add(String(a.nisn).replace(/^0+/, ''));
+      });
+      return dataHome.siswaList.filter(s => !setSudah.has(String(s.nisn || '').replace(/^0+/, '')));
+    }
+
+    function renderRadarBelumAbsen_() {
+      const absList = (dataHome && dataHome.absenHariIni) || [];
+      const semuaBelum = ambilDaftarBelumAbsen_();
+      const btnSudah = document.getElementById('btnSubSudahAbsen');
+      const btnBelum = document.getElementById('btnSubBelumAbsen');
+      if (btnSudah) btnSudah.textContent = 'Sudah Absen (' + absList.length + ')';
+      if (btnBelum) btnBelum.textContent = 'Belum Absen (' + semuaBelum.length + ')';
+
+      const box = document.getElementById('listBelumAbsen');
+      const bar = document.getElementById('radarSummaryBar');
+      const btnMass = document.getElementById('btnMassAlpha');
+      if (!box) return;
+
+      const klsFilter = (document.getElementById('selKelasRadar') && document.getElementById('selKelasRadar').value) || 'SEMUA';
+      const q = ((document.getElementById('inpCariRadar') && document.getElementById('inpCariRadar').value) || '').toLowerCase().trim();
+      const tampil = semuaBelum.filter(s =>
+        (klsFilter === 'SEMUA' || s.k === klsFilter) &&
+        (!q || s.n.toLowerCase().includes(q) || String(s.nisn).includes(q))
+      );
+
+      const isKamad = (sesiGuru && sesiGuru.role === 'KAMAD');
+      if (bar) {
+        bar.style.display = tampil.length ? 'flex' : 'none';
+        document.getElementById('radarSummaryTxt').textContent =
+          tampil.length + ' siswa belum absen' + (klsFilter !== 'SEMUA' ? (' (Kelas ' + klsFilter + ')') : '');
+        if (btnMass) btnMass.style.display = isKamad ? 'none' : 'inline-block';
+      }
+
+      if (!tampil.length) {
+        box.innerHTML = '<div class="empty-box">Alhamdulillah, seluruh siswa pada filter ini sudah tercatat kehadirannya hari ini.</div>';
+        return;
+      }
+
+      box.innerHTML = tampil.map(s => {
+        const tombolAksi = isKamad ? '' : `
+          <div class="quick-st-row">
+            <button type="button" class="btn-qst q-alpha" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','ALPHA')">✕ Alpha</button>
+            <button type="button" class="btn-qst q-izin"  onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','IZIN')">📝 Izin</button>
+            <button type="button" class="btn-qst q-sakit" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','SAKIT')">🏥 Sakit</button>
+            <button type="button" class="btn-qst q-hadir" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','HADIR')">✓ Hadir</button>
+          </div>`;
+        return `<div class="list-row">
+          <div class="row-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div class="row-title">${esc_(s.n)}</div>
+              <span class="tag tag-warn">Kelas ${esc_(s.k)}</span>
+            </div>
+            <div class="row-sub">NISN: ${esc_(s.nisn)} • Belum tercatat hari ini</div>
+            ${tombolAksi}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function tandaiStatusSiswa_(nisn, nama, statusKey) {
+      const labelSt = statusKey.charAt(0) + statusKey.slice(1).toLowerCase();
+      bukaKonfirmasi_({
+        judul: 'Tandai ' + labelSt + '?',
+        pesan: 'Siswa ' + nama + ' akan dicatat sebagai ' + labelSt + ' pada Absensi Harian hari ini.',
+        teksOk: 'Ya, Tandai ' + labelSt,
+        danger: (statusKey === 'ALPHA'),
+        onOk: async function() {
+          try {
+            const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                api: 'portal_tandai_absen_status',
+                id: sesiGuru.id, pass: sesiGuru.passSync || '',
+                nisn: nisn, status: statusKey
+              })
+            });
+            const hasil = await res.json();
+            showToast_(hasil.message || 'Status absensi diperbarui.');
+            if (hasil.success) muatDataHomeGuru_(true);
+          } catch (err) {
+            showToast_('Gagal mencatat status: ' + err.message);
+          }
+        }
+      });
+    }
+
+    function konfirmasiMassalAlpha_() {
+      const klsFilter = (document.getElementById('selKelasRadar') && document.getElementById('selKelasRadar').value) || 'SEMUA';
+      const q = ((document.getElementById('inpCariRadar') && document.getElementById('inpCariRadar').value) || '').toLowerCase().trim();
+      const target = ambilDaftarBelumAbsen_().filter(s =>
+        (klsFilter === 'SEMUA' || s.k === klsFilter) &&
+        (!q || s.n.toLowerCase().includes(q) || String(s.nisn).includes(q))
+      );
+      if (!target.length) return;
+      const scopeTxt = klsFilter !== 'SEMUA' ? ('Kelas ' + klsFilter) : 'filter yang sedang tampil';
+      bukaKonfirmasi_({
+        judul: 'Tandai ' + target.length + ' Siswa Alpha?',
+        pesan: 'Seluruh ' + target.length + ' siswa belum absen pada ' + scopeTxt + ' akan dicatat sebagai Alpha hari ini.',
+        teksOk: 'Ya, Tandai Alpha',
+        danger: true,
+        onOk: async function() {
+          try {
+            const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                api: 'portal_tandai_absen_status',
+                id: sesiGuru.id, pass: sesiGuru.passSync || '',
+                nisnList: target.map(s => s.nisn),
+                status: 'ALPHA'
+              })
+            });
+            const hasil = await res.json();
+            showToast_(hasil.message || 'Status massal dicatat.');
+            if (hasil.success) muatDataHomeGuru_(true);
+          } catch (err) {
+            showToast_('Gagal menandai massal: ' + err.message);
+          }
+        }
+      });
+    }
+
+    // ================= PENGUMUMAN & MANAJEMEN ARSIP =================
+    let filterArsipInfoAktif = 'AKTIF';
+
+    function pilihSubInfo_(tab, btnEl) {
+      document.querySelectorAll('#subTabInfoWrap .sub-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('panelInfoBaru').style.display   = (tab === 'baru')   ? 'block' : 'none';
+      document.getElementById('panelInfoKelola').style.display = (tab === 'kelola') ? 'block' : 'none';
+      if (tab === 'kelola') renderKelolaInfo_();
+    }
+
+    function pilihFilterArsipInfo_(st, btnEl) {
+      filterArsipInfoAktif = st;
+      document.querySelectorAll('#filterStatusInfoWrap .info-f-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderKelolaInfo_();
+    }
+
+    function bukaModalInfo_() {
+      renderKelolaInfo_();
+      document.getElementById('modalInfo').classList.add('open');
+    }
+
+    function renderKelolaInfo_() {
+      const listAll = (dataHome && Array.isArray(dataHome.daftarInfo)) ? dataHome.daftarInfo : [];
+      const jmlAktif = listAll.filter(x => x.status === 'AKTIF').length;
+      const btnTab = document.getElementById('btnTabArsipInfo');
+      if (btnTab) btnTab.textContent = 'Kelola & Arsip (' + jmlAktif + ')';
+
+      const box = document.getElementById('listKelolaInfo');
+      if (!box) return;
+      const filtered = listAll.filter(x => filterArsipInfoAktif === 'SEMUA' || x.status === filterArsipInfoAktif);
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-box">Belum ada pengumuman/tugas berstatus ${esc_(filterArsipInfoAktif)}.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(item => {
+        const isAktif = (item.status === 'AKTIF');
+        const katCls = item.kategori === 'PENTING' ? 'tag-err' : (item.kategori === 'TUGAS' ? 'tag-ok' : 'tag-info');
+        const btnAksi = isAktif
+          ? `<button type="button" class="btn-no" onclick="ubahStatusArsipInfo_(${item.rowIdx},'ARSIP','${esc_(item.judul).replace(/'/g,"\'")}')">📦 Arsipkan</button>`
+          : `<button type="button" class="btn-ok" onclick="ubahStatusArsipInfo_(${item.rowIdx},'AKTIF','${esc_(item.judul).replace(/'/g,"\'")}')">↻ Aktifkan Lagi</button>`;
+        return `<div class="list-row">
+          <div class="row-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+              <span class="tag ${katCls}">${esc_(item.kategori)} • ${esc_(item.target)}</span>
+              <span class="tag ${isAktif ? 'tag-ok' : 'tag-warn'}">${esc_(item.status)}</span>
+            </div>
+            <div class="row-title">${esc_(item.judul)}</div>
+            <div class="row-sub">${esc_(item.tanggal)} • ${esc_(item.isi)}</div>
+            <div class="btn-act-row">${btnAksi}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function ubahStatusArsipInfo_(rowIdx, statusBaru, judul) {
+      const isArsip = (statusBaru === 'ARSIP');
+      bukaKonfirmasi_({
+        judul: isArsip ? 'Arsipkan Pengumuman?' : 'Aktifkan Kembali?',
+        pesan: isArsip
+          ? ('"' + judul + '" akan diarsipkan dan langsung hilang dari layar Portal Siswa.')
+          : ('"' + judul + '" akan ditayangkan kembali di Portal Siswa.'),
+        teksOk: isArsip ? 'Ya, Arsipkan' : 'Ya, Aktifkan',
+        danger: isArsip,
+        onOk: async function() {
+          try {
+            const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                api: 'portal_arsip_info',
+                id: sesiGuru.id, pass: sesiGuru.passSync || '',
+                rowIdx: rowIdx, status: statusBaru
+              })
+            });
+            const hasil = await res.json();
+            showToast_(hasil.message || 'Status diperbarui.');
+            if (hasil.success) muatDataHomeGuru_(true);
+          } catch (err) {
+            showToast_('Gagal memperbarui arsip: ' + err.message);
+          }
+        }
+      });
+    }
 
     async function kirimInfoBaru_(e) {
       e.preventDefault();
@@ -1539,6 +1941,7 @@
           document.getElementById('inpIsiInfo').value = '';
           document.getElementById('inpLinkInfo').value = '';
           tutupModal_('modalInfo');
+          muatDataHomeGuru_(true);
         }
       } catch (err) {
         showToast_('Gagal menerbitkan: ' + err.message);
