@@ -4039,6 +4039,10 @@
         if (labelPeran) labelPeran.textContent = 'Siswa';
         if (labelKlsJadwal) labelKlsJadwal.textContent = 'Kelas ' + p.kelas;
         if (statusNotif) statusNotif.textContent = 'Tertaut: ' + p.nama + ' (' + p.kelas + ')';
+        if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function' && window._fcmSiswaRegisteredKey !== (p.nisn + '|' + p.kelas)) {
+          window._fcmSiswaRegisteredKey = p.nisn + '|' + p.kelas;
+          try { window.AndroidApp.daftarNotifikasi(p.nisn, p.kelas); } catch (err) {}
+        }
       } else {
         namaEl.textContent = 'Belum Ditautkan';
         metaEl.textContent = 'Ketuk tombol Tautkan untuk sinkron data';
