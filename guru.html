@@ -1195,7 +1195,7 @@
           { lbl: 'Pantau<br/>Soal',     cls: 'sq-blue',   svg: ikon.soal,    fn: "bukaRuangSoalTerpadu_()" },
           { lbl: 'Pantau<br/>Absensi',  cls: 'sq-green',  svg: ikon.koreksi, fn: "pindahTabGuru_('absensi')" },
           { lbl: 'Pantau<br/>Izin',     cls: 'sq-orange', svg: ikon.izin,    fn: "pindahTabGuru_('izin')" },
-          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang,    fn: "pindahTabGuru_('pantau')" },
+          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang, fn: "window.location.href='bendahara.html'" },
           { lbl: 'Pantau<br/>Poin',     cls: 'sq-amber',  svg: ikon.poin,    fn: "pindahTabGuru_('pantau')" },
           { lbl: 'Siaran<br/>Info',     cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Hasil<br/>Ujian',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
@@ -1209,8 +1209,11 @@
           { lbl: 'Kirim<br/>Tugas/Info',  cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Rekap<br/>Absensi',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "pindahTabGuru_('absensi')" }
         ];
+        if (role === 'BENDAHARA') {
+          menu.unshift({ lbl: 'Portal<br/>Bendahara', cls: 'sq-gold', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
+        }
         if (role === 'OP') {
-          menu.push({ lbl: 'Pantau<br/>Kas',     cls: 'sq-purple', svg: ikon.uang,  fn: "pindahTabGuru_('pantau')" });
+          menu.push({ lbl: 'Portal<br/>Bendahara', cls: 'sq-purple', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
           menu.push({ lbl: 'Folder<br/>Operator',cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
         }
       }
