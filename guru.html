@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#065f46" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MTs ITTIFAQ" />
+  <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" />
   <title>Portal Pendidik - MTs ITTIFAQ PINGGIR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -788,6 +793,84 @@
     .info-f-btn.active { background: #047857; border-color: #047857; color: #fde047; }
     .rb-bend { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
 
+
+    /* === PENYELARASAN FULLSCREEN PWA IPHONE (NOTCH / DYNAMIC ISLAND) === */
+    @media all and (display-mode: standalone) {
+      .sticky-top-group .hero-header {
+        padding-top: calc(10px + env(safe-area-inset-top, 14px)) !important;
+      }
+      .toast-bar {
+        top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+      }
+    }
+
+    /* === MODAL KAMERA WEB SCANNER QR (IPHONE CHROME / SAFARI / PWA) === */
+    .web-cam-box {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #022c22;
+      border: 2px solid #fbbf24;
+      margin-bottom: 11px;
+    }
+    .web-cam-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      margin-bottom: 10px;
+      background: #eef5f2;
+      border: 1px solid #d1fae5;
+      border-radius: 13px;
+    }
+    .web-cam-queue {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 115px;
+      overflow-y: auto;
+      padding: 8px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 11px;
+    }
+    .qr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4.5px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .qr-chip button {
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .btn-webpush-guru {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #fbbf24;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -892,6 +975,9 @@
             <span class="tag tag-ok" id="tglHariIniUI">-</span>
           </div>
           <div class="menu-grid" id="gridMenuUtama"></div>
+          <button type="button" id="btnWebPushGuru" class="btn-webpush-guru" onclick="aktifkanWebPushGuru_()">
+            🔔 Aktifkan Notifikasi Layar Kunci iPhone / Web
+          </button>
         </section>
 
         <section class="section-card" id="blokPantauKamad" style="display:none;">
@@ -962,6 +1048,15 @@
             <span class="tag tag-info">Mode Pantau</span>
           </div>
           <div id="listKeuanganKamad"></div>
+        </div>
+
+        <div class="section-card" id="cardKelolaPerangkat" style="display:none;">
+          <div class="section-head">
+            <h3>Kunci Perangkat Siswa (1 HP)</h3>
+            <span class="tag tag-ok" id="badgeJmlPerangkat">0 aktif</span>
+          </div>
+          <input type="text" id="inpCariPerangkat" class="radar-input" style="margin-bottom:10px;" placeholder="Cari nama, kelas, atau NISN siswa..." oninput="renderDaftarPerangkatGuru_()" />
+          <div id="listPerangkatSiswa"></div>
         </div>
 
         <div class="section-card">
@@ -1150,6 +1245,42 @@
     </div>
   </div>
 
+  <!-- MODAL 5: KAMERA WEB SCANNER MULTI-QR (IPHONE CHROME / SAFARI / PWA) -->
+  <div id="modalWebScanner" class="sheet-backdrop" onclick="if(event.target===this) tutupWebScannerAbsensi_()">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <div>
+          <h3 style="margin:0;">Scanner QR Kamera Web</h3>
+          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;">Mendukung iPhone (Chrome/Safari/PWA) &amp; Laptop</div>
+        </div>
+        <button type="button" class="btn-x" onclick="tutupWebScannerAbsensi_()">&times;</button>
+      </div>
+
+      <div class="web-cam-mode-bar" id="webCamModeBar">
+        <button type="button" class="sub-tab-btn active" onclick="pilihModeWebScan_('batch', this)">Mode Batch (Banyak)</button>
+        <button type="button" class="sub-tab-btn" onclick="pilihModeWebScan_('single', this)">Langsung Catat (1-1)</button>
+      </div>
+
+      <div class="web-cam-box">
+        <div id="webQrReader" style="width:100%;min-height:240px;"></div>
+      </div>
+
+      <div id="areaAntreanBatchWeb">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:11.5px;font-weight:800;color:#065f46;" id="lblHitungWebBatch">0 siswa tertangkap kamera</span>
+          <button type="button" class="btn-mini" onclick="kosongkanAntreanWebScan_()">Bersihkan</button>
+        </div>
+        <div id="listAntreanWebBatch" class="web-cam-queue">
+          <span style="font-size:11.5px;color:#64748b;font-weight:600;">Arahkan kamera ke kartu QR / barcode seragam siswa...</span>
+        </div>
+        <button type="button" id="btnKirimWebBatch" class="btn-primary" disabled onclick="kirimAntreanWebBatch_()">
+          Kirim Absensi ke Server (0)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastBar" class="toast-bar"></div>
 
   <script>
@@ -1158,8 +1289,18 @@
       URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
       URL_BG_MASJID: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg',
       LINK_BOS: 'GANTI_LINK_BOS_MADRASAH',
-      LINK_PKKM: 'GANTI_LINK_PKKM'
+      LINK_PKKM: 'GANTI_LINK_PKKM',
+      FIREBASE_WEB: {
+        apiKey:            'TEMPEL_API_KEY_WEB_FIREBASE',
+        authDomain:        'TEMPEL_AUTH_DOMAIN_FIREBASE',
+        projectId:         'TEMPEL_PROJECT_ID_FIREBASE',
+        storageBucket:     'TEMPEL_STORAGE_BUCKET_FIREBASE',
+        messagingSenderId: 'TEMPEL_MESSAGING_SENDER_ID',
+        appId:             'TEMPEL_APP_ID_WEB_FIREBASE',
+        vapidKey:          'TEMPEL_VAPID_KEY_WEB_PUSH_FIREBASE'
+      }
     };
+    const STORAGE_KEY_WEBPUSH_GURU = 'mti_webpush_guru_token_v1';
 
     const STORAGE_KEY_GURU = 'mti_portal_guru_v1';
     let sesiGuru = null;
@@ -1327,6 +1468,11 @@
 
       renderMenuUtamaSesuaiPeran_(role);
 
+      const bolehKelolaDev = (role === 'OP' || role === 'KAMAD' || Boolean(sesiGuru.waliKelas));
+      const cardDev = document.getElementById('cardKelolaPerangkat');
+      if (cardDev) cardDev.style.display = bolehKelolaDev ? 'block' : 'none';
+      perbaruiTombolWebPushGuru_();
+
       if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasiGuru === 'function') {
         try { window.AndroidApp.daftarNotifikasiGuru(sesiGuru.id, role, sesiGuru.waliKelas || ''); } catch (e) {}
       }
@@ -1364,6 +1510,9 @@
           { lbl: 'Kirim<br/>Tugas/Info',  cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Rekap<br/>Absensi',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "pindahTabGuru_('absensi')" }
         ];
+        if (role === 'OP' || (role === 'GURU' && Boolean(sesiGuru && sesiGuru.waliKelas))) {
+          menu.push({ lbl: 'Kunci<br/>Perangkat', cls: 'sq-slate', svg: ikon.kunci, fn: "bukaKelolaPerangkat_()" });
+        }
         if (role === 'OP') {
           menu.push({ lbl: 'Portal<br/>Bendahara', cls: 'sq-purple', svg: ikon.uang,  fn: "window.location.href='bendahara.html'" });
           menu.push({ lbl: 'Folder<br/>Operator',  cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
@@ -1513,6 +1662,7 @@
       siapkanKelasRadar_();
       renderRadarBelumAbsen_();
       renderKelolaInfo_();
+      renderDaftarPerangkatGuru_();
     }
 
     function aksiKartuKetiga_() {
@@ -1520,13 +1670,290 @@
       pindahTabGuru_((role === 'KAMAD' || role === 'OP') ? 'absensi' : 'pantau');
     }
 
-    // ================= SCANNER MULTI-QR & SINGLE QR =================
-    function bukaScannerAbsensi_() {
+    // ================= SCANNER MULTI-QR (APK NATIVE + KAMERA WEB IPHONE/CHROME) =================
+    let webQrInstance = null;
+    let webQrLibPromise = null;
+    let modeWebScan = 'batch';
+    let antreanWebScan = [];
+    let terakhirWebScan = { kode: '', ts: 0 };
+
+    function muatLibQrWebGuru_() {
+      if (typeof Html5Qrcode !== 'undefined') return Promise.resolve();
+      if (webQrLibPromise) return webQrLibPromise;
+      webQrLibPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Gagal memuat modul kamera QR. Periksa koneksi internet.'));
+        document.head.appendChild(s);
+      });
+      return webQrLibPromise;
+    }
+
+    function bunyiBeepAbsen_() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 1240;
+        gain.gain.value = 0.16;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 105);
+      } catch (e) {}
+    }
+
+    function pilihModeWebScan_(mode, btnEl) {
+      modeWebScan = mode;
+      document.querySelectorAll('#webCamModeBar .sub-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const areaBatch = document.getElementById('areaAntreanBatchWeb');
+      if (areaBatch) areaBatch.style.display = (mode === 'batch') ? 'block' : 'none';
+    }
+
+    function renderAntreanWebBatch_() {
+      const box = document.getElementById('listAntreanWebBatch');
+      const lbl = document.getElementById('lblHitungWebBatch');
+      const btn = document.getElementById('btnKirimWebBatch');
+      if (lbl) lbl.textContent = antreanWebScan.length + ' siswa tertangkap kamera';
+      if (btn) {
+        btn.disabled = (antreanWebScan.length === 0);
+        btn.textContent = 'Kirim Absensi ke Server (' + antreanWebScan.length + ')';
+      }
+      if (!box) return;
+      if (!antreanWebScan.length) {
+        box.innerHTML = '<span style="font-size:11.5px;color:#64748b;font-weight:600;">Arahkan kamera ke kartu QR / barcode seragam siswa...</span>';
+        return;
+      }
+      const listSiswa = (dataHome && dataHome.siswaList) || [];
+      box.innerHTML = antreanWebScan.map((nisn, i) => {
+        const noZero = nisn.replace(/^0+/, '');
+        const s = listSiswa.find(x => x.nisn === nisn || x.nisn.replace(/^0+/, '') === noZero);
+        const label = s ? (s.n + ' (' + s.k + ')') : nisn;
+        return `<span class="qr-chip"><span>${esc_(label)}</span><button type="button" onclick="hapusItemWebBatch_(${i})">&times;</button></span>`;
+      }).join('');
+    }
+
+    function hapusItemWebBatch_(idx) {
+      antreanWebScan.splice(idx, 1);
+      renderAntreanWebBatch_();
+    }
+
+    function kosongkanAntreanWebScan_() {
+      antreanWebScan = [];
+      renderAntreanWebBatch_();
+    }
+
+    async function kirimAntreanWebBatch_() {
+      if (!antreanWebScan.length) return;
+      const daftarKirim = antreanWebScan.slice();
+      antreanWebScan = [];
+      renderAntreanWebBatch_();
+      tutupWebScannerAbsensi_();
+      await window.onQrAbsensiBatchTerbaca(daftarKirim);
+    }
+
+    async function bukaScannerAbsensi_() {
+      // 1. Jika dibuka di APK Android, tetap gunakan kamera native berkecepatan tinggi
       if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.bukaScannerAbsensi === 'function') {
         try { window.AndroidApp.bukaScannerAbsensi(); return; } catch (e) {}
       }
-      pindahTabGuru_('absensi');
-      showToast_('Kamera native aktif di APK Android. Di browser dapat catat via NISN.');
+
+      // 2. Jika dibuka di iPhone (Chrome/Safari/PWA) atau browser lain, buka Kamera Web Scanner
+      document.getElementById('modalWebScanner').classList.add('open');
+      renderAntreanWebBatch_();
+      try {
+        await muatLibQrWebGuru_();
+        if (webQrInstance) {
+          try { await webQrInstance.stop(); } catch (e) {}
+          webQrInstance = null;
+        }
+        webQrInstance = new Html5Qrcode('webQrReader');
+        await webQrInstance.start(
+          { facingMode: 'environment' },
+          { fps: 12, qrbox: { width: 230, height: 230 }, aspectRatio: 1.0 },
+          (decodedText) => {
+            const raw = String(decodedText || '').trim();
+            const nisn = raw.includes('|') ? raw.split('|')[0].replace(/[^0-9]/g, '') : (raw.replace(/[^0-9]/g, '') || raw);
+            if (!nisn) return;
+            const now = Date.now();
+            if (terakhirWebScan.kode === nisn && (now - terakhirWebScan.ts) < 2200) return;
+            terakhirWebScan = { kode: nisn, ts: now };
+
+            bunyiBeepAbsen_();
+            if (navigator.vibrate) try { navigator.vibrate(70); } catch (e) {}
+
+            if (modeWebScan === 'single') {
+              tutupWebScannerAbsensi_();
+              kirimScanAbsenKeServer_(nisn);
+            } else {
+              if (!antreanWebScan.includes(nisn)) {
+                antreanWebScan.push(nisn);
+                renderAntreanWebBatch_();
+                showToast_('Tertangkap: ' + nisn + ' (Total ' + antreanWebScan.length + ')');
+              }
+            }
+          },
+          () => {}
+        );
+      } catch (err) {
+        tutupWebScannerAbsensi_();
+        pindahTabGuru_('absensi');
+        showToast_('Kamera tidak dapat dibuka: ' + (err.message || err));
+      }
+    }
+
+    function tutupWebScannerAbsensi_() {
+      tutupModal_('modalWebScanner');
+      if (webQrInstance) {
+        const inst = webQrInstance;
+        webQrInstance = null;
+        try { inst.stop().then(() => inst.clear()).catch(() => {}); } catch (e) {}
+      }
+    }
+
+    // ================= KELOLA KUNCI PERANGKAT SISWA (1 HP) =================
+    function bukaKelolaPerangkat_() {
+      pindahTabGuru_('pantau');
+      const card = document.getElementById('cardKelolaPerangkat');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderDaftarPerangkatGuru_() {
+      const box = document.getElementById('listPerangkatSiswa');
+      const badge = document.getElementById('badgeJmlPerangkat');
+      if (!box) return;
+      const listAll = (dataHome && Array.isArray(dataHome.perangkatList)) ? dataHome.perangkatList : [];
+      if (badge) badge.textContent = listAll.length + ' tertaut';
+
+      const q = ((document.getElementById('inpCariPerangkat') && document.getElementById('inpCariPerangkat').value) || '').toLowerCase().trim();
+      const tampil = listAll.filter(x =>
+        !q || x.nama.toLowerCase().includes(q) || x.kelas.toLowerCase().includes(q) || String(x.nisn).includes(q)
+      );
+      if (!tampil.length) {
+        box.innerHTML = '<div class="empty-box">Belum ada perangkat siswa yang terkunci pada filter ini.</div>';
+        return;
+      }
+
+      const isKamad = (sesiGuru && sesiGuru.role === 'KAMAD');
+      box.innerHTML = tampil.map(d => {
+        const nmSafe = esc_(d.nama).replace(/'/g, "\'");
+        const tombol = isKamad ? '' : `
+          <div class="btn-act-row">
+            <button type="button" class="btn-no" onclick="konfirmasiResetPerangkat_('${esc_(d.nisn)}','${nmSafe}',true,false)">🔓 Buka Kunci HP</button>
+            ${d.pakaiPassTerpisah ? `<button type="button" class="btn-ok" style="background:#d97706;" onclick="konfirmasiResetPerangkat_('${esc_(d.nisn)}','${nmSafe}',false,true)">🔑 Reset Pass Portal</button>` : ''}
+          </div>`;
+        return `<div class="list-row">
+          <div class="row-main">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div class="row-title">${esc_(d.nama)} (${esc_(d.kelas)})</div>
+              <span class="tag tag-info">${esc_(d.info)}</span>
+            </div>
+            <div class="row-sub">NISN: ${esc_(d.nisn)} • Taut: ${esc_(d.waktu)}${d.pakaiPassTerpisah ? ' • Pass Portal Terpisah' : ''}</div>
+            ${tombol}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function konfirmasiResetPerangkat_(nisn, nama, resetDevice, resetPassPortal) {
+      bukaKonfirmasi_({
+        judul: resetDevice ? 'Buka Kunci Perangkat?' : 'Reset Password Portal?',
+        pesan: resetDevice
+          ? ('Kunci perangkat milik ' + nama + ' akan dibuka agar siswa dapat menautkan akunnya di HP baru.')
+          : ('Password Portal milik ' + nama + ' akan dikembalikan ke Password awal (CBT).'),
+        teksOk: resetDevice ? 'Ya, Buka Kunci' : 'Ya, Reset Pass',
+        danger: true,
+        onOk: async function() {
+          try {
+            const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                api: 'portal_reset_perangkat_guru',
+                id: sesiGuru.id, pass: sesiGuru.passSync || '',
+                nisn: nisn, resetDevice: resetDevice, resetPassPortal: resetPassPortal
+              })
+            });
+            const hasil = await res.json();
+            showToast_(hasil.message || 'Status diperbarui.');
+            if (hasil.success) muatDataHomeGuru_(true);
+          } catch (err) {
+            showToast_('Gagal memproses reset: ' + err.message);
+          }
+        }
+      });
+    }
+
+    // ================= WEB PUSH NOTIFIKASI IPHONE PWA / CHROME (GURU) =================
+    function webPushGuruSiap_() {
+      const cfg = CONFIG_GURU.FIREBASE_WEB || {};
+      return (typeof window.AndroidApp === 'undefined')
+        && ('serviceWorker' in navigator)
+        && ('Notification' in window)
+        && Boolean(cfg.apiKey && cfg.apiKey.indexOf('TEMPEL_') === -1 && cfg.vapidKey && cfg.vapidKey.indexOf('TEMPEL_') === -1);
+    }
+
+    function perbaruiTombolWebPushGuru_() {
+      const btn = document.getElementById('btnWebPushGuru');
+      if (!btn) return;
+      if (!webPushGuruSiap_()) { btn.style.display = 'none'; return; }
+      btn.style.display = 'block';
+      const aktif = (Notification.permission === 'granted' && Boolean(localStorage.getItem(STORAGE_KEY_WEBPUSH_GURU)));
+      btn.textContent = aktif
+        ? '✓ Notifikasi Layar Kunci iPhone/Web Aktif (Perbarui)'
+        : '🔔 Aktifkan Notifikasi Layar Kunci iPhone / Web';
+    }
+
+    function muatFirebaseWebSdkGuru_() {
+      if (typeof firebase !== 'undefined' && firebase.messaging) return Promise.resolve();
+      const loadS = (src) => new Promise((res, rej) => {
+        const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      });
+      return loadS('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+        .then(() => loadS('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'));
+    }
+
+    async function aktifkanWebPushGuru_() {
+      const btn = document.getElementById('btnWebPushGuru');
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengaktifkan Notifikasi...'; }
+      try {
+        const izin = await Notification.requestPermission();
+        if (izin !== 'granted') throw new Error('Izin notifikasi belum diberikan.');
+        await muatFirebaseWebSdkGuru_();
+        const cfg = CONFIG_GURU.FIREBASE_WEB;
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        const swReg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+        const messaging = firebase.messaging();
+        const token = await messaging.getToken({ vapidKey: cfg.vapidKey, serviceWorkerRegistration: swReg });
+        if (!token) throw new Error('Gagal memperoleh token notifikasi.');
+
+        const res = await fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            api: 'portal_daftar_webpush',
+            tipe: 'guru',
+            aksi: 'subscribe',
+            token: token,
+            id: sesiGuru.id,
+            pass: sesiGuru.passSync || ''
+          })
+        });
+        const hasil = await res.json();
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Gagal mengaktifkan notifikasi.');
+        localStorage.setItem(STORAGE_KEY_WEBPUSH_GURU, token);
+        showToast_(hasil.message);
+        perbaruiTombolWebPushGuru_();
+      } catch (err) {
+        showToast_(err.message || 'Pastikan portal sudah disematkan ke Layar Utama iPhone (iOS 16.4+).');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     window.onQrAbsensiTerbaca = function(nisnRaw) {
@@ -2003,6 +2430,15 @@
         teksOk: 'Ya, Keluar',
         danger: true,
         onOk: function() {
+          const wpTokG = localStorage.getItem(STORAGE_KEY_WEBPUSH_GURU);
+          if (wpTokG && sesiGuru) {
+            fetch(CONFIG_GURU.URL_WEBAPP_CBT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ api: 'portal_daftar_webpush', tipe: 'guru', aksi: 'unsubscribe', token: wpTokG, id: sesiGuru.id, pass: sesiGuru.passSync || '' })
+            }).catch(() => {});
+            localStorage.removeItem(STORAGE_KEY_WEBPUSH_GURU);
+          }
           if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.hapusLanggananNotifikasi === 'function') {
             try { window.AndroidApp.hapusLanggananNotifikasi(); } catch (e) {}
           }
