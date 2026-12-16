@@ -198,14 +198,23 @@
 
     .notif-badge-dot {
       position: absolute;
-      top: 7px;
-      right: 8px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ef4444;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4.5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+      border: 1.8px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
     }
 
     /* ============================================================
@@ -1780,6 +1789,281 @@
       line-height: 1.35;
     }
 
+
+    /* === SLOT KANAN KARTU PROFIL + LENCANA MEJA/KURSI (0px TAMBAHAN TINGGI) === */
+    .profile-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .seat-chip-mini {
+      display: none;
+      align-items: center;
+      gap: 3.5px;
+      padding: 2.5px 7.5px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: transform 0.14s ease;
+    }
+    .seat-chip-mini:active { transform: scale(0.93); }
+    .seat-chip-mini.tampil { display: inline-flex; }
+
+    /* === FEED BERITA EDITORIAL 2 KOLOM (TEMA ZAMRUD + EMAS) === */
+    .news-section-card {
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 15px 14px 16px;
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+    .news-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .news-card {
+      position: relative;
+      aspect-ratio: 4 / 4.85;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
+      border: 1px solid rgba(6, 95, 70, 0.18);
+      box-shadow: 0 10px 22px -10px rgba(2, 44, 34, 0.35);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      display: block;
+      width: 100%;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .news-card:active { transform: scale(0.96); }
+    .news-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.35s ease;
+    }
+    .news-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 44, 34, 0.16) 0%,
+        rgba(2, 44, 34, 0.32) 38%,
+        rgba(2, 44, 34, 0.86) 72%,
+        rgba(2, 28, 22, 0.98) 100%
+      );
+      z-index: 1;
+    }
+    .news-card-dots {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 24px;
+      height: 18px;
+      background-image: radial-gradient(rgba(253, 224, 71, 0.52) 1.2px, transparent 1.2px);
+      background-size: 6px 6px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .news-card-body {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .news-kat-pill {
+      align-self: flex-start;
+      padding: 2.5px 7.5px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+    .news-card-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .news-card-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .news-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding-top: 5px;
+      margin-top: 2px;
+      border-top: 1px solid rgba(253, 224, 71, 0.28);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .news-skeleton {
+      aspect-ratio: 4 / 4.85;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+    }
+
+    /* === MODAL BACA BERITA MODERN (POP-UP READER) === */
+    .news-reader-panel {
+      padding: 0 0 calc(22px + var(--safe-bottom)) !important;
+      overflow-x: hidden;
+    }
+    .news-reader-hero {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+      overflow: hidden;
+    }
+    .news-reader-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .news-reader-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2,44,34,0.3) 0%, rgba(2,44,34,0) 45%, rgba(2,44,34,0.85) 100%);
+      pointer-events: none;
+    }
+    .news-reader-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(2, 44, 34, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .news-reader-handle {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 42px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .news-reader-content { padding: 16px 18px 4px; }
+    .news-reader-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .news-reader-title {
+      margin: 0 0 12px;
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #022c22;
+      letter-spacing: -0.01em;
+    }
+    .news-reader-body {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: #334155;
+      font-weight: 500;
+      word-wrap: break-word;
+    }
+    .news-reader-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 14px;
+      margin: 10px 0;
+      display: block;
+    }
+    .news-reader-body a { color: #047857; font-weight: 700; }
+    .news-reader-body p { margin: 0 0 10px; }
+    .news-reader-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .btn-wa-news {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-blog-news {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
   </style>
 </head>
 <body>
@@ -1845,13 +2129,16 @@
               <span id="metaSiswaUI">Ketuk tombol Tautkan di kanan</span>
             </div>
           </div>
-          <button type="button" class="role-pill belum-taut" id="btnRolePill" onclick="bukaModalTautkanAkun()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3L1 8.5l11 5.5 9-4.5V16h2V8.5L12 3z"/>
-              <path d="M5 12.2V16c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-3.8l-7 3.5-7-3.5z" opacity="0.82"/>
-            </svg>
-            <span id="labelPeranUI">Tautkan</span>
-          </button>
+          <div class="profile-right-col">
+            <button type="button" class="role-pill belum-taut" id="btnRolePill" onclick="bukaModalTautkanAkun()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3L1 8.5l11 5.5 9-4.5V16h2V8.5L12 3z"/>
+                <path d="M5 12.2V16c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5v-3.8l-7 3.5-7-3.5z" opacity="0.82"/>
+              </svg>
+              <span id="labelPeranUI">Tautkan</span>
+            </button>
+            <span id="seatChipUI" class="seat-chip-mini" onclick="tampilkanInfoMejaKursi_()" title="Nomor Meja & Kursi Tanggung Jawab"></span>
+          </div>
         </section>
 
       </div>
@@ -2184,6 +2471,30 @@
               <div class="att-lbl">Alpha</div>
               <div class="att-num" id="statAlpha">0</div>
             </div>
+          </div>
+        </section>
+
+        <!-- 7. FEED BERITA TERKINI MTs ITTIFAQ (2 KOLOM EDITORIAL, HINGGA 8 BERITA) -->
+        <section class="news-section-card">
+          <div class="att-header" style="margin-bottom:12px;">
+            <div class="att-title-group">
+              <div class="att-badge-icon" style="background:#fffbeb;border-color:#fde68a;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="3.5" fill="#047857"/>
+                  <rect x="6" y="7.5" width="7" height="5" rx="1.2" fill="#fde047"/>
+                  <path d="M15 8.5h3M15 11.5h3M6 15h12M6 17.5h8" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="att-title">Berita Madrasah</h3>
+                <p class="att-month">Kabar terkini MTs Ittifaq Pinggir</p>
+              </div>
+            </div>
+            <button type="button" class="btn-refresh-mini" id="btnRefreshBerita" onclick="muatBeritaDariServer_(true, false)">&#8635; Segarkan</button>
+          </div>
+          <div class="news-grid-2" id="gridBeritaBeranda">
+            <div class="news-skeleton"></div>
+            <div class="news-skeleton"></div>
           </div>
         </section>
 
@@ -2590,6 +2901,29 @@
       </div>
 
       <div id="kontenRankKelas"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 9: PEMBACA BERITA MODERN (POP-UP) ================= -->
+  <div id="modalBerita" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalBerita')">
+    <div class="sheet-panel news-reader-panel">
+      <div class="news-reader-hero">
+        <div class="news-reader-handle"></div>
+        <button type="button" class="news-reader-close" onclick="tutupModal('modalBerita')" aria-label="Tutup">&times;</button>
+        <img id="imgReaderBerita" src="" alt="" style="display:none;" />
+      </div>
+      <div class="news-reader-content">
+        <div class="news-reader-meta-row">
+          <span class="news-kat-pill" id="katReaderBerita">BERITA</span>
+          <span style="font-size:11.5px;font-weight:700;color:#64748b;" id="tglReaderBerita">-</span>
+        </div>
+        <h2 class="news-reader-title" id="judulReaderBerita">-</h2>
+        <div class="news-reader-body" id="isiReaderBerita"></div>
+        <div class="news-reader-actions">
+          <a id="btnWaReaderBerita" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-news">📲 Bagikan WA</a>
+          <a id="btnBlogReaderBerita" href="#" target="_blank" rel="noopener noreferrer" class="btn-blog-news">Buka di Blog &rsaquo;</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3216,14 +3550,36 @@
     }
 
     const STORAGE_KEY_INFO = 'mti_portal_info_v1';
-    const STORAGE_KEY_INFO_READ = 'mti_portal_info_read_v1';
+    const STORAGE_KEY_INFO_READ_IDS = 'mti_portal_info_read_ids_v2';
     let dataInfoAktif = null;
     let filterInfoAktif = 'SEMUA';
+    let setInfoBaruSesi = new Set();
+
+    function ambilDaftarInfoDibaca_() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_INFO_READ_IDS);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function simpanDaftarInfoDibaca_(items) {
+      if (!Array.isArray(items) || !items.length) return;
+      const setLama = new Set(ambilDaftarInfoDibaca_());
+      items.forEach(it => { if (it && it.id) setLama.add(it.id); });
+      const arrBaru = Array.from(setLama).slice(-120);
+      try { localStorage.setItem(STORAGE_KEY_INFO_READ_IDS, JSON.stringify(arrBaru)); } catch (e) {}
+    }
 
     function bukaModalNotifikasi() {
       const p = muatProfilTersimpan_();
       const sub = document.getElementById('subJudulInfo');
       if (sub) sub.textContent = p ? ('Target: Semua & Kelas ' + p.kelas) : 'Informasi umum madrasah';
+      const sudahSet = new Set(ambilDaftarInfoDibaca_());
+      setInfoBaruSesi = new Set();
+      if (dataInfoAktif && Array.isArray(dataInfoAktif.items)) {
+        dataInfoAktif.items.forEach(it => { if (it && it.id && !sudahSet.has(it.id)) setInfoBaruSesi.add(it.id); });
+      }
       document.getElementById('modalNotifikasi').classList.add('open');
       muatInfoDariServer_(false, false);
     }
@@ -3235,16 +3591,28 @@
       renderKontenInfo_();
     }
 
-    function perbaruiTitikNotif_(latestId, tandaiDibaca) {
-      const dot = document.getElementById('dotNotifHeader');
-      if (!dot) return;
-      if (tandaiDibaca && latestId) {
-        try { localStorage.setItem(STORAGE_KEY_INFO_READ, latestId); } catch (e) {}
-        dot.style.display = 'none';
+    function perbaruiTitikNotif_(itemsInput, tandaiDibaca) {
+      const badge = document.getElementById('dotNotifHeader');
+      if (!badge) return;
+      const items = Array.isArray(itemsInput) ? itemsInput : ((dataInfoAktif && dataInfoAktif.items) || []);
+      if (tandaiDibaca) {
+        simpanDaftarInfoDibaca_(items);
+        badge.style.display = 'none';
+        badge.textContent = '';
         return;
       }
-      const sudahBaca = localStorage.getItem(STORAGE_KEY_INFO_READ) || '';
-      dot.style.display = (latestId && latestId !== sudahBaca) ? 'block' : 'none';
+      const sudahSet = new Set(ambilDaftarInfoDibaca_());
+      let belum = 0;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i] && items[i].id && !sudahSet.has(items[i].id)) belum++;
+      }
+      if (belum > 0) {
+        badge.textContent = belum > 9 ? '9+' : String(belum);
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+        badge.textContent = '';
+      }
     }
 
     function renderKontenInfo_() {
@@ -3271,16 +3639,19 @@
       box.innerHTML = list.map(item => {
         const isTugas = item.kategori === 'TUGAS';
         const isPenting = item.kategori === 'PENTING';
+        const isBaru = setInfoBaruSesi.has(item.id);
         const tagCls = isPenting ? 'tag-belum' : (isTugas ? 'tag-lunas' : 'tag-info');
         const bgStyle = isPenting ? 'background:#fef2f2;border-color:#fecaca;' : (isTugas ? 'background:#ecfdf5;border-color:#bbf7d0;' : '');
+        const badgeBaru = isBaru ? '<span class="status-tag" style="background:#fef3c7;color:#b45309;border:1px solid #fde68a;">BARU</span>' : '';
         const tombolLink = (item.link && /^https?:\/\//i.test(item.link))
           ? `<div style="margin-top:7px;"><a href="${escHtml_(item.link)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;border-radius:9px;background:#047857;color:#fff;font-size:11px;font-weight:800;text-decoration:none;">Buka Lampiran &rsaquo;</a></div>`
           : '';
         return `
           <div class="list-item-row" style="align-items:flex-start;${bgStyle}">
             <div class="row-main">
-              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;">
                 <span class="status-tag ${tagCls}">${escHtml_(item.kategori)}</span>
+                ${badgeBaru}
                 <span style="font-size:10.5px;font-weight:700;color:#64748b;">${escHtml_(item.tanggal)}</span>
               </div>
               <div class="row-title">${escHtml_(item.judul)}</div>
@@ -3300,7 +3671,10 @@
       if (!paksaSegarkan && !dataInfoAktif) {
         try {
           const raw = localStorage.getItem(cacheKey);
-          if (raw) dataInfoAktif = JSON.parse(raw);
+          if (raw) {
+            dataInfoAktif = JSON.parse(raw);
+            perbaruiTitikNotif_(dataInfoAktif.items || [], false);
+          }
         } catch (e) {}
       }
       if (!senyap) {
@@ -3318,7 +3692,7 @@
 
         dataInfoAktif = hasil;
         try { localStorage.setItem(cacheKey, JSON.stringify(hasil)); } catch (e) {}
-        perbaruiTitikNotif_(hasil.latestId || '', !senyap);
+        perbaruiTitikNotif_(hasil.items || [], !senyap);
 
         if (!senyap) {
           renderKontenInfo_();
@@ -3328,6 +3702,124 @@
         if (!senyap && !dataInfoAktif) {
           document.getElementById('kontenNotifikasi').innerHTML =
             `<div class="empty-state-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${escHtml_(err.message)}</div>`;
+        }
+      } finally {
+        if (!senyap && btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
+    // =========================================================================
+    // MODUL BERITA MADRASAH (FEED BLOGGER LABEL: Berita + POP-UP READER MODERN)
+    // =========================================================================
+    const STORAGE_KEY_BERITA = 'mti_portal_berita_v1';
+    let dataBeritaAktif = [];
+    let pendingDeepLinkBeritaId = (function() {
+      try { return new URLSearchParams(window.location.search).get('berita') || ''; } catch (e) { return ''; }
+    })();
+
+    function renderGridBerita_() {
+      const box = document.getElementById('gridBeritaBeranda');
+      if (!box) return;
+      if (!Array.isArray(dataBeritaAktif) || dataBeritaAktif.length === 0) {
+        box.innerHTML = '<div class="empty-state-box" style="grid-column:1/-1;">Belum ada berita berlabel <b>Berita</b> di blog madrasah.</div>';
+        return;
+      }
+
+      box.innerHTML = dataBeritaAktif.slice(0, 8).map((b, i) => {
+        const imgTag = b.gambar
+          ? `<img class="news-card-img" src="${escHtml_(b.gambar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+          : '';
+        return `
+          <button type="button" class="news-card" onclick="bukaModalBerita_(${i})">
+            ${imgTag}
+            <div class="news-card-scrim"></div>
+            <div class="news-card-dots"></div>
+            <div class="news-card-body">
+              <span class="news-kat-pill">${escHtml_(b.kategori || 'BERITA')}</span>
+              <div class="news-card-bottom">
+                <h4 class="news-card-title">${escHtml_(b.judul)}</h4>
+                <div class="news-card-meta">
+                  <span>${escHtml_(b.tanggal || '-')}</span>
+                  <span>Baca &rsaquo;</span>
+                </div>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function bukaModalBerita_(idx) {
+      const item = dataBeritaAktif[idx];
+      if (!item) return;
+      const imgEl = document.getElementById('imgReaderBerita');
+      if (item.gambar) {
+        imgEl.src = item.gambar;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+      }
+      document.getElementById('katReaderBerita').textContent = item.kategori || 'BERITA';
+      document.getElementById('tglReaderBerita').textContent = item.tanggal || '-';
+      document.getElementById('judulReaderBerita').textContent = item.judul || 'Berita Madrasah';
+      document.getElementById('isiReaderBerita').innerHTML = item.kontenHtml || `<p>${escHtml_(item.ringkas || '')}</p>`;
+
+      const linkBlog = item.link || 'https://mtsittifaq.blogspot.com/';
+      document.getElementById('btnBlogReaderBerita').href = linkBlog;
+      const teksWa = encodeURIComponent(`*${item.judul}*
+
+${item.ringkas || ''}
+
+Baca selengkapnya:
+${linkBlog}`);
+      document.getElementById('btnWaReaderBerita').href = 'https://wa.me/?text=' + teksWa;
+
+      const panel = document.querySelector('#modalBerita .sheet-panel');
+      if (panel) panel.scrollTop = 0;
+      document.getElementById('modalBerita').classList.add('open');
+    }
+
+    function cekDeepLinkBerita_() {
+      if (!pendingDeepLinkBeritaId || !dataBeritaAktif.length) return;
+      const idxFound = dataBeritaAktif.findIndex(b => String(b.id) === String(pendingDeepLinkBeritaId));
+      pendingDeepLinkBeritaId = '';
+      if (idxFound > -1) bukaModalBerita_(idxFound);
+      else bukaModalBerita_(0);
+    }
+
+    async function muatBeritaDariServer_(paksaSegarkan, senyap) {
+      const btn = document.getElementById('btnRefreshBerita');
+      if (!paksaSegarkan && !dataBeritaAktif.length) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_BERITA);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length) {
+              dataBeritaAktif = arr;
+              renderGridBerita_();
+              cekDeepLinkBerita_();
+            }
+          }
+        } catch (e) {}
+      }
+      if (!senyap && btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_berita' + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Status server ' + res.status);
+        const hasil = await res.json();
+        if (hasil && hasil.success && Array.isArray(hasil.items)) {
+          dataBeritaAktif = hasil.items;
+          try { localStorage.setItem(STORAGE_KEY_BERITA, JSON.stringify(hasil.items)); } catch (e) {}
+          renderGridBerita_();
+          cekDeepLinkBerita_();
+          if (paksaSegarkan) showToast('Berita madrasah berhasil diperbarui.');
+        }
+      } catch (err) {
+        if (!dataBeritaAktif.length) {
+          const box = document.getElementById('gridBeritaBeranda');
+          if (box) box.innerHTML = '<div class="empty-state-box" style="grid-column:1/-1;">Belum dapat memuat berita saat ini.</div>';
         }
       } finally {
         if (!senyap && btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
@@ -3976,6 +4468,7 @@
                 <tr><td style="width:46px;color:#2b4c7e;">Nama</td><td style="width:8px;color:#2b4c7e;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
                 <tr><td style="color:#2b4c7e;">NISN</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.nisn)}</td></tr>
                 <tr><td style="color:#2b4c7e;">Kelas</td><td style="color:#2b4c7e;">:</td><td><span style="background:rgba(226,232,240,0.85);padding:1px 6px;border-radius:4px;border:1px solid #cbd5e1;">${escHtml_(p.kelas)}</span></td></tr>
+                ${(p.noMeja && p.noMeja !== '-') || (p.noKursi && p.noKursi !== '-') ? `<tr><td style="color:#2b4c7e;">Aset</td><td style="color:#2b4c7e;">:</td><td>Meja <b>${escHtml_(p.noMeja || '-')}</b> • Kursi <b>${escHtml_(p.noKursi || '-')}</b></td></tr>` : ''}
                 <tr><td style="color:#2b4c7e;">TTL</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
                 <tr><td style="color:#2b4c7e;">Alamat</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
               </table>
@@ -4029,6 +4522,7 @@
       const labelKlsJadwal = document.getElementById('labelKelasJadwal');
       const statusNotif = document.getElementById('statusTautanNotif');
       const bannerCbt = document.getElementById('bannerPortalCBT');
+      const seatChip = document.getElementById('seatChipUI');
       if (bannerCbt) bannerCbt.style.display = p ? 'flex' : 'none';
 
       if (p) {
@@ -4039,6 +4533,17 @@
         if (labelPeran) labelPeran.textContent = 'Siswa';
         if (labelKlsJadwal) labelKlsJadwal.textContent = 'Kelas ' + p.kelas;
         if (statusNotif) statusNotif.textContent = 'Tertaut: ' + p.nama + ' (' + p.kelas + ')';
+        if (seatChip) {
+          const mj = (p.noMeja && p.noMeja !== '-') ? String(p.noMeja).trim() : '';
+          const kr = (p.noKursi && p.noKursi !== '-') ? String(p.noKursi).trim() : '';
+          if (mj || kr) {
+            seatChip.textContent = 'M:' + (mj || '-') + ' · K:' + (kr || '-');
+            seatChip.classList.add('tampil');
+          } else {
+            seatChip.textContent = '';
+            seatChip.classList.remove('tampil');
+          }
+        }
         if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasi === 'function' && window._fcmSiswaRegisteredKey !== (p.nisn + '|' + p.kelas)) {
           window._fcmSiswaRegisteredKey = p.nisn + '|' + p.kelas;
           try { window.AndroidApp.daftarNotifikasi(p.nisn, p.kelas); } catch (err) {}
@@ -4051,7 +4556,14 @@
         if (labelPeran) labelPeran.textContent = 'Tautkan';
         if (labelKlsJadwal) labelKlsJadwal.textContent = 'Kelas -';
         if (statusNotif) statusNotif.textContent = 'Verifikasi NISN & Password 1x saja';
+        if (seatChip) { seatChip.textContent = ''; seatChip.classList.remove('tampil'); }
       }
+    }
+
+    function tampilkanInfoMejaKursi_() {
+      const p = muatProfilTersimpan_();
+      if (!p) return;
+      showToast('Aset Kelas: Meja No. ' + (p.noMeja || '-') + ' • Kursi No. ' + (p.noKursi || '-'));
     }
 
     function bukaModalTautkanAkun() {
@@ -4067,7 +4579,9 @@
         boxTertaut.style.display = 'block';
         boxForm.style.display = 'none';
         document.getElementById('namaModalTaut').textContent = p.nama;
-        document.getElementById('metaModalTaut').textContent = 'Kelas ' + p.kelas + ' • NISN: ' + p.nisn;
+        const asetTxt = ((p.noMeja && p.noMeja !== '-') || (p.noKursi && p.noKursi !== '-'))
+          ? (' • Meja ' + (p.noMeja || '-') + ' / Kursi ' + (p.noKursi || '-')) : '';
+        document.getElementById('metaModalTaut').textContent = 'Kelas ' + p.kelas + ' • NISN: ' + p.nisn + asetTxt;
         renderAvatarKeElemen_(document.getElementById('avatarModalTaut'), p.nama, p.foto);
       } else {
         judul.textContent = 'Tautkan Akun Siswa';
@@ -4151,6 +4665,8 @@
           foto: hasil.data.foto || '',
           ttl: hasil.data.ttl || '-',
           alamat: hasil.data.alamat || '-',
+          noMeja: hasil.data.noMeja || '-',
+          noKursi: hasil.data.noKursi || '-',
           passSync: pass,
           tertaut: true,
           lastSync: Date.now()
@@ -4204,6 +4720,8 @@
             foto: hasil.data.foto || '',
             ttl: hasil.data.ttl || '-',
             alamat: hasil.data.alamat || '-',
+            noMeja: hasil.data.noMeja || '-',
+            noKursi: hasil.data.noKursi || '-',
             lastSync: Date.now()
           });
           localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(update));
@@ -4325,8 +4843,9 @@
     updateBulanKehadiran_();
     terapkanProfilUI_();
     renderTombolHariJadwal_();
-    perbaruiTitikNotif_('', false);
-    setTimeout(() => muatInfoDariServer_(false, true), 1500);
+    perbaruiTitikNotif_([], false);
+    setTimeout(() => muatBeritaDariServer_(false, true), 700);
+    setTimeout(() => muatInfoDariServer_(false, true), 1200);
     if (muatProfilTersimpan_()) {
       setTimeout(() => segarkanDataDariServer_(true), 1200);
       setTimeout(() => muatTunggakanDariServer_(false, true), 1800);
@@ -4339,6 +4858,7 @@
       if (now - lastAutoSyncPortal < 12000) return;
       lastAutoSyncPortal = now;
       muatInfoDariServer_(false, true);
+      muatBeritaDariServer_(false, true);
       if (muatProfilTersimpan_()) {
         muatPoinDariServer_(false, true);
         muatTunggakanDariServer_(false, true);
