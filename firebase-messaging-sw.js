@@ -3,13 +3,13 @@
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
 
-const FIREBASE_WEB_CONFIG = {
-  apiKey:            'TEMPEL_API_KEY_WEB_FIREBASE',
-  authDomain:        'TEMPEL_AUTH_DOMAIN_FIREBASE',
-  projectId:         'TEMPEL_PROJECT_ID_FIREBASE',
-  storageBucket:     'TEMPEL_STORAGE_BUCKET_FIREBASE',
-  messagingSenderId: 'TEMPEL_MESSAGING_SENDER_ID',
-  appId:             'TEMPEL_APP_ID_WEB_FIREBASE'
+const firebaseConfig = {
+  apiKey: "AIzaSyBpHEuCI-GbkUBUW6u_bnIDECC7G-ho1Ik",
+  authDomain: "portal-mts-ittifaq.firebaseapp.com",
+  projectId: "portal-mts-ittifaq",
+  storageBucket: "portal-mts-ittifaq.firebasestorage.app",
+  messagingSenderId: "302775794829",
+  appId: "1:302775794829:web:ab5f55e04f4f1c6156f6c4"
 };
 
 const LOGO_MADRASAH = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png';
