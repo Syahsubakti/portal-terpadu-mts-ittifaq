@@ -318,21 +318,132 @@
       line-height: 1.15;
     }
 
-    .ticker-strip {
-      margin: 10px -15px 10px;
-      padding: 8px 14px;
-      background: rgba(2, 24, 18, 0.36);
-      border-top: 1px solid rgba(253, 224, 71, 0.2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
+    /* === LAYER FOTO SLIDE 3D DI KARTU SALDO (SHEET FotoSlide) === */
+    .saldo-foto-stage {
+      position: absolute;
+      right: -8px;
+      top: -6px;
+      width: 148px;
+      height: 158px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
     }
-    .ticker-strip::-webkit-scrollbar { display: none; }
+    .saldo-foto-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 95, 70, 0.85) 0%, rgba(6, 95, 70, 0.1) 42%, rgba(2, 44, 34, 0) 100%);
+      pointer-events: none;
+    }
+    .saldo-foto-img {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: right bottom;
+      opacity: 0;
+      transition: opacity 1.3s ease-in-out;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+    .saldo-foto-img.aktif { opacity: 0.92; }
+    .saldo-front {
+      position: relative;
+      z-index: 3;
+      text-shadow: 0 2px 10px rgba(2, 44, 34, 0.72);
+    }
+
+    /* === RUNNING TEXT OTOMATIS BERJALAN MULUS (INFINITE MARQUEE) === */
+    .ticker-strip {
+      position: relative;
+      z-index: 4;
+      margin: 10px -15px 10px;
+      padding: 8px 0;
+      background: rgba(2, 24, 18, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(253, 224, 71, 0.26);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      animation: tickerJalan 26s linear infinite;
+    }
+    .ticker-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding-right: 22px;
+    }
+    @keyframes tickerJalan {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
     .ticker-item { font-size: 10.5px; font-weight: 700; color: #ecfdf5; display: inline-flex; align-items: center; gap: 5px; }
     .ticker-item span { color: #fde68a; font-size: 9.5px; font-weight: 800; }
+
+    /* === PENCARIAN NAMA SISWA KUSTOM (ANTI-GAGAL ANDROID WEBVIEW) === */
+    .ac-wrap { position: relative; }
+    .ac-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 80;
+      max-height: 205px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      box-shadow: 0 14px 28px -8px rgba(2, 44, 34, 0.28);
+      display: none;
+    }
+    .ac-list.open { display: block; }
+    .ac-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9.5px 12px;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ac-item:last-child { border-bottom: none; }
+    .ac-item:active { background: #ecfdf5; }
+    .ac-kls {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ac-kls.alumni { background: #fef3c7; color: #b45309; }
+    .ac-empty {
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      text-align: center;
+    }
 
     .saldo-sub-grid {
       display: grid;
@@ -786,17 +897,35 @@
       <!-- ================= TAB 1: BERANDA KEUANGAN ================= -->
       <div id="view-home" class="tab-view active">
         <div class="saldo-hero-card no-print">
-          <span class="saldo-chip">TOTAL SALDO KAS MADRASAH</span>
-          <div class="saldo-num" id="txtTotalSaldo">Memuat...</div>
+          <div class="saldo-foto-stage" id="areaFotoSlideBend"></div>
 
-          <div class="ticker-strip">
-            <div class="ticker-item"><span>PEMBANGUNAN:</span> <b id="rtPemb">...</b></div>
-            <div class="ticker-item"><span>SPP:</span> <b id="rtSpp">...</b></div>
-            <div class="ticker-item"><span>PPDB/SERAGAM:</span> <b id="rtPpdb">...</b></div>
-            <div class="ticker-item"><span>MBG:</span> <b id="rtMbg">...</b></div>
+          <div class="saldo-front">
+            <span class="saldo-chip">TOTAL SALDO KAS MADRASAH</span>
+            <div class="saldo-num" id="txtTotalSaldo">Memuat...</div>
           </div>
 
-          <div class="saldo-sub-grid">
+          <div class="ticker-strip">
+            <div class="ticker-track" id="tickerTrackBend">
+              <div class="ticker-group">
+                <div class="ticker-item"><span>PEMBANGUNAN:</span> <b data-rt="pemb">...</b></div>
+                <div class="ticker-item"><span>SPP:</span> <b data-rt="spp">...</b></div>
+                <div class="ticker-item"><span>PPDB/SERAGAM:</span> <b data-rt="ppdb">...</b></div>
+                <div class="ticker-item"><span>MBG:</span> <b data-rt="mbg">...</b></div>
+                <div class="ticker-item"><span>INFAK:</span> <b data-rt="infak">...</b></div>
+                <div class="ticker-item"><span>UJIAN &amp; PERPISAHAN:</span> <b data-rt="up">...</b></div>
+              </div>
+              <div class="ticker-group" aria-hidden="true">
+                <div class="ticker-item"><span>PEMBANGUNAN:</span> <b data-rt="pemb">...</b></div>
+                <div class="ticker-item"><span>SPP:</span> <b data-rt="spp">...</b></div>
+                <div class="ticker-item"><span>PPDB/SERAGAM:</span> <b data-rt="ppdb">...</b></div>
+                <div class="ticker-item"><span>MBG:</span> <b data-rt="mbg">...</b></div>
+                <div class="ticker-item"><span>INFAK:</span> <b data-rt="infak">...</b></div>
+                <div class="ticker-item"><span>UJIAN &amp; PERPISAHAN:</span> <b data-rt="up">...</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="saldo-sub-grid saldo-front">
             <div class="saldo-sub-box"><b id="txtMasukBln" style="color:#4ade80;">Rp 0</b>Masuk Bulan Ini</div>
             <div class="saldo-sub-box"><b id="txtKeluarBln" style="color:#fda4af;">Rp 0</b>Keluar Bulan Ini</div>
           </div>
@@ -1084,9 +1213,10 @@
 
         <!-- SECTION SPP -->
         <div id="sec-spp" style="display:none;">
-          <div class="form-field">
+          <div class="form-field ac-wrap">
             <label>Nama Siswa</label>
-            <input type="text" id="siswa-spp" list="list-nama-siswa" placeholder="Ketik / pilih nama siswa..." autocomplete="off" oninput="cekStatusSPP_()" />
+            <input type="text" id="siswa-spp" placeholder="Ketik atau ketuk untuk pilih siswa..." autocomplete="off" onfocus="bukaSaranSiswa_(this,'spp')" oninput="bukaSaranSiswa_(this,'spp');cekStatusSPP_()" />
+            <div class="ac-list" id="ac-siswa-spp"></div>
           </div>
           <div class="spp-grid" id="gridBulanSpp"></div>
           <div id="alertTunggakan" class="alert-tunggakan"></div>
@@ -1102,9 +1232,10 @@
 
         <!-- SECTION PPDB TERIMA -->
         <div id="sec-ppdb" style="display:none;">
-          <div class="form-field">
+          <div class="form-field ac-wrap">
             <label>Nama Siswa PPDB</label>
-            <input type="text" id="ppdb-nama" list="list-nama-siswa" placeholder="Ketik / pilih nama siswa..." autocomplete="off" oninput="cekStatusPPDB_()" />
+            <input type="text" id="ppdb-nama" placeholder="Ketik atau ketuk untuk pilih siswa..." autocomplete="off" onfocus="bukaSaranSiswa_(this,'ppdb')" oninput="bukaSaranSiswa_(this,'ppdb');cekStatusPPDB_()" />
+            <div class="ac-list" id="ac-ppdb-nama"></div>
           </div>
           <div class="form-field">
             <label>Jenis Kelamin</label>
@@ -1131,9 +1262,10 @@
             </select>
           </div>
           <div id="kls9-masuk">
-            <div class="form-field">
+            <div class="form-field ac-wrap">
               <label>Nama Siswa Kelas IX</label>
-              <input type="text" id="ujian-nama" list="list-nama-siswa" placeholder="Ketik / pilih siswa Kelas 9..." autocomplete="off" oninput="cekStatusUjian_()" />
+              <input type="text" id="ujian-nama" placeholder="Ketik atau ketuk untuk pilih Kelas 9..." autocomplete="off" onfocus="bukaSaranSiswa_(this,'ujian')" oninput="bukaSaranSiswa_(this,'ujian');cekStatusUjian_()" />
+              <div class="ac-list" id="ac-ujian-nama"></div>
             </div>
             <div class="two-col">
               <div class="form-field"><label id="lbl-ujian-bayar">Uang Ujian</label><input type="text" class="format-uang" id="ujian-bayar" inputmode="numeric" placeholder="0" oninput="batasiInputUjian_('ujian-bayar','ujian')" /></div>
@@ -1156,7 +1288,7 @@
         <!-- SECTION LKS -->
         <div id="sec-lks" style="display:none;">
           <div class="two-col">
-            <div class="form-field"><label>Nama Siswa</label><input type="text" id="lks-nama" list="list-nama-siswa" placeholder="Nama siswa..." oninput="validasiForm_()" /></div>
+            <div class="form-field ac-wrap"><label>Nama Siswa</label><input type="text" id="lks-nama" placeholder="Ketik nama siswa..." autocomplete="off" onfocus="bukaSaranSiswa_(this,'lks')" oninput="bukaSaranSiswa_(this,'lks');validasiForm_()" /><div class="ac-list" id="ac-lks-nama"></div></div>
             <div class="form-field"><label>Semester</label><select id="lks-sem"><option value="GANJIL">GANJIL</option><option value="GENAP">GENAP</option></select></div>
           </div>
           <div class="two-col">
@@ -1185,9 +1317,10 @@
             <label>Keterangan Transaksi</label>
             <input type="text" id="keterangan" placeholder="Uraikan keperluan atau sumber dana..." oninput="validasiForm_()" />
           </div>
-          <div class="form-field">
+          <div class="form-field ac-wrap">
             <label>Nama Siswa / Pihak (Opsional)</label>
-            <input type="text" id="siswa-reguler" list="list-nama-siswa" placeholder="Pilih siswa atau ketik nama pihak..." oninput="autoSwitchTAForm_(this.value);validasiForm_()" />
+            <input type="text" id="siswa-reguler" placeholder="Ketik nama siswa atau pihak..." autocomplete="off" onfocus="bukaSaranSiswa_(this,'reguler')" oninput="bukaSaranSiswa_(this,'reguler');autoSwitchTAForm_(this.value);validasiForm_()" />
+            <div class="ac-list" id="ac-siswa-reguler"></div>
           </div>
         </div>
 
@@ -1217,7 +1350,7 @@
           <div class="form-field"><label>Nominal (Rp)</label><input type="text" class="format-uang" id="edit-nominal" inputmode="numeric" required /></div>
         </div>
         <div class="form-field"><label>Keterangan</label><input type="text" id="edit-keterangan" required /></div>
-        <div class="form-field"><label>Nama Siswa / Pihak</label><input type="text" id="edit-siswa" list="list-nama-siswa" /></div>
+        <div class="form-field ac-wrap"><label>Nama Siswa / Pihak</label><input type="text" id="edit-siswa" autocomplete="off" onfocus="bukaSaranSiswa_(this,'edit')" oninput="bukaSaranSiswa_(this,'edit')" /><div class="ac-list" id="ac-edit-siswa"></div></div>
         <div class="two-col" style="margin-top:6px;">
           <button type="submit" id="btnUpdateTx" class="btn-primary">Simpan Perubahan</button>
           <button type="button" id="btnHapusTx" class="btn-danger" onclick="konfirmasiHapusTx_()">Hapus Permanen</button>
@@ -1454,8 +1587,67 @@
       document.getElementById('edit-TA').innerHTML = opts;
     }
 
+    const STORAGE_KEY_BEND_CACHE = 'mti_bendahara_cache_v2';
+    let slideBendTimer = null;
+    let slideBendIdx = 0;
+
+    function terapkanPaketBendahara_(paket) {
+      if (!paket) return;
+      dataFull    = paket;
+      dataGlobal  = paket.dashboard || {};
+      dataPPDB    = paket.ppdb || {};
+      dataLainnya = paket.lainnya || {};
+      dataLks     = paket.lks || { sheetAda: false, rows: [] };
+
+      document.getElementById('labelTAUI').textContent = 'TA ' + dataFull.tahunAjaran + ' • Semester ' + dataFull.semesterAktif;
+      siapkanOpsiTA_();
+      siapkanFilterRekap_();
+      renderDatalistSiswa_();
+      renderFotoSlideBend_(dataFull.fotoSlide || []);
+      renderDashboard_();
+      renderPPDB_();
+      renderLainnya_();
+      renderLks_();
+      renderTabelRekap_();
+    }
+
+    function renderFotoSlideBend_(urls) {
+      const stage = document.getElementById('areaFotoSlideBend');
+      if (!stage) return;
+      if (slideBendTimer) { clearInterval(slideBendTimer); slideBendTimer = null; }
+      if (!Array.isArray(urls) || !urls.length) {
+        stage.innerHTML = '';
+        return;
+      }
+      slideBendIdx = 0;
+      stage.innerHTML = urls.map((u, i) =>
+        `<img src="${esc_(u)}" class="saldo-foto-img ${i === 0 ? 'aktif' : ''}" id="bendSlide-${i}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+      ).join('');
+      if (urls.length > 1) {
+        slideBendTimer = setInterval(() => {
+          const prevEl = document.getElementById('bendSlide-' + slideBendIdx);
+          if (prevEl) prevEl.classList.remove('aktif');
+          slideBendIdx = (slideBendIdx + 1) % urls.length;
+          const nextEl = document.getElementById('bendSlide-' + slideBendIdx);
+          if (nextEl) nextEl.classList.add('aktif');
+        }, 5000);
+      }
+    }
+
     async function muatSemuaBendahara_(paksa) {
       if (!sesiGuru) return;
+      // 1. Render instan (0 ms) dari cache lokal HP agar terasa secepat GAS
+      if (!paksa && !dataFull) {
+        try {
+          const cachedRaw = localStorage.getItem(STORAGE_KEY_BEND_CACHE);
+          if (cachedRaw) {
+            const parsed = JSON.parse(cachedRaw);
+            if (parsed && parsed.dashboard) terapkanPaketBendahara_(parsed);
+          }
+        } catch (e) {}
+      }
+
+      // 2. Tarik data segar dari server di latar belakang
       try {
         const url = URL_WEBAPP_CBT + '?api=portal_bendahara_full'
           + '&id=' + encodeURIComponent(sesiGuru.id)
@@ -1466,25 +1658,12 @@
         if (!hasil || !hasil.success || !hasil.data) {
           throw new Error((hasil && hasil.message) || 'Gagal memuat data bendahara.');
         }
-        dataFull = hasil.data;
-        dataGlobal = hasil.data.dashboard || {};
-        dataPPDB = hasil.data.ppdb || {};
-        dataLainnya = hasil.data.lainnya || {};
-        dataLks = hasil.data.lks || { sheetAda: false, rows: [] };
-
-        document.getElementById('labelTAUI').textContent = 'TA ' + dataFull.tahunAjaran + ' • Semester ' + dataFull.semesterAktif;
-        siapkanOpsiTA_();
-        siapkanFilterRekap_();
-        renderDatalistSiswa_();
-        renderDashboard_();
-        renderPPDB_();
-        renderLainnya_();
-        renderLks_();
-        renderTabelRekap_();
+        try { localStorage.setItem(STORAGE_KEY_BEND_CACHE, JSON.stringify(hasil.data)); } catch (e) {}
+        terapkanPaketBendahara_(hasil.data);
 
         if (paksa) showToast_('Seluruh data Bendahara tersinkronisasi.');
       } catch (err) {
-        showToast_(err.message || 'Gagal menghubungi server.');
+        if (!dataFull || paksa) showToast_(err.message || 'Gagal menghubungi server.');
       }
     }
 
@@ -1511,12 +1690,92 @@
       if (prevKls && [...selKls.options].some(o => o.value === prevKls)) selKls.value = prevKls;
     }
 
-    function renderDatalistSiswa_() {
+    function ambilPoolSiswaBend_(mode) {
       const isAl = document.getElementById('toggleAlumni') && document.getElementById('toggleAlumni').checked;
-      let dl = '';
-      (dataGlobal.siswa || []).forEach(s => { dl += `<option value="${esc_(s)}">`; });
-      if (isAl) (dataGlobal.siswaAlumni || []).forEach(s => { dl += `<option value="${esc_(s)}">`; });
-      document.getElementById('list-nama-siswa').innerHTML = dl;
+      const detail = (dataGlobal && dataGlobal.detailSiswa) || {};
+      const seen = new Set();
+      const pool = [];
+
+      function tambah_(nm, forceAl) {
+        const clean = String(nm || '').trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        const kls = detail[clean] || (forceAl ? 'Alumni' : '');
+        const isAlumniItem = forceAl || kls.toLowerCase().includes('alumni');
+        pool.push({ nama: clean, kelas: kls, alumni: isAlumniItem });
+      }
+
+      if (mode === 'ppdb' && dataPPDB && Array.isArray(dataPPDB.data)) {
+        dataPPDB.data.forEach(s => tambah_(s.nama, false));
+      }
+      if (mode === 'ujian' && dataLainnya && Array.isArray(dataLainnya.ujian)) {
+        dataLainnya.ujian.forEach(s => tambah_(s.nama, false));
+      }
+      (dataGlobal.siswa || []).forEach(s => tambah_(s, false));
+      if (isAl) (dataGlobal.siswaAlumni || []).forEach(s => tambah_(s, true));
+
+      return pool;
+    }
+
+    function tutupSemuaSaranSiswa_() {
+      document.querySelectorAll('.ac-list.open').forEach(el => el.classList.remove('open'));
+    }
+
+    function bukaSaranSiswa_(inpEl, mode) {
+      if (!inpEl || inpEl.readOnly) return;
+      const box = document.getElementById('ac-' + inpEl.id);
+      if (!box) return;
+      tutupSemuaSaranSiswa_();
+
+      const q = String(inpEl.value || '').toLowerCase().trim();
+      const pool = ambilPoolSiswaBend_(mode);
+      const cocok = pool.filter(it =>
+        !q || it.nama.toLowerCase().includes(q) || (it.kelas && it.kelas.toLowerCase().includes(q))
+      ).slice(0, 30);
+
+      if (!cocok.length) {
+        box.innerHTML = '<div class="ac-empty">Nama tidak ditemukan di daftar siswa.</div>';
+      } else {
+        box.innerHTML = cocok.map(it => {
+          const nmSafe = esc_(it.nama).replace(/'/g, "\'");
+          const klsTag = it.kelas
+            ? `<span class="ac-kls ${it.alumni ? 'alumni' : ''}">${esc_(it.kelas)}</span>` : '';
+          return `<button type="button" class="ac-item" onmousedown="event.preventDefault()" onclick="pilihSaranSiswa_('${inpEl.id}','${mode}','${nmSafe}')">
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc_(it.nama)}</span>
+            ${klsTag}
+          </button>`;
+        }).join('');
+      }
+      box.classList.add('open');
+    }
+
+    function pilihSaranSiswa_(inputId, mode, namaDipilih) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.value = namaDipilih;
+      tutupSemuaSaranSiswa_();
+      if (mode === 'spp') cekStatusSPP_();
+      else if (mode === 'ppdb') cekStatusPPDB_();
+      else if (mode === 'ujian') cekStatusUjian_();
+      else if (mode === 'reguler') { autoSwitchTAForm_(namaDipilih); validasiForm_(); }
+      else if (mode === 'lks') validasiForm_();
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.ac-wrap')) tutupSemuaSaranSiswa_();
+    });
+
+    function cariKunciNamaObj_(objMap, namaInput) {
+      if (!objMap || !namaInput) return null;
+      if (objMap[namaInput] !== undefined) return objMap[namaInput];
+      const low = String(namaInput).trim().toLowerCase();
+      const k = Object.keys(objMap).find(x => x.trim().toLowerCase() === low);
+      return k ? objMap[k] : null;
+    }
+
+    function renderDatalistSiswa_() {
+      tutupSemuaSaranSiswa_();
     }
 
     // ================= TAB 1: RENDER BERANDA & GRAFIK =================
@@ -1528,16 +1787,21 @@
       document.getElementById('txtMasukBln').textContent   = '+ ' + rp_(st.pemasukanBulanIni);
       document.getElementById('txtKeluarBln').textContent  = '- ' + rp_(st.pengeluaranBulanIni);
 
-      document.getElementById('rtPemb').innerHTML = rp_(kas['Pembangunan'] || 0);
-      document.getElementById('rtSpp').innerHTML  = rp_(kas['SPP'] || 0);
-      document.getElementById('rtPpdb').innerHTML = rp_(kas['PPDB'] || 0);
-      document.getElementById('rtMbg').innerHTML  = rp_(kas['MBG'] || 0);
-
       const saldoSekolah = (kas['Kas Umum'] || 0) + (kas['SPP'] || 0);
       const saldoPpdb    = dataPPDB.keuangan ? (dataPPDB.keuangan.masuk - dataPPDB.keuangan.keluar) : 0;
       const saldoInfak   = (dataLainnya.keuangan && dataLainnya.keuangan.infak) ? (dataLainnya.keuangan.infak.masuk - dataLainnya.keuangan.infak.keluar) : 0;
       const saldoUp      = (dataLainnya.keuangan && dataLainnya.keuangan.ujian)
         ? ((dataLainnya.keuangan.ujian.masuk - dataLainnya.keuangan.ujian.keluar) + (dataLainnya.keuangan.perpisahan.masuk - dataLainnya.keuangan.perpisahan.keluar)) : 0;
+
+      const setRt = (key, val) => {
+        document.querySelectorAll('[data-rt="' + key + '"]').forEach(el => { el.textContent = rp_(val); });
+      };
+      setRt('pemb',  kas['Pembangunan'] || 0);
+      setRt('spp',   kas['SPP'] || 0);
+      setRt('ppdb',  saldoPpdb);
+      setRt('mbg',   kas['MBG'] || 0);
+      setRt('infak', saldoInfak);
+      setRt('up',    saldoUp);
 
       document.getElementById('jbrSekolah').innerHTML = rpHtml_(saldoSekolah);
       document.getElementById('jbrPpdb').innerHTML    = rpHtml_(saldoPpdb);
@@ -1954,8 +2218,8 @@
     }
 
     function autoSwitchTAForm_(nama) {
-      if (nama && dataGlobal.detailSiswa && dataGlobal.detailSiswa[nama]) {
-        const kls = dataGlobal.detailSiswa[nama];
+      const kls = cariKunciNamaObj_(dataGlobal.detailSiswa, nama);
+      if (kls) {
         if (kls.toLowerCase().includes('alumni')) {
           const m = kls.match(/\d{4}/);
           if (m) {
@@ -1972,7 +2236,7 @@
       const nama = document.getElementById('siswa-spp').value.trim();
       autoSwitchTAForm_(nama);
       const taIn = document.getElementById('inputTA').value;
-      const rekapS = (dataGlobal.rekapSPP && dataGlobal.rekapSPP[nama]) || {};
+      const rekapS = cariKunciNamaObj_(dataGlobal.rekapSPP, nama) || {};
       const mapTA = rekapS[taIn] || {};
 
       document.getElementById('gridBulanSpp').innerHTML = BULAN_SPP.map(bln => {
