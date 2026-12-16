@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#065f46" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MTs ITTIFAQ" />
+  <link rel="apple-touch-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" />
   <title>Portal Bendahara - MTs ITTIFAQ PINGGIR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -846,6 +851,16 @@
       .rekap-table { font-size: 10px !important; }
       .rekap-table th, .rekap-table td { border: 1px solid #000 !important; color: #000 !important; background: transparent !important; }
     }
+
+    @media all and (display-mode: standalone) {
+      .sticky-top-group .hero-header {
+        padding-top: calc(10px + env(safe-area-inset-top, 14px)) !important;
+      }
+      .toast-bar {
+        top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
