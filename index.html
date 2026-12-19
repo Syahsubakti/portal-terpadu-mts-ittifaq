@@ -4925,7 +4925,7 @@ ${tagar}`;
       document.getElementById('modalInfoRingkas').classList.add('open');
     }
 
-    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v1_';
+    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v2_';
     let htmlKartuGasAktif = '';
     let nisnKartuGasAktif = '';
 
@@ -5132,10 +5132,11 @@ ${tagar}`;
             <div class="kp-back-body">
               <div class="kp-bio-box">
                 <table class="kp-back-table">
-                  <tr><td style="width:45px;color:#065f46;font-weight:800;">Nama</td><td style="width:8px;color:#d97706;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
-                  <tr><td style="color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td>${escHtml_(p.nisn)}</td></tr>
-                  <tr><td style="color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
-                  <tr><td style="color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
+                  <tr><td style="width:68px;white-space:nowrap;color:#065f46;font-weight:800;">Nama</td><td style="width:8px;color:#d97706;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td>${escHtml_(p.nisn)}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Jenis Kelamin</td><td style="color:#d97706;">:</td><td>${escHtml_(p.jk || p.jenisKelamin || '-')}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
                 </table>
               </div>
               <div style="border-top:1.5px dashed rgba(6,95,70,0.35);margin:8px 0 6px;"></div>
@@ -5154,13 +5155,13 @@ ${tagar}`;
                 </div>
                 <div style="font-size:6.5px;font-weight:800;color:#064e3b;margin-top:2px;letter-spacing:0.07em;">${escHtml_(p.nisn)}</div>
               </div>
-              <div style="text-align:center;width:124px;font-size:7.5px;color:#1e293b;position:relative;">
-                <div style="font-weight:700;color:#064e3b;">Kepala Madrasah,</div>
-                <div style="position:relative;height:52px;display:flex;align-items:center;justify-content:center;">
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-26px;top:-22px;height:96px;mix-blend-mode:multiply;opacity:0.9;z-index:1;" alt="Stempel"/>
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:77px;mix-blend-mode:multiply;margin-left:11px;z-index:2;" alt="TTD"/>
+              <div style="text-align:center;width:88px;margin-left:auto;font-size:7.5px;color:#1e293b;position:relative;flex-shrink:0;">
+                <div style="font-weight:700;color:#064e3b;white-space:nowrap;position:relative;z-index:3;">Kepala Madrasah,</div>
+                <div style="position:relative;height:56px;display:flex;align-items:center;justify-content:center;">
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-30px;top:-19px;height:96px;mix-blend-mode:multiply;opacity:0.9;z-index:1;pointer-events:none;" alt="Stempel"/>
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:77px;mix-blend-mode:multiply;margin-left:8px;z-index:2;" alt="TTD"/>
                 </div>
-                <div style="font-weight:900;text-decoration:underline;font-size:8.5px;color:#022c22;position:relative;z-index:3;">TUMIRAH, S.Pd.</div>
+                <div style="font-weight:900;text-decoration:underline;font-size:8.5px;color:#022c22;position:relative;z-index:3;white-space:nowrap;">TUMIRAH, S.Pd.</div>
               </div>
             </div>
             <div class="kp-bottom-bar"></div>
@@ -5553,6 +5554,7 @@ ${tagar}`;
           nama: hasil.data.nama,
           kelas: hasil.data.kelas,
           foto: hasil.data.foto || '',
+          jk: hasil.data.jk || hasil.data.jenisKelamin || '-',
           ttl: hasil.data.ttl || '-',
           alamat: hasil.data.alamat || '-',
           noMeja: hasil.data.noMeja || '-',
@@ -5618,6 +5620,7 @@ ${tagar}`;
             nama: hasil.data.nama,
             kelas: hasil.data.kelas,
             foto: hasil.data.foto || '',
+            jk: hasil.data.jk || hasil.data.jenisKelamin || '-',
             ttl: hasil.data.ttl || '-',
             alamat: hasil.data.alamat || '-',
             noMeja: hasil.data.noMeja || '-',
