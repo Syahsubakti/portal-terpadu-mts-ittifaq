@@ -2234,11 +2234,10 @@
 
       const isKamad = (sesiGuru && sesiGuru.role === 'KAMAD');
       box.innerHTML = tampil.map(d => {
-        const nmSafe = esc_(d.nama).replace(/'/g, "\'");
         const tombol = isKamad ? '' : `
           <div class="btn-act-row">
-            <button type="button" class="btn-no" onclick="konfirmasiResetPerangkat_('${esc_(d.nisn)}','${nmSafe}',true,false)">🔓 Buka Kunci HP</button>
-            ${d.pakaiPassTerpisah ? `<button type="button" class="btn-ok" style="background:#d97706;" onclick="konfirmasiResetPerangkat_('${esc_(d.nisn)}','${nmSafe}',false,true)">🔑 Reset Pass Portal</button>` : ''}
+            <button type="button" class="btn-no" data-nama="${esc_(d.nama)}" onclick="konfirmasiResetPerangkat_('${esc_(d.nisn)}',this.dataset.nama,true,false)">🔓 Buka Kunci HP</button>
+            ${d.pakaiPassTerpisah ? `<button type="button" class="btn-ok" style="background:#d97706;" data-nama="${esc_(d.nama)}" onclick="konfirmasiResetPerangkat_('${esc_(d.nisn)}',this.dataset.nama,false,true)">🔑 Reset Pass Portal</button>` : ''}
           </div>`;
         return `<div class="list-row">
           <div class="row-main">
@@ -2567,10 +2566,10 @@
       box.innerHTML = tampil.map(s => {
         const tombolAksi = isKamad ? '' : `
           <div class="quick-st-row">
-            <button type="button" class="btn-qst q-alpha" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','ALPHA')">✕ Alpha</button>
-            <button type="button" class="btn-qst q-izin"  onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','IZIN')">📝 Izin</button>
-            <button type="button" class="btn-qst q-sakit" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','SAKIT')">🏥 Sakit</button>
-            <button type="button" class="btn-qst q-hadir" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}','${esc_(s.n).replace(/'/g,"\'")}','HADIR')">✓ Hadir</button>
+            <button type="button" class="btn-qst q-alpha" data-nama="${esc_(s.n)}" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}',this.dataset.nama,'ALPHA')">✕ Alpha</button>
+            <button type="button" class="btn-qst q-izin"  data-nama="${esc_(s.n)}" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}',this.dataset.nama,'IZIN')">📝 Izin</button>
+            <button type="button" class="btn-qst q-sakit" data-nama="${esc_(s.n)}" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}',this.dataset.nama,'SAKIT')">🏥 Sakit</button>
+            <button type="button" class="btn-qst q-hadir" data-nama="${esc_(s.n)}" onclick="tandaiStatusSiswa_('${esc_(s.nisn)}',this.dataset.nama,'HADIR')">✓ Hadir</button>
           </div>`;
         return `<div class="list-row">
           <div class="row-main">
@@ -2690,8 +2689,8 @@
         const isAktif = (item.status === 'AKTIF');
         const katCls = item.kategori === 'PENTING' ? 'tag-err' : (item.kategori === 'TUGAS' ? 'tag-ok' : 'tag-info');
         const btnAksi = isAktif
-          ? `<button type="button" class="btn-no" onclick="ubahStatusArsipInfo_(${item.rowIdx},'ARSIP','${esc_(item.judul).replace(/'/g,"\'")}')">📦 Arsipkan</button>`
-          : `<button type="button" class="btn-ok" onclick="ubahStatusArsipInfo_(${item.rowIdx},'AKTIF','${esc_(item.judul).replace(/'/g,"\'")}')">↻ Aktifkan Lagi</button>`;
+          ? `<button type="button" class="btn-no" data-judul="${esc_(item.judul)}" onclick="ubahStatusArsipInfo_(${item.rowIdx},'ARSIP',this.dataset.judul)">📦 Arsipkan</button>`
+          : `<button type="button" class="btn-ok" data-judul="${esc_(item.judul)}" onclick="ubahStatusArsipInfo_(${item.rowIdx},'AKTIF',this.dataset.judul)">↻ Aktifkan Lagi</button>`;
         return `<div class="list-row">
           <div class="row-main">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
