@@ -1870,16 +1870,16 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 36%;
     }
     .news-card-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0) 24%,
-        rgba(2, 24, 18, 0.42) 54%,
-        rgba(2, 20, 16, 0.86) 80%,
+        rgba(0, 0, 0, 0) 36%,
+        rgba(2, 24, 18, 0.36) 62%,
+        rgba(2, 20, 16, 0.86) 84%,
         rgba(2, 16, 13, 0.96) 100%
       );
       z-index: 1;
@@ -1951,7 +1951,7 @@
       animation: shimmer 1.2s infinite;
     }
 
-    /* === MODAL BACA BERITA MODERN (POP-UP READER) === */
+    /* === MODAL BACA BERITA MODERN (ADAPTIF ANTI-POTONG + BLUR BACKDROP) === */
     .news-reader-panel {
       padding: 0 0 calc(22px + var(--safe-bottom)) !important;
       overflow-x: hidden;
@@ -1959,33 +1959,57 @@
     .news-reader-hero {
       position: relative;
       width: 100%;
-      height: 215px;
+      min-height: 200px;
+      max-height: 360px;
       background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .news-reader-hero img {
-      width: 100%;
-      height: 100%;
+    .news-reader-hero.no-img {
+      min-height: 58px;
+      max-height: 58px;
+    }
+    .news-reader-hero-bg {
+      position: absolute;
+      inset: -18px;
+      width: calc(100% + 36px);
+      height: calc(100% + 36px);
       object-fit: cover;
+      filter: blur(18px) brightness(0.55) saturate(1.15);
+      transform: scale(1.06);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .news-reader-hero-fg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
       display: block;
+      margin: 0 auto;
     }
     .news-reader-hero::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(2,44,34,0.3) 0%, rgba(2,44,34,0) 45%, rgba(2,44,34,0.85) 100%);
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(2,28,22,0.44) 0%, rgba(2,28,22,0) 26%, rgba(2,28,22,0) 86%, rgba(2,28,22,0.2) 100%);
       pointer-events: none;
     }
     .news-reader-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       z-index: 5;
       width: 34px;
       height: 34px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.45);
-      background: rgba(2, 44, 34, 0.62);
+      background: rgba(2, 44, 34, 0.65);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #ffffff;
@@ -2005,7 +2029,7 @@
       width: 42px;
       height: 4.5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
     }
     .news-reader-content { padding: 16px 18px 4px; }
     .news-reader-meta-row {
@@ -2017,6 +2041,8 @@
     }
     .news-reader-title {
       margin: 0 0 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #ecfdf5;
       font-size: 17.5px;
       font-weight: 800;
       line-height: 1.35;
@@ -2025,7 +2051,7 @@
     }
     .news-reader-body {
       font-size: 13.5px;
-      line-height: 1.72;
+      line-height: 1.75;
       color: #334155;
       font-weight: 500;
       word-wrap: break-word;
@@ -2034,8 +2060,9 @@
       max-width: 100% !important;
       height: auto !important;
       border-radius: 14px;
-      margin: 10px 0;
+      margin: 12px auto;
       display: block;
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.16);
     }
     .news-reader-body a { color: #047857; font-weight: 700; }
     .news-reader-body p { margin: 0 0 10px; }
@@ -3064,10 +3091,11 @@
   <!-- ================= MODAL 9: PEMBACA BERITA MODERN (POP-UP) ================= -->
   <div id="modalBerita" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalBerita')">
     <div class="sheet-panel news-reader-panel">
-      <div class="news-reader-hero">
+      <div class="news-reader-hero" id="heroReaderBerita">
         <div class="news-reader-handle"></div>
         <button type="button" class="news-reader-close" onclick="tutupModal('modalBerita')" aria-label="Tutup">&times;</button>
-        <img id="imgReaderBerita" src="" alt="" style="display:none;" />
+        <img id="imgReaderBeritaBg" class="news-reader-hero-bg" src="" alt="" aria-hidden="true" style="display:none;" />
+        <img id="imgReaderBerita" class="news-reader-hero-fg" src="" alt="" style="display:none;" />
       </div>
       <div class="news-reader-content">
         <div class="news-reader-meta-row">
@@ -3937,20 +3965,87 @@
       }).join('');
     }
 
+    function bersihkanKontenReaderBerita_(htmlRaw, punyaHero) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = String(htmlRaw || '');
+
+      // Hapus gambar pertama (yang sudah tampil utuh di header atas) beserta wadah kosong bawaan Blogger
+      if (punyaHero) {
+        const firstImg = tmp.querySelector('img');
+        if (firstImg) {
+          let target = firstImg;
+          while (target.parentElement && target.parentElement !== tmp) {
+            const p = target.parentElement;
+            const tag = p.tagName;
+            if (tag === 'A' || tag === 'DIV' || tag === 'P' || tag === 'FIGURE' || tag === 'SPAN') {
+              const clone = p.cloneNode(true);
+              clone.querySelectorAll('img').forEach(el => el.remove());
+              const sisaTeks = (clone.textContent || '').replace(/\u00a0/g, '').trim();
+              if (!sisaTeks && p.querySelectorAll('img').length <= 1) {
+                target = p;
+                continue;
+              }
+            }
+            break;
+          }
+          target.remove();
+        }
+      }
+
+      // Bersihkan baris kosong berlebih di awal konten agar teks rapat elegan di bawah judul
+      while (tmp.firstChild) {
+        const n = tmp.firstChild;
+        if (n.nodeType === 3 && !n.textContent.replace(/\u00a0/g, '').trim()) {
+          n.remove();
+        } else if (n.nodeType === 1 && n.tagName === 'BR') {
+          n.remove();
+        } else if (n.nodeType === 1 && !n.querySelector('img,iframe,table') && !(n.textContent || '').replace(/\u00a0/g, '').trim()) {
+          n.remove();
+        } else {
+          break;
+        }
+      }
+
+      // Hapus inline style bawaan Blogger yang membuat foto tambahan menyamping / sempit
+      tmp.querySelectorAll('.separator, div[style*="text-align"]').forEach(el => {
+        el.style.marginLeft = '0';
+        el.style.marginRight = '0';
+        el.style.clear = 'both';
+      });
+      tmp.querySelectorAll('a[style*="float"]').forEach(el => {
+        el.style.float = 'none';
+        el.style.margin = '0';
+      });
+
+      return tmp.innerHTML.trim();
+    }
+
     function bukaModalBerita_(idx) {
       const item = dataBeritaAktif[idx];
       if (!item) return;
-      const imgEl = document.getElementById('imgReaderBerita');
-      if (item.gambar) {
+      const heroBox = document.getElementById('heroReaderBerita');
+      const imgBg   = document.getElementById('imgReaderBeritaBg');
+      const imgEl   = document.getElementById('imgReaderBerita');
+      const punyaHero = Boolean(item.gambar);
+
+      if (punyaHero) {
+        if (heroBox) heroBox.classList.remove('no-img');
+        if (imgBg) { imgBg.src = item.gambar; imgBg.style.display = 'block'; }
         imgEl.src = item.gambar;
         imgEl.style.display = 'block';
       } else {
+        if (heroBox) heroBox.classList.add('no-img');
+        if (imgBg) { imgBg.style.display = 'none'; imgBg.src = ''; }
         imgEl.style.display = 'none';
+        imgEl.src = '';
       }
+
       document.getElementById('katReaderBerita').textContent = item.kategori || 'BERITA';
       document.getElementById('tglReaderBerita').textContent = item.tanggal || '-';
       document.getElementById('judulReaderBerita').textContent = item.judul || 'Berita Madrasah';
-      document.getElementById('isiReaderBerita').innerHTML = item.kontenHtml || `<p>${escHtml_(item.ringkas || '')}</p>`;
+
+      const isiBersih = bersihkanKontenReaderBerita_(item.kontenHtml, punyaHero);
+      document.getElementById('isiReaderBerita').innerHTML = isiBersih || (item.ringkas ? `<p>${escHtml_(item.ringkas)}</p>` : '');
 
       const linkBlog = item.link || 'https://mtsittifaq.blogspot.com/';
       document.getElementById('btnBlogReaderBerita').href = linkBlog;
