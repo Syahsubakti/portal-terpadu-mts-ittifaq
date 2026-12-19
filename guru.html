@@ -826,6 +826,21 @@
       overflow: hidden;
       background: #021a14;
     }
+    .fs-cam-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: inset 0 0 0 0 transparent;
+      transition: box-shadow 0.16s ease;
+    }
+    .fs-cam-stage.flash-ok::after {
+      box-shadow: inset 0 0 0 6px #4ade80, inset 0 0 36px rgba(74, 222, 128, 0.42);
+    }
+    .fs-cam-stage.flash-dup::after {
+      box-shadow: inset 0 0 0 6px #fbbf24, inset 0 0 30px rgba(251, 191, 36, 0.34);
+    }
     #webCamVideo {
       position: absolute;
       inset: 0;
@@ -895,66 +910,23 @@
     .fs-sync-pill.busy { background: rgba(180, 83, 9, 0.85); border-color: #fde047; color: #fef3c7; }
     .fs-sync-pill.err  { background: rgba(185, 28, 28, 0.85); border-color: #fca5a5; color: #fee2e2; }
 
-    .fs-reticle-zone {
+    .fs-open-zone {
       position: relative;
       z-index: 4;
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       pointer-events: none;
-      padding: 12px;
-    }
-    .fs-reticle-box {
-      position: relative;
-      width: min(72vw, 276px);
-      height: min(72vw, 276px);
-      border-radius: 24px;
-      box-shadow: 0 0 0 2000px rgba(2, 20, 15, 0.42);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .fs-reticle-box.flash-ok {
-      transform: scale(1.03);
-      box-shadow: 0 0 0 2000px rgba(2, 20, 15, 0.34), 0 0 0 4px #4ade80, inset 0 0 28px rgba(74, 222, 128, 0.45);
-    }
-    .fs-reticle-box.flash-dup {
-      box-shadow: 0 0 0 2000px rgba(2, 20, 15, 0.38), 0 0 0 4px #fbbf24, inset 0 0 24px rgba(251, 191, 36, 0.35);
-    }
-    .fs-corner {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      border-color: #fde047;
-      border-style: solid;
-      border-width: 0;
-    }
-    .fs-corner.tl { top: -2px; left: -2px; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 18px; }
-    .fs-corner.tr { top: -2px; right: -2px; border-top-width: 4px; border-right-width: 4px; border-top-right-radius: 18px; }
-    .fs-corner.bl { bottom: -2px; left: -2px; border-bottom-width: 4px; border-left-width: 4px; border-bottom-left-radius: 18px; }
-    .fs-corner.br { bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 18px; }
-    .fs-laser {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      top: 14px;
-      height: 2.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, #4ade80, #fde047, #4ade80, transparent);
-      box-shadow: 0 0 12px #4ade80;
-      animation: fsLaserSweep 2.1s ease-in-out infinite;
-    }
-    @keyframes fsLaserSweep {
-      0%, 100% { top: 14px; opacity: 0.9; }
-      50%      { top: calc(100% - 16px); opacity: 1; }
+      padding: 12px 14px 14px;
     }
 
     .fs-feedback-banner {
-      margin-top: 16px;
-      max-width: 88vw;
-      padding: 8px 14px;
+      max-width: 90vw;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(2, 44, 34, 0.88);
+      background: rgba(2, 44, 34, 0.90);
       border: 1.5px solid #4ade80;
       color: #ecfdf5;
       font-size: 12px;
@@ -967,6 +939,19 @@
     }
     .fs-feedback-banner.show { opacity: 1; transform: translateY(0); }
     .fs-feedback-banner.dup  { border-color: #fbbf24; color: #fef3c7; }
+
+    .absen-jam-banner {
+      margin-bottom: 10px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #065f46;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+    }
 
     .fs-bottom-hud {
       position: relative;
@@ -1548,6 +1533,9 @@
             <button type="button" class="btn-mini" onclick="muatDataHomeGuru_(true)">&#8635; Segarkan</button>
           </div>
           <div id="areaTombolScan">
+            <div class="absen-jam-banner">
+              🕒 <b>Jadwal Scan QR (Senin–Sabtu):</b> 07:15–09:00 Hadir • 09:01–14:00 Terlambat • 14:01 Tutup (Minggu Libur)
+            </div>
             <button type="button" class="btn-primary" style="margin-bottom:12px;" onclick="bukaScannerAbsensi_()">
               📷 Buka Kamera Scanner Multi-QR Piket
             </button>
@@ -1804,7 +1792,7 @@
 
   <!-- MODAL 5: FULLSCREEN KAMERA WEB SCANNER QR (GAYA APK + AUTO-SAVE LOCALSTORAGE) -->
   <div id="modalWebScanner" class="fs-scanner-overlay">
-    <div class="fs-cam-stage">
+    <div class="fs-cam-stage" id="fsCamStage">
       <video id="webCamVideo" playsinline autoplay muted></video>
       <canvas id="webCamOverlay"></canvas>
     </div>
@@ -1821,14 +1809,7 @@
       </div>
     </div>
 
-    <div class="fs-reticle-zone">
-      <div class="fs-reticle-box" id="fsReticleBox">
-        <span class="fs-corner tl"></span>
-        <span class="fs-corner tr"></span>
-        <span class="fs-corner bl"></span>
-        <span class="fs-corner br"></span>
-        <div class="fs-laser"></div>
-      </div>
+    <div class="fs-open-zone">
       <div class="fs-feedback-banner" id="fsFeedbackBanner">Siap memindai kartu NISN...</div>
     </div>
 
@@ -2328,6 +2309,58 @@
       }
     }
 
+    function cekJadwalScanAbsensiWIB_() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Jakarta',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(new Date());
+        const m = {};
+        parts.forEach(p => { m[p.type] = p.value; });
+        const wd = String(m.weekday || '');
+        const jam = (parseInt(m.hour, 10) || 0) % 24;
+        const mnt = parseInt(m.minute, 10) || 0;
+        const hhmm = jam * 100 + mnt;
+        const jamTxt = String(jam).padStart(2, '0') + ':' + String(mnt).padStart(2, '0');
+
+        if (wd === 'Sun') {
+          return {
+            boleh: false,
+            status: 'LIBUR',
+            jamTxt: jamTxt,
+            pesan: 'Absensi QR tidak diizinkan pada hari Minggu (Hari Libur).'
+          };
+        }
+        if (hhmm < 715) {
+          return {
+            boleh: false,
+            status: 'BELUM_BUKA',
+            jamTxt: jamTxt,
+            pesan: 'Absensi QR belum dibuka. Scan dimulai pukul 07:15 WIB (sekarang ' + jamTxt + ' WIB).'
+          };
+        }
+        if (hhmm > 1400) {
+          return {
+            boleh: false,
+            status: 'TUTUP',
+            jamTxt: jamTxt,
+            pesan: 'Waktu absensi QR telah ditutup pada pukul 14:01 WIB (batas akhir 14:00 WIB).'
+          };
+        }
+        return {
+          boleh: true,
+          status: (hhmm > 900) ? 'Terlambat' : 'Hadir',
+          jamTxt: jamTxt,
+          pesan: ''
+        };
+      } catch (e) {
+        return { boleh: true, status: 'Hadir', jamTxt: '', pesan: '' };
+      }
+    }
+
     function muatAntreanAbsenLokal_() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_ABSEN_QUEUE);
@@ -2392,16 +2425,16 @@
 
     function tampilkanFeedbackKamera_(teks, isDup) {
       const banner = document.getElementById('fsFeedbackBanner');
-      const box = document.getElementById('fsReticleBox');
+      const stage = document.getElementById('fsCamStage');
       if (banner) {
         banner.textContent = teks;
         banner.className = 'fs-feedback-banner show' + (isDup ? ' dup' : '');
       }
-      if (box) {
-        box.classList.remove('flash-ok', 'flash-dup');
-        void box.offsetWidth;
-        box.classList.add(isDup ? 'flash-dup' : 'flash-ok');
-        setTimeout(() => box.classList.remove('flash-ok', 'flash-dup'), 320);
+      if (stage) {
+        stage.classList.remove('flash-ok', 'flash-dup');
+        void stage.offsetWidth;
+        stage.classList.add(isDup ? 'flash-dup' : 'flash-ok');
+        setTimeout(() => stage.classList.remove('flash-ok', 'flash-dup'), 280);
       }
       if (webCamFeedbackTimer) clearTimeout(webCamFeedbackTimer);
       webCamFeedbackTimer = setTimeout(() => {
@@ -2439,8 +2472,14 @@
           pill.className = 'fs-sync-pill busy';
           pill.textContent = '⏳ ' + jmlAntre + ' antre kirim';
         } else {
-          pill.className = 'fs-sync-pill';
-          pill.textContent = '🟢 Tersinkron • ' + modeLabel;
+          const jdw = cekJadwalScanAbsensiWIB_();
+          if (jdw.boleh && jdw.status === 'Terlambat') {
+            pill.className = 'fs-sync-pill busy';
+            pill.textContent = '🟠 Terlambat • ' + modeLabel;
+          } else {
+            pill.className = 'fs-sync-pill';
+            pill.textContent = '🟢 Hadir • ' + modeLabel;
+          }
         }
       }
 
@@ -2480,6 +2519,12 @@
     }
 
     function tambahkanScanKeAntreanTangguh_(nisnRaw) {
+      const jdw = cekJadwalScanAbsensiWIB_();
+      if (!jdw.boleh) {
+        tutupWebScannerAbsensi_();
+        showToast_(jdw.pesan);
+        return;
+      }
       const bersih = String(nisnRaw || '').trim();
       const nisn = bersih.includes('|') ? bersih.split('|')[0].replace(/[^0-9]/g, '') : (bersih.replace(/[^0-9]/g, '') || '');
       if (!nisn || nisn.length < 4) return;
@@ -2591,6 +2636,15 @@
         if (timerTimeout) clearTimeout(timerTimeout);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const hasil = await res.json();
+        if (hasil && !hasil.success && hasil.code === 'ABSEN_TUTUP') {
+          const qTutup = muatAntreanAbsenLokal_().filter(x => !batchUidSet.has(x.uid));
+          simpanAntreanAbsenLokal_(qTutup);
+          bgSyncRunning = false;
+          bgSyncRetryStep = 0;
+          perbaruiTampilanAntreanSync_();
+          showToast_(hasil.message || 'Waktu absensi QR sedang ditutup.');
+          return;
+        }
         if (!hasil || !hasil.success) throw new Error((hasil && hasil.message) || 'Server menolak batch.');
 
         // Hapus batch sukses dari antrean & catat ke daftar terkirim hari ini
@@ -2718,17 +2772,12 @@
               webCamHiddenCtx = webCamHiddenCanvas.getContext('2d', { willReadFrequently: true });
             }
             const vw = video.videoWidth, vh = video.videoHeight;
-            // Bergantian pindai area tengah (tajam untuk kartu kecil) & frame penuh
-            const cropTengah = (webCamFrameTick % 2 === 0);
-            const sx = cropTengah ? Math.floor(vw * 0.14) : 0;
-            const sy = cropTengah ? Math.floor(vh * 0.14) : 0;
-            const sw = cropTengah ? Math.floor(vw * 0.72) : vw;
-            const sh = cropTengah ? Math.floor(vh * 0.72) : vh;
-            const targetW = Math.min(640, sw);
-            const targetH = Math.max(1, Math.round(sh * (targetW / sw)));
+            // Pindai layar penuh bebas batas (full frame)
+            const targetW = Math.min(720, vw);
+            const targetH = Math.max(1, Math.round(vh * (targetW / vw)));
             webCamHiddenCanvas.width = targetW;
             webCamHiddenCanvas.height = targetH;
-            webCamHiddenCtx.drawImage(video, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            webCamHiddenCtx.drawImage(video, 0, 0, vw, vh, 0, 0, targetW, targetH);
             const imgData = webCamHiddenCtx.getImageData(0, 0, targetW, targetH);
             const code = jsQR(imgData.data, targetW, targetH, { inversionAttempts: 'dontInvert' });
             if (code && code.data) {
@@ -2784,6 +2833,12 @@
     }
 
     async function bukaScannerAbsensi_() {
+      const jdw = cekJadwalScanAbsensiWIB_();
+      if (!jdw.boleh) {
+        showToast_(jdw.pesan);
+        return;
+      }
+
       // 1. Jika dibuka di APK Android, tetap gunakan kamera native berkecepatan tinggi
       if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.bukaScannerAbsensi === 'function') {
         try { window.AndroidApp.bukaScannerAbsensi(); return; } catch (e) {}
@@ -3060,6 +3115,11 @@
 
     function simpanAbsenManual_(e) {
       e.preventDefault();
+      const jdw = cekJadwalScanAbsensiWIB_();
+      if (!jdw.boleh) {
+        showToast_(jdw.pesan);
+        return;
+      }
       const inp = document.getElementById('inpNisnManual');
       const nisn = inp.value.trim();
       if (!nisn) return;
