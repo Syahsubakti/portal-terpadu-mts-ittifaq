@@ -1253,39 +1253,90 @@
     .aw-gold   { background: linear-gradient(135deg, #fde047, #d97706); color: #451a03; }
     .aw-emerald{ background: linear-gradient(135deg, #10b981, #064e3b); color: #fde047; border-color: #fde047; }
 
-    /* === KARTU PELAJAR DIGITAL (PERSIS TEMPLATE KEMENAG 70x108mm) === */
+    /* === KARTU PELAJAR DIGITAL EMERALD + GOLD (SERASI CETAK 70x108mm) === */
     .kp-stage { display: flex; justify-content: center; padding: 4px 0 8px; }
     .kp-card {
-      width: 265px; height: 408px; border-radius: 14px; position: relative; overflow: hidden;
-      background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgK5T1t6v-BJI8VZKxsFtKfcufCIH7Rj8Vpm6JPaQhyphenhyphen2hA54M2Trt0DFvaDrNwYLYcnsg3XsTasmXUjk03_NOxzwwu09htbszMMC2LjvzDXPXaMD-qV1xoqVVgCxqvX2bsa0sKMimi7mXBEzUdvwRxgpUIFOKWMPAu3pH6rVuti9sS8vAEgPzASEh9xaXzr/s2551/Kementrian%20Agama%20RI.png');
-      background-size: cover; background-position: center; border: 1px solid #cbd5e1;
-      box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.35);
+      width: 268px; height: 414px; border-radius: 16px; position: relative; overflow: hidden;
+      background: linear-gradient(165deg, #ffffff 0%, #f0fdf4 52%, #dcfce7 100%);
+      border: 1.5px solid #a7f3d0;
+      box-shadow: 0 20px 38px -12px rgba(2, 44, 34, 0.36);
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .kp-corner {
-      position: absolute; top: 0; left: 0; width: 57px; height: 57px; background: #2b4c7e;
-      border-bottom-right-radius: 45px; padding: 7px 0 0 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); z-index: 3;
+    .kp-pattern {
+      position: absolute; inset: 0; opacity: 0.08; pointer-events: none; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23065f46' stroke-width='1'%3E%3Cpath d='M24 2L30 18L46 24L30 30L24 46L18 30L2 24L18 18Z'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 46px 46px;
     }
-    .kp-corner img { width: 34px; height: 34px; object-fit: contain; }
-    .kp-head-right { position: relative; z-index: 3; display: flex; justify-content: flex-end; align-items: center; gap: 7px; padding: 12px 12px 0; text-align: right; }
-    .kp-title-big { position: relative; z-index: 3; text-align: center; font-family: 'Arial Black', Impact, sans-serif; font-size: 16px; color: #2b4c7e; letter-spacing: 0.06em; margin-top: 14px; }
-    .kp-photo-area { position: relative; z-index: 3; flex: 1; display: flex; justify-content: center; align-items: flex-end; }
+    .kp-inner-frame {
+      position: absolute; inset: 6px; border-radius: 11px;
+      border: 1px solid rgba(217, 119, 6, 0.30); pointer-events: none; z-index: 5;
+    }
+    .kp-front-head {
+      position: relative; z-index: 3;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 58%, #047857 100%);
+      padding: 12px 12px 16px;
+      border-bottom-left-radius: 55% 16px;
+      border-bottom-right-radius: 55% 16px;
+      border-bottom: 3px solid #fbbf24;
+      box-shadow: 0 8px 16px rgba(2, 44, 34, 0.22);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .kp-logo-circle {
+      width: 36px; height: 36px; border-radius: 50%; background: #ffffff;
+      border: 1.8px solid #fde047; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+    .kp-logo-circle img { width: 82%; height: 82%; object-fit: contain; }
+    .kp-title-wrap {
+      position: relative; z-index: 3; display: flex; align-items: center; gap: 8px;
+      margin-top: 10px; padding: 0 16px;
+    }
+    .kp-title-line { flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #d97706, transparent); }
+    .kp-title-big { font-size: 14px; font-weight: 900; color: #064e3b; letter-spacing: 0.12em; line-height: 1; }
+    .kp-photo-area { position: relative; z-index: 3; flex: 1; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+    .kp-photo-aura {
+      position: absolute; bottom: 8px; width: 165px; height: 165px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, rgba(16, 185, 129, 0.14) 55%, transparent 74%);
+      z-index: 1;
+    }
     .kp-photo-img {
-      width: 174px; height: 196px; object-fit: cover; object-position: top center;
-      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.25));
-      -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      position: relative; z-index: 2;
+      width: 174px; height: 198px; object-fit: cover; object-position: top center;
+      filter: drop-shadow(0 8px 14px rgba(2, 44, 34, 0.28));
+      -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     }
     .kp-name-capsule {
-      position: relative; z-index: 4; margin: 0 14px 18px; background: #2b4c7e; border: 2px solid #ffffff;
-      border-radius: 14px; padding: 8px 10px; text-align: center; box-shadow: 0 8px 16px rgba(0,0,0,0.25); overflow: hidden;
+      position: relative; z-index: 4; margin: -8px 14px 14px;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 65%, #047857 100%);
+      border: 2px solid #fbbf24; border-radius: 14px; padding: 8px 10px 9px;
+      text-align: center; box-shadow: 0 10px 18px rgba(2, 44, 34, 0.30); overflow: hidden;
     }
-    .kp-name-capsule::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2.5px; background: #facc15; }
-    .kp-back-head { background: #2b4c7e; color: #fff; text-align: center; padding: 8px; font-size: 9px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 2.5px solid #facc15; }
-    .kp-back-body { flex: 1; padding: 11px 14px 6px; background: rgba(255,255,255,0.48); backdrop-filter: blur(1px); font-size: 8px; font-weight: 700; color: #1e293b; }
+    .kp-name-capsule::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2.5px;
+      background: linear-gradient(90deg, #f59e0b, #fef08a, #f59e0b);
+    }
+    .kp-nisn-pill {
+      display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #fde047, #f59e0b); color: #022c22;
+      font-size: 8.5px; font-weight: 900; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+    }
+    .kp-back-head {
+      position: relative; z-index: 3;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+      color: #fde047; text-align: center; padding: 10px; font-size: 9.5px; font-weight: 900;
+      letter-spacing: 0.16em; text-transform: uppercase; border-bottom: 3px solid #fbbf24;
+    }
+    .kp-back-body { position: relative; z-index: 3; flex: 1; padding: 11px 14px 4px; font-size: 8.5px; font-weight: 700; color: #1e293b; }
+    .kp-bio-box { background: rgba(255,255,255,0.88); border: 1px solid #a7f3d0; border-radius: 10px; padding: 8px 9px; }
     .kp-back-table { width: 100%; border-collapse: collapse; line-height: 1.35; }
-    .kp-back-table td { padding: 2.5px 0; vertical-align: top; }
-    .kp-back-foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 6px 14px 14px; background: rgba(255,255,255,0.48); backdrop-filter: blur(1px); border-bottom: 6px solid #2b4c7e; }
+    .kp-back-table td { padding: 2px 0; vertical-align: top; }
+    .kp-back-foot { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; padding: 4px 14px 14px; }
+    .kp-bottom-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 6px; z-index: 5;
+      background: linear-gradient(90deg, #022c22 0%, #fbbf24 50%, #022c22 100%);
+    }
 
     /* === KUNCI SCROLL LATAR SAAT MODAL / BOTTOM SHEET TERBUKA === */
     html.modal-open, body.modal-open {
@@ -4880,62 +4931,81 @@ ${tagar}`;
         return;
       }
       const foto = normalisasiLinkFoto_(p.foto) || 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png';
+      const logoKemenag = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_L6C8cRuk1qMk_v8G6LCjv7R72nF_9P6SgVTRwmmu0vqJcoIfinu0oMKZE_Aextix-A_sIVvnkdqjzlemqVzhyphenhyphensOKGobViRGMv5fn_QmsnSzUWfzkIGFz7jh1sk-L_JYAxGx5MKHn1h0nYnZnj_Yb20CgzV2nBjkHP1smDOpscatLKnVBAE3i1isxoeNO/s708/Kementerian_Agama_new_logo.png';
+      const logoMadrasah = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png';
 
       if (sisiKPAktif === 'depan') {
         box.innerHTML = `
           <div class="kp-card">
-            <div class="kp-corner"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_L6C8cRuk1qMk_v8G6LCjv7R72nF_9P6SgVTRwmmu0vqJcoIfinu0oMKZE_Aextix-A_sIVvnkdqjzlemqVzhyphenhyphensOKGobViRGMv5fn_QmsnSzUWfzkIGFz7jh1sk-L_JYAxGx5MKHn1h0nYnZnj_Yb20CgzV2nBjkHP1smDOpscatLKnVBAE3i1isxoeNO/s708/Kementerian_Agama_new_logo.png" alt="Kemenag"/></div>
-            <div class="kp-head-right">
-              <div>
-                <div style="font-size:6.5px;font-weight:800;color:#64748b;letter-spacing:0.08em;text-transform:uppercase;">Kementerian Agama RI</div>
-                <div style="font-size:9.5px;font-weight:900;color:#2b4c7e;text-transform:uppercase;line-height:1.1;">MTs ITTIFAQ PINGGIR</div>
+            <div class="kp-pattern"></div>
+            <div class="kp-inner-frame"></div>
+            <div class="kp-front-head">
+              <div class="kp-logo-circle"><img src="${logoKemenag}" alt="Kemenag"/></div>
+              <div style="flex:1;text-align:center;min-width:0;">
+                <div style="font-size:6.5px;font-weight:800;color:#fde68a;letter-spacing:0.09em;text-transform:uppercase;">Kementerian Agama RI</div>
+                <div style="font-size:10px;font-weight:900;color:#ffffff;letter-spacing:0.02em;line-height:1.15;margin-top:1px;">MTs ITTIFAQ PINGGIR</div>
+                <div style="font-size:6px;font-weight:600;color:#a7f3d0;margin-top:1px;">Jl. Gajah Mada KM 11, Kab. Bengkalis</div>
               </div>
-              <div style="width:2.5px;height:19px;background:#2b4c7e;border-radius:99px;"></div>
+              <div class="kp-logo-circle"><img src="${logoMadrasah}" alt="MTs Ittifaq"/></div>
             </div>
-            <div class="kp-title-big">KARTU PELAJAR</div>
+            <div class="kp-title-wrap">
+              <span class="kp-title-line"></span>
+              <span class="kp-title-big">KARTU PELAJAR</span>
+              <span class="kp-title-line"></span>
+            </div>
             <div class="kp-photo-area">
+              <div class="kp-photo-aura"></div>
               <img class="kp-photo-img" src="${escHtml_(foto)}" referrerpolicy="no-referrer" alt="Foto Siswa"/>
             </div>
             <div class="kp-name-capsule">
-              <div style="color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml_(p.nama)}</div>
-              <div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,0.22);color:#dbeafe;font-size:8.5px;font-weight:700;letter-spacing:0.1em;">NISN: ${escHtml_(p.nisn)}</div>
+              <div style="color:#ffffff;font-weight:900;font-size:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml_(p.nama)}</div>
+              <div class="kp-nisn-pill">NISN: ${escHtml_(p.nisn)}</div>
             </div>
+            <div class="kp-bottom-bar"></div>
           </div>`;
       } else {
         box.innerHTML = `
           <div class="kp-card">
+            <div class="kp-pattern"></div>
+            <div class="kp-inner-frame"></div>
             <div class="kp-back-head">Identitas &amp; Ketentuan</div>
             <div class="kp-back-body">
-              <table class="kp-back-table">
-                <tr><td style="width:46px;color:#2b4c7e;">Nama</td><td style="width:8px;color:#2b4c7e;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
-                <tr><td style="color:#2b4c7e;">NISN</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.nisn)}</td></tr>
-                <tr><td style="color:#2b4c7e;">Kelas</td><td style="color:#2b4c7e;">:</td><td><span style="background:rgba(226,232,240,0.85);padding:1px 6px;border-radius:4px;border:1px solid #cbd5e1;">${escHtml_(p.kelas)}</span></td></tr>
-                ${(p.noMeja && p.noMeja !== '-') || (p.noKursi && p.noKursi !== '-') ? `<tr><td style="color:#2b4c7e;">Aset</td><td style="color:#2b4c7e;">:</td><td>Meja <b>${escHtml_(p.noMeja || '-')}</b> • Kursi <b>${escHtml_(p.noKursi || '-')}</b></td></tr>` : ''}
-                <tr><td style="color:#2b4c7e;">TTL</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
-                <tr><td style="color:#2b4c7e;">Alamat</td><td style="color:#2b4c7e;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
-              </table>
-              <div style="border-top:1.5px dashed rgba(43,76,126,0.4);margin:8px 0;"></div>
-              <div style="font-size:8px;font-weight:900;color:#2b4c7e;text-transform:uppercase;margin-bottom:4px;">Ketentuan Siswa:</div>
-              <ol style="margin:0;padding-left:14px;font-size:7px;font-weight:700;line-height:1.45;color:#1e293b;">
-                <li>Bertaqwa kepada Allah SWT.</li>
-                <li>Hormat dan patuh pada orang tua dan guru.</li>
-                <li>Sanggup mematuhi tata tertib MTs Ittifaq.</li>
-                <li>Kartu ini berlaku selama menjadi siswa/i.</li>
+              <div class="kp-bio-box">
+                <table class="kp-back-table">
+                  <tr><td style="width:45px;color:#065f46;font-weight:800;">Nama</td><td style="width:8px;color:#d97706;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
+                  <tr><td style="color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td>${escHtml_(p.nisn)}</td></tr>
+                  <tr><td style="color:#065f46;font-weight:800;">Kelas</td><td style="color:#d97706;">:</td><td><span style="background:#dcfce7;color:#064e3b;padding:1px 6px;border-radius:4px;border:1px solid #6ee7b7;font-weight:800;">${escHtml_(p.kelas)}</span></td></tr>
+                  ${(p.noMeja && p.noMeja !== '-') || (p.noKursi && p.noKursi !== '-') ? `<tr><td style="color:#065f46;font-weight:800;">Aset</td><td style="color:#d97706;">:</td><td>Meja <b>${escHtml_(p.noMeja || '-')}</b> • Kursi <b>${escHtml_(p.noKursi || '-')}</b></td></tr>` : ''}
+                  <tr><td style="color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
+                  <tr><td style="color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
+                </table>
+              </div>
+              <div style="border-top:1.5px dashed rgba(6,95,70,0.35);margin:8px 0 6px;"></div>
+              <div style="font-size:8px;font-weight:900;color:#064e3b;text-transform:uppercase;margin-bottom:3px;">Ketentuan Peserta Didik:</div>
+              <ol style="margin:0;padding-left:14px;font-size:7px;font-weight:700;line-height:1.42;color:#1e293b;">
+                <li>Bertaqwa kepada Allah SWT dan berakhlak mulia.</li>
+                <li>Hormat dan patuh kepada orang tua serta pendidik.</li>
+                <li>Sanggup mematuhi tata tertib MTs Ittifaq Pinggir.</li>
+                <li>Berlaku untuk identitas &amp; absensi selama aktif.</li>
               </ol>
             </div>
             <div class="kp-back-foot">
-              <div style="width:64px;height:64px;background:#fff;padding:4px;border-radius:8px;border:1px solid rgba(43,76,126,0.3);box-shadow:0 3px 8px rgba(0,0,0,0.12);">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR NISN"/>
-              </div>
-              <div style="text-align:center;width:120px;font-size:7.5px;color:#1e293b;position:relative;">
-                <div style="font-weight:700;">Kepala Madrasah,</div>
-                <div style="position:relative;height:50px;display:flex;align-items:center;justify-content:center;">
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-6px;top:0;height:54px;mix-blend-mode:multiply;opacity:0.9;" alt="Stempel"/>
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:40px;mix-blend-mode:multiply;margin-left:12px;" alt="TTD"/>
+              <div style="text-align:center;">
+                <div style="width:74px;height:74px;background:#fff;padding:4px;border-radius:9px;border:1.5px solid #065f46;box-shadow:0 4px 10px rgba(2,44,34,0.16);">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=M&margin=2&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR NISN"/>
                 </div>
-                <div style="font-weight:900;text-decoration:underline;font-size:8px;">TUMIRAH, S.Pd.</div>
+                <div style="font-size:6.5px;font-weight:800;color:#064e3b;margin-top:2px;letter-spacing:0.07em;">${escHtml_(p.nisn)}</div>
+              </div>
+              <div style="text-align:center;width:122px;font-size:7.5px;color:#1e293b;position:relative;">
+                <div style="font-weight:700;color:#064e3b;">Kepala Madrasah,</div>
+                <div style="position:relative;height:48px;display:flex;align-items:center;justify-content:center;">
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-4px;top:-2px;height:52px;mix-blend-mode:multiply;opacity:0.9;" alt="Stempel"/>
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:38px;mix-blend-mode:multiply;margin-left:10px;" alt="TTD"/>
+                </div>
+                <div style="font-weight:900;text-decoration:underline;font-size:8px;color:#022c22;">TUMIRAH, S.Pd.</div>
               </div>
             </div>
+            <div class="kp-bottom-bar"></div>
           </div>`;
       }
     }
