@@ -276,9 +276,9 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= HERO SALDO ZAMRUD + EMAS ================= */
+    /* ================= HERO SALDO ZAMRUD + EMAS (EFEK 3D POP-OUT) ================= */
     .saldo-hero-card {
-      margin-top: 4px;
+      margin-top: 34px;
       padding: 15px 15px 14px;
       border-radius: 22px;
       background: linear-gradient(128deg, #022c22 0%, #065f46 56%, #047857 100%);
@@ -286,18 +286,34 @@
       box-shadow: 0 14px 28px -10px rgba(2, 44, 34, 0.44);
       color: #ffffff;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
-    .saldo-hero-card::before {
+    .saldo-card-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .saldo-card-glow::before {
       content: '';
       position: absolute;
-      right: -25px;
-      top: -25px;
-      width: 150px;
-      height: 150px;
+      right: -18px;
+      top: -24px;
+      width: 195px;
+      height: 195px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.25) 0%, transparent 72%);
-      pointer-events: none;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.30) 0%, rgba(16, 185, 129, 0.12) 46%, transparent 72%);
+    }
+    .saldo-top-wrap {
+      position: relative;
+      z-index: 2;
+      min-height: 82px;
+      padding-right: 122px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .saldo-chip {
       display: inline-flex;
@@ -306,40 +322,35 @@
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(253, 224, 71, 0.4);
+      border: 1px solid rgba(253, 224, 71, 0.42);
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.08em;
       color: #fde68a;
       text-transform: uppercase;
+      width: fit-content;
     }
     .saldo-num {
-      margin: 7px 0 4px;
-      font-size: 25px;
+      margin: 7px 0 2px;
+      font-size: clamp(20px, 6vw, 25px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #fde047;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
+      white-space: nowrap;
     }
 
-    /* === LAYER FOTO SLIDE 3D DI KARTU SALDO (SHEET FotoSlide) === */
+    /* === LAYER FOTO SLIDE 3D POP-OUT KELUAR BINGKAI ATAS (SHEET FotoSlide) === */
     .saldo-foto-stage {
       position: absolute;
-      right: -8px;
-      top: -6px;
-      width: 148px;
-      height: 158px;
-      z-index: 1;
+      right: -6px;
+      bottom: -11px;
+      width: 138px;
+      height: 150px;
+      z-index: 4;
       pointer-events: none;
-      overflow: hidden;
-    }
-    .saldo-foto-stage::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(6, 95, 70, 0.85) 0%, rgba(6, 95, 70, 0.1) 42%, rgba(2, 44, 34, 0) 100%);
-      pointer-events: none;
+      overflow: visible;
     }
     .saldo-foto-img {
       position: absolute;
@@ -350,10 +361,14 @@
       object-fit: contain;
       object-position: right bottom;
       opacity: 0;
-      transition: opacity 1.3s ease-in-out;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      transform: translateY(8px) scale(0.97);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(-4px 8px 12px rgba(2, 24, 18, 0.54));
     }
-    .saldo-foto-img.aktif { opacity: 0.92; }
+    .saldo-foto-img.aktif {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
     .saldo-front {
       position: relative;
       z-index: 3;
@@ -363,7 +378,7 @@
     /* === RUNNING TEXT OTOMATIS BERJALAN MULUS (INFINITE MARQUEE) === */
     .ticker-strip {
       position: relative;
-      z-index: 4;
+      z-index: 6;
       margin: 10px -15px 10px;
       padding: 8px 0;
       background: rgba(2, 24, 18, 0.56);
@@ -912,11 +927,14 @@
       <!-- ================= TAB 1: BERANDA KEUANGAN ================= -->
       <div id="view-home" class="tab-view active">
         <div class="saldo-hero-card no-print">
-          <div class="saldo-foto-stage" id="areaFotoSlideBend"></div>
+          <div class="saldo-card-glow" aria-hidden="true"></div>
 
-          <div class="saldo-front">
-            <span class="saldo-chip">TOTAL SALDO KAS MADRASAH</span>
-            <div class="saldo-num" id="txtTotalSaldo">Memuat...</div>
+          <div class="saldo-top-wrap">
+            <div class="saldo-front">
+              <span class="saldo-chip">TOTAL SALDO KAS MADRASAH</span>
+              <div class="saldo-num" id="txtTotalSaldo">Memuat...</div>
+            </div>
+            <div class="saldo-foto-stage" id="areaFotoSlideBend"></div>
           </div>
 
           <div class="ticker-strip">
