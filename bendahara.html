@@ -1762,20 +1762,24 @@
       if (!box) return;
       tutupSemuaSaranSiswa_();
 
-      const q = String(inpEl.value || '').toLowerCase().trim();
+      const qRaw = normNamaBend_(inpEl.value);
+      const qPolos = qRaw.replace(/'/g, '');
       const pool = ambilPoolSiswaBend_(mode);
-      const cocok = pool.filter(it =>
-        !q || it.nama.toLowerCase().includes(q) || (it.kelas && it.kelas.toLowerCase().includes(q))
-      ).slice(0, 30);
+      const cocok = pool.filter(it => {
+        if (!qRaw) return true;
+        const nmNorm = normNamaBend_(it.nama);
+        const nmPolos = nmNorm.replace(/'/g, '');
+        const klsLow = (it.kelas || '').toLowerCase();
+        return nmNorm.includes(qRaw) || (qPolos && nmPolos.includes(qPolos)) || klsLow.includes(qRaw);
+      }).slice(0, 30);
 
       if (!cocok.length) {
         box.innerHTML = '<div class="ac-empty">Nama tidak ditemukan di daftar siswa.</div>';
       } else {
         box.innerHTML = cocok.map(it => {
-          const nmSafe = esc_(it.nama).replace(/'/g, "\'");
           const klsTag = it.kelas
             ? `<span class="ac-kls ${it.alumni ? 'alumni' : ''}">${esc_(it.kelas)}</span>` : '';
-          return `<button type="button" class="ac-item" onmousedown="event.preventDefault()" onclick="pilihSaranSiswa_('${inpEl.id}','${mode}','${nmSafe}')">
+          return `<button type="button" class="ac-item" data-nama="${esc_(it.nama)}" onmousedown="event.preventDefault()" onclick="pilihSaranSiswa_('${inpEl.id}','${mode}',this.dataset.nama)">
             <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc_(it.nama)}</span>
             ${klsTag}
           </button>`;
@@ -1799,11 +1803,15 @@
       if (!e.target.closest('.ac-wrap')) tutupSemuaSaranSiswa_();
     });
 
+    function normNamaBend_(s) {
+      return String(s || '').trim().toLowerCase().replace(/[\u2018\u2019`´]/g, "'");
+    }
+
     function cariKunciNamaObj_(objMap, namaInput) {
       if (!objMap || !namaInput) return null;
       if (objMap[namaInput] !== undefined) return objMap[namaInput];
-      const low = String(namaInput).trim().toLowerCase();
-      const k = Object.keys(objMap).find(x => x.trim().toLowerCase() === low);
+      const low = normNamaBend_(namaInput);
+      const k = Object.keys(objMap).find(x => normNamaBend_(x) === low);
       return k ? objMap[k] : null;
     }
 
@@ -2088,7 +2096,7 @@
         const fmt = (val, tgt) => `<span style="color:${val >= tgt && tgt > 0 ? '#047857' : (val > 0 ? '#b45309' : '#94a3b8')};">${val.toLocaleString('id-ID')}</span>`;
         const aksi = !bolehTulis ? '-' : (kurang <= 0
           ? '<span class="tag tag-ok">Lunas</span>'
-          : `<button type="button" class="btn-mini" onclick="bukaCicilPPDB_('${esc_(s.nama).replace(/'/g,"\\'")}','${isP ? 'P' : 'L'}','${esc_(s.tahunAjaran)}')">Cicil</button>`);
+          : `<button type="button" class="btn-mini" data-nama="${esc_(s.nama)}" data-ta="${esc_(s.tahunAjaran)}" onclick="bukaCicilPPDB_(this.dataset.nama,'${isP ? 'P' : 'L'}',this.dataset.ta)">Cicil</button>`);
         return `<tr>
           <td style="font-weight:800;">${esc_(s.nama)}</td>
           <td>${isP ? 'P' : 'L'}</td>
@@ -2167,7 +2175,7 @@
         const kurang = 550000 - tot;
         const aksi = !bolehTulis ? '-' : (kurang <= 0
           ? '<span class="tag tag-ok">Lunas</span>'
-          : `<button type="button" class="btn-mini" onclick="bukaCicilUjian_('${esc_(s.nama).replace(/'/g,"\\'")}')">Cicil</button>`);
+          : `<button type="button" class="btn-mini" data-nama="${esc_(s.nama)}" onclick="bukaCicilUjian_(this.dataset.nama)">Cicil</button>`);
         return `<tr>
           <td style="font-weight:800;">${esc_(s.nama)}</td>
           <td style="color:${s.ujian >= 350000 ? '#047857' : '#b45309'};">${s.ujian.toLocaleString('id-ID')}</td>
@@ -2337,12 +2345,12 @@
     }
 
     function cekStatusPPDB_() {
-      const nama = document.getElementById('ppdb-nama').value.trim().toLowerCase();
+      const nama = normNamaBend_(document.getElementById('ppdb-nama').value);
       const taIn = document.getElementById('inputTA').value;
       const set = (dataPPDB.settings && dataPPDB.settings[taIn]) || { pemb: 0, melayu: 0, olah: 0, jilbab: 0 };
       sisaPPDB = { pemb: set.pemb, melayu: set.melayu, olah: set.olah, jilbab: set.jilbab };
 
-      const found = (dataPPDB.data || []).find(x => x.nama.trim().toLowerCase() === nama && x.tahunAjaran === taIn);
+      const found = (dataPPDB.data || []).find(x => normNamaBend_(x.nama) === nama && x.tahunAjaran === taIn);
       if (found) {
         sisaPPDB.pemb   -= found.pembangunan;
         sisaPPDB.melayu -= found.melayu;
@@ -2370,9 +2378,9 @@
     }
 
     function cekStatusUjian_() {
-      const nama = document.getElementById('ujian-nama').value.trim().toLowerCase();
+      const nama = normNamaBend_(document.getElementById('ujian-nama').value);
       sisaUjian = { ujian: 350000, perpisahan: 200000 };
-      const found = (dataLainnya.ujian || []).find(x => x.nama.trim().toLowerCase() === nama);
+      const found = (dataLainnya.ujian || []).find(x => normNamaBend_(x.nama) === nama);
       if (found) { sisaUjian.ujian -= found.ujian; sisaUjian.perpisahan -= found.perpisahan; }
       setLabelSisa_('ujian-bayar', 'lbl-ujian-bayar', 'Uang Ujian', sisaUjian.ujian);
       setLabelSisa_('perpisahan-bayar', 'lbl-perpisahan-bayar', 'Perpisahan', sisaUjian.perpisahan);
