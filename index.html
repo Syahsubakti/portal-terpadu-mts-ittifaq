@@ -1302,10 +1302,21 @@
     }
     .kp-photo-img {
       position: relative; z-index: 2;
-      width: 174px; height: 198px; object-fit: cover; object-position: top center;
+      width: 174px; height: auto; object-fit: cover; object-position: top center;
       filter: drop-shadow(0 8px 14px rgba(2, 44, 34, 0.28));
       -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+    }
+    .kp-iframe-wrap {
+      width: 70mm; height: 108mm; max-width: 100%;
+      border-radius: 16px; overflow: hidden;
+      background: #f0fdf4;
+      box-shadow: 0 20px 38px -12px rgba(2, 44, 34, 0.36);
+      position: relative;
+    }
+    .kp-iframe-live {
+      width: 70mm; height: 108mm; border: none; display: block;
+      background: transparent;
     }
     .kp-name-capsule {
       position: relative; z-index: 4; margin: -8px 14px 14px;
@@ -3118,13 +3129,19 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 7: KARTU PELAJAR DIGITAL PER SISWA ================= -->
+  <!-- ================= MODAL 7: KARTU PELAJAR DIGITAL PER SISWA (LIVE DARI GAS) ================= -->
   <div id="modalKartuPelajar" class="sheet-backdrop" onclick="if(event.target===this) tutupModal('modalKartuPelajar')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-title-bar">
-        <h3 style="margin:0;">Kartu Pelajar Digital</h3>
-        <button type="button" class="btn-close-x" onclick="tutupModal('modalKartuPelajar')">&times;</button>
+        <div>
+          <h3 style="margin:0;">Kartu Pelajar Digital</h3>
+          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;" id="subJudulKP">Sinkron langsung dari template madrasah</div>
+        </div>
+        <div class="head-right-group">
+          <button type="button" class="btn-refresh-mini" id="btnRefreshKP" onclick="muatKartuPelajarDariGas_(true)">&#8635; Segarkan</button>
+          <button type="button" class="btn-close-x" onclick="tutupModal('modalKartuPelajar')">&times;</button>
+        </div>
       </div>
       <div class="sem-tabs" style="grid-template-columns:1fr 1fr;" id="tabSisiKP">
         <button type="button" class="sem-tab-btn active" onclick="pilihSisiKP_('depan', this)">Tampak Depan</button>
@@ -4908,22 +4925,165 @@ ${tagar}`;
       document.getElementById('modalInfoRingkas').classList.add('open');
     }
 
+    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v1_';
+    let htmlKartuGasAktif = '';
+    let nisnKartuGasAktif = '';
+
     function bukaModalKartuPelajar() {
       sisiKPAktif = 'depan';
       const tabs = document.querySelectorAll('#tabSisiKP .sem-tab-btn');
       tabs.forEach((b, i) => b.classList.toggle('active', i === 0));
-      renderKartuPelajarUI_();
       document.getElementById('modalKartuPelajar').classList.add('open');
+      muatKartuPelajarDariGas_(false);
     }
 
     function pilihSisiKP_(sisi, btnEl) {
       sisiKPAktif = sisi;
       document.querySelectorAll('#tabSisiKP .sem-tab-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      renderKartuPelajarUI_();
+
+      // Jika kartu live dari GAS sudah terpasang di iframe, balik sisi secara instan tanpa reload
+      const frame = document.getElementById('iframeKartuPelajarLive');
+      if (frame && htmlKartuGasAktif) {
+        try {
+          if (frame.contentDocument && frame.contentDocument.body) {
+            frame.contentDocument.body.className = (sisi === 'depan') ? 'kp-mode-depan' : 'kp-mode-belakang';
+            return;
+          }
+        } catch (e) {}
+        pasangHtmlKartuGasKeIframe_(htmlKartuGasAktif, sisi);
+        return;
+      }
+      renderKartuPelajarLokal_();
     }
 
-    function renderKartuPelajarUI_() {
+    function bangunSrcdocKartuGas_(htmlRaw, sisi) {
+      const modeCls = (sisi === 'belakang') ? 'kp-mode-belakang' : 'kp-mode-depan';
+      const styleOverride = `<style>
+        html, body {
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 70mm !important;
+          height: 108mm !important;
+          background: transparent !important;
+          overflow: hidden !important;
+        }
+        .no-print, .toolbar { display: none !important; }
+        #areaCetak, .pasang-kartu {
+          margin: 0 !important;
+          padding: 0 !important;
+          gap: 0 !important;
+          max-width: none !important;
+          width: 70mm !important;
+          height: 108mm !important;
+          display: block !important;
+        }
+        .kartu-eg, .kartu-portrait {
+          box-shadow: none !important;
+          margin: 0 !important;
+          width: 70mm !important;
+          height: 108mm !important;
+        }
+        body.kp-mode-depan .pasang-kartu > .kartu-eg:nth-child(2),
+        body.kp-mode-depan #areaCetak > .kartu-eg:nth-of-type(2),
+        body.kp-mode-depan #areaCetak > .kartu-portrait:nth-of-type(2) { display: none !important; }
+        body.kp-mode-belakang .pasang-kartu > .kartu-eg:nth-child(1),
+        body.kp-mode-belakang #areaCetak > .kartu-eg:nth-of-type(1),
+        body.kp-mode-belakang #areaCetak > .kartu-portrait:nth-of-type(1) { display: none !important; }
+      </style>`;
+
+      let out = String(htmlRaw || '');
+      if (/<\/head>/i.test(out)) {
+        out = out.replace(/<\/head>/i, styleOverride + '\n</head>');
+      } else {
+        out = styleOverride + out;
+      }
+      if (/<body\b([^>]*)>/i.test(out)) {
+        out = out.replace(/<body\b([^>]*)>/i, function(m, attrs) {
+          if (/class\s*=\s*"/i.test(attrs)) {
+            return '<body' + attrs.replace(/class\s*=\s*"/i, 'class="' + modeCls + ' ') + '>';
+          }
+          return '<body' + attrs + ' class="' + modeCls + '">';
+        });
+      }
+      return out;
+    }
+
+    function pasangHtmlKartuGasKeIframe_(htmlRaw, sisi) {
+      const box = document.getElementById('wadahKartuPelajar');
+      if (!box) return;
+      box.innerHTML = `<div class="kp-iframe-wrap"><iframe id="iframeKartuPelajarLive" class="kp-iframe-live" scrolling="no" title="Kartu Pelajar"></iframe></div>`;
+      const frame = document.getElementById('iframeKartuPelajarLive');
+      if (frame) {
+        frame.srcdoc = bangunSrcdocKartuGas_(htmlRaw, sisi);
+      }
+    }
+
+    async function muatKartuPelajarDariGas_(paksaSegarkan) {
+      const box = document.getElementById('wadahKartuPelajar');
+      const btn = document.getElementById('btnRefreshKP');
+      const sub = document.getElementById('subJudulKP');
+      const p = muatProfilTersimpan_();
+
+      if (!p) {
+        htmlKartuGasAktif = '';
+        nisnKartuGasAktif = '';
+        if (sub) sub.textContent = 'Tautkan akun siswa terlebih dahulu';
+        if (box) box.innerHTML = '<div class="empty-state-box" style="width:100%;">Tautkan akun siswa terlebih dahulu untuk menampilkan Kartu Pelajar Digital.</div>';
+        return;
+      }
+
+      const cacheKey = STORAGE_PREFIX_KP_GAS + p.nisn;
+      let htmlLama = (nisnKartuGasAktif === p.nisn) ? htmlKartuGasAktif : '';
+      if (!htmlLama && !paksaSegarkan) {
+        try { htmlLama = localStorage.getItem(cacheKey) || ''; } catch (e) {}
+      }
+
+      if (htmlLama) {
+        htmlKartuGasAktif = htmlLama;
+        nisnKartuGasAktif = p.nisn;
+        pasangHtmlKartuGasKeIframe_(htmlLama, sisiKPAktif);
+        if (sub) sub.textContent = 'Sinkron otomatis dari kartu-pelajar.html';
+      } else {
+        renderKartuPelajarLokal_();
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Memuat...'; }
+      try {
+        const base = pastikanUrlApi_();
+        const url = base + '?api=portal_kartu_pelajar&nisn=' + encodeURIComponent(p.nisn)
+          + '&pass=' + encodeURIComponent(p.passSync || '')
+          + (paksaSegarkan ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('Status server ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data || !hasil.data.html) {
+          throw new Error((hasil && hasil.message) || 'Template GAS belum aktif.');
+        }
+
+        const htmlBaru = hasil.data.html;
+        const berubah = (htmlBaru !== htmlKartuGasAktif) || (nisnKartuGasAktif !== p.nisn);
+        htmlKartuGasAktif = htmlBaru;
+        nisnKartuGasAktif = p.nisn;
+        try { localStorage.setItem(cacheKey, htmlBaru); } catch (e) {}
+
+        if (berubah || paksaSegarkan) {
+          pasangHtmlKartuGasKeIframe_(htmlBaru, sisiKPAktif);
+        }
+        if (sub) sub.textContent = 'Tersinkron live dari GAS (' + (hasil.data.templateName || 'kartu-pelajar') + '.html)';
+        if (paksaSegarkan) showToast('Desain Kartu Pelajar disegarkan dari server GAS.');
+      } catch (err) {
+        if (!htmlKartuGasAktif) {
+          renderKartuPelajarLokal_();
+          if (sub) sub.textContent = 'Mode lokal (Deploy Portal_API terbaru untuk sinkron GAS)';
+        }
+        if (paksaSegarkan) showToast(err.message || 'Gagal mengambil desain dari GAS.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#8635; Segarkan'; }
+      }
+    }
+
+    function renderKartuPelajarLokal_() {
       const box = document.getElementById('wadahKartuPelajar');
       const p = muatProfilTersimpan_();
       if (!p) {
@@ -4974,35 +5134,33 @@ ${tagar}`;
                 <table class="kp-back-table">
                   <tr><td style="width:45px;color:#065f46;font-weight:800;">Nama</td><td style="width:8px;color:#d97706;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
                   <tr><td style="color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td>${escHtml_(p.nisn)}</td></tr>
-                  <tr><td style="color:#065f46;font-weight:800;">Kelas</td><td style="color:#d97706;">:</td><td><span style="background:#dcfce7;color:#064e3b;padding:1px 6px;border-radius:4px;border:1px solid #6ee7b7;font-weight:800;">${escHtml_(p.kelas)}</span></td></tr>
-                  ${(p.noMeja && p.noMeja !== '-') || (p.noKursi && p.noKursi !== '-') ? `<tr><td style="color:#065f46;font-weight:800;">Aset</td><td style="color:#d97706;">:</td><td>Meja <b>${escHtml_(p.noMeja || '-')}</b> • Kursi <b>${escHtml_(p.noKursi || '-')}</b></td></tr>` : ''}
                   <tr><td style="color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
                   <tr><td style="color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
                 </table>
               </div>
               <div style="border-top:1.5px dashed rgba(6,95,70,0.35);margin:8px 0 6px;"></div>
               <div style="font-size:8px;font-weight:900;color:#064e3b;text-transform:uppercase;margin-bottom:3px;">Ketentuan Peserta Didik:</div>
-              <ol style="margin:0;padding-left:14px;font-size:7px;font-weight:700;line-height:1.42;color:#1e293b;">
+              <ol style="margin:0;padding-left:14px;font-size:8.5px;font-weight:700;line-height:1.38;color:#1e293b;">
                 <li>Bertaqwa kepada Allah SWT dan berakhlak mulia.</li>
                 <li>Hormat dan patuh kepada orang tua serta pendidik.</li>
-                <li>Sanggup mematuhi tata tertib MTs Ittifaq Pinggir.</li>
-                <li>Berlaku untuk identitas &amp; absensi selama aktif.</li>
+                <li>Sanggup mematuhi seluruh tata tertib MTs Ittifaq Pinggir.</li>
+                <li>Kartu ini digunakan untuk identitas &amp; absensi selama aktif.</li>
               </ol>
             </div>
             <div class="kp-back-foot">
               <div style="text-align:center;">
-                <div style="width:74px;height:74px;background:#fff;padding:4px;border-radius:9px;border:1.5px solid #065f46;box-shadow:0 4px 10px rgba(2,44,34,0.16);">
+                <div style="width:78px;height:78px;background:#fff;padding:4px;border-radius:9px;border:1.5px solid #065f46;box-shadow:0 4px 10px rgba(2,44,34,0.16);">
                   <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=M&margin=2&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR NISN"/>
                 </div>
                 <div style="font-size:6.5px;font-weight:800;color:#064e3b;margin-top:2px;letter-spacing:0.07em;">${escHtml_(p.nisn)}</div>
               </div>
-              <div style="text-align:center;width:122px;font-size:7.5px;color:#1e293b;position:relative;">
+              <div style="text-align:center;width:124px;font-size:7.5px;color:#1e293b;position:relative;">
                 <div style="font-weight:700;color:#064e3b;">Kepala Madrasah,</div>
-                <div style="position:relative;height:48px;display:flex;align-items:center;justify-content:center;">
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-4px;top:-2px;height:52px;mix-blend-mode:multiply;opacity:0.9;" alt="Stempel"/>
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:38px;mix-blend-mode:multiply;margin-left:10px;" alt="TTD"/>
+                <div style="position:relative;height:52px;display:flex;align-items:center;justify-content:center;">
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-26px;top:-22px;height:96px;mix-blend-mode:multiply;opacity:0.9;z-index:1;" alt="Stempel"/>
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:77px;mix-blend-mode:multiply;margin-left:11px;z-index:2;" alt="TTD"/>
                 </div>
-                <div style="font-weight:900;text-decoration:underline;font-size:8px;color:#022c22;">TUMIRAH, S.Pd.</div>
+                <div style="font-weight:900;text-decoration:underline;font-size:8.5px;color:#022c22;position:relative;z-index:3;">TUMIRAH, S.Pd.</div>
               </div>
             </div>
             <div class="kp-bottom-bar"></div>
@@ -5406,6 +5564,8 @@ ${tagar}`;
         };
 
         dataJadwalAktif = null;
+        htmlKartuGasAktif = '';
+        nisnKartuGasAktif = '';
         localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(profilBaru));
         terapkanProfilUI_();
 
@@ -5521,6 +5681,8 @@ ${tagar}`;
         try { window.AndroidApp.hapusLanggananNotifikasi(); } catch (e) {}
       }
       dataJadwalAktif = null;
+      htmlKartuGasAktif = '';
+      nisnKartuGasAktif = '';
       localStorage.removeItem(STORAGE_KEY_PROFIL);
       terapkanProfilUI_();
       bukaModalTautkanAkun();
