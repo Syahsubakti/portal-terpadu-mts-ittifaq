@@ -1383,6 +1383,439 @@
       gap: 8px;
     }
 
+
+    /* === REKAP MATRIKS ABSENSI BULANAN (MODERN EMERALD + GOLD, SIAP CETAK) === */
+    .sub-tabs.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .mtx-toolbar-card {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 65%, #047857 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 12px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px -10px rgba(2, 44, 34, 0.42);
+    }
+    .mtx-toolbar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mtx-toolbar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.2;
+    }
+    .mtx-toolbar-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #d1fae5;
+      margin-top: 2px;
+    }
+    .mtx-scope-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fef08a;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mtx-filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mtx-ctrl-input {
+      width: 100%;
+      padding: 8.5px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+    .mtx-ctrl-input option { color: #0f172a; background: #ffffff; }
+    .mtx-ctrl-input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+    .mtx-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 7px;
+    }
+    .btn-mtx-pdf {
+      border: none;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.55);
+    }
+    .btn-mtx-xls {
+      border: 1px solid rgba(167, 243, 208, 0.55);
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ecfdf5;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-mtx-ref {
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      width: 38px;
+      border-radius: 12px;
+      background: rgba(2, 44, 34, 0.55);
+      color: #fde047;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-mtx-pdf:active, .btn-mtx-xls:active, .btn-mtx-ref:active { transform: scale(0.95); }
+    .btn-mtx-pdf:disabled, .btn-mtx-xls:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .mtx-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .mtx-kpi-box {
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .mtx-kpi-box.k-pct   { background: #ecfdf5; border-color: #a7f3d0; }
+    .mtx-kpi-box.k-hadir { background: #f0fdf4; border-color: #bbf7d0; }
+    .mtx-kpi-box.k-izn   { background: #eff6ff; border-color: #bfdbfe; }
+    .mtx-kpi-box.k-alp   { background: #fef2f2; border-color: #fecaca; }
+    .mtx-kpi-val { font-size: 14.5px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .mtx-kpi-lbl { font-size: 9.5px; font-weight: 700; color: #64748b; margin-top: 2px; }
+
+    .mtx-class-block {
+      border-radius: 18px;
+      border: 1px solid #d1fae5;
+      background: #ffffff;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px -12px rgba(2, 44, 34, 0.22);
+    }
+    .mtx-class-block:last-child { margin-bottom: 0; }
+    .mtx-class-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      background: linear-gradient(125deg, #ecfdf5 0%, #f0fdf4 65%, #fffbeb 100%);
+      border-bottom: 1.5px solid #a7f3d0;
+    }
+    .mtx-class-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #064e3b;
+    }
+    .mtx-class-walas {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 1px;
+    }
+    .mtx-class-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #065f46;
+      color: #fde047;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mtx-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    .mtx-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mtx-table th, .mtx-table td {
+      border-bottom: 1px solid #eef2f6;
+      border-right: 1px solid #f1f5f9;
+      padding: 5.5px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .mtx-table thead th {
+      background: #065f46;
+      color: #ecfdf5;
+      font-weight: 800;
+      font-size: 9.5px;
+      border-bottom: 2px solid #fbbf24;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .mtx-table thead th.th-sun {
+      background: #991b1b;
+      color: #fecaca;
+    }
+    .mtx-table thead th.th-sum {
+      background: #022c22;
+      color: #fde047;
+      min-width: 26px;
+    }
+    .mtx-table th.col-no, .mtx-table td.col-no {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      width: 28px;
+      min-width: 28px;
+      background: #ffffff;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .mtx-table thead th.col-no {
+      background: #022c22;
+      color: #fde047;
+      z-index: 5;
+    }
+    .mtx-table th.col-nama, .mtx-table td.col-nama {
+      position: sticky;
+      left: 28px;
+      z-index: 3;
+      min-width: 126px;
+      max-width: 145px;
+      text-align: left;
+      padding: 5.5px 7px;
+      background: #ffffff;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 4px 0 8px -4px rgba(2, 44, 34, 0.16);
+    }
+    .mtx-table thead th.col-nama {
+      background: #022c22;
+      color: #ffffff;
+      z-index: 5;
+    }
+    .mtx-table tbody tr:nth-child(even) td { background: #fbfdfc; }
+    .mtx-table tbody tr:nth-child(even) td.col-no,
+    .mtx-table tbody tr:nth-child(even) td.col-nama { background: #f8fafc; }
+    .mtx-table td.td-sun { background: #fff1f2 !important; color: #fda4af; }
+    .mtx-table td.td-day { min-width: 24px; padding: 4px 2px; }
+    .mtx-table td.td-sum { font-weight: 800; background: #f8fafc; color: #0f172a; min-width: 26px; }
+    .mtx-table td.td-pct { font-weight: 800; background: #ecfdf5; color: #065f46; min-width: 38px; }
+
+    .mtx-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .mc-H { background: #dcfce7; color: #065f46; }
+    .mc-T { background: #fef3c7; color: #b45309; }
+    .mc-I { background: #e0f2fe; color: #0369a1; }
+    .mc-S { background: #ffe4e6; color: #be123c; }
+    .mc-A { background: #fee2e2; color: #dc2626; }
+    .mc-empty { color: #cbd5e1; font-size: 10px; }
+
+    .mtx-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 11px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .mtx-leg-it { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* ================= AREA CETAK PDF LANDSCAPE RESMI ================= */
+    #printAreaMatriks { display: none; }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm 8mm 8mm 8mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .app-shell, .bottom-nav, .sheet-backdrop, .confirm-backdrop,
+      .fs-scanner-overlay, .bg-sync-float, .toast-bar {
+        display: none !important;
+      }
+      #printAreaMatriks {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif !important;
+      }
+      .pr-sheet {
+        page-break-after: always;
+        break-after: page;
+        width: 100%;
+      }
+      .pr-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .pr-kop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 6px;
+        border-bottom: 3px double #065f46;
+        margin-bottom: 8px;
+      }
+      .pr-kop img { width: 46px; height: 46px; object-fit: contain; }
+      .pr-kop-center { flex: 1; text-align: center; }
+      .pr-kop-kemenag { font-size: 9pt; font-weight: 700; color: #064e3b; letter-spacing: 0.08em; text-transform: uppercase; }
+      .pr-kop-school  { font-size: 13pt; font-weight: 800; color: #022c22; margin: 1px 0; }
+      .pr-kop-addr    { font-size: 7.5pt; color: #475569; font-weight: 600; }
+
+      .pr-doc-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+      .pr-doc-title { font-size: 10pt; font-weight: 800; color: #022c22; text-transform: uppercase; }
+      .pr-doc-meta  { font-size: 8.5pt; font-weight: 700; color: #065f46; }
+
+      .pr-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.3pt;
+        font-variant-numeric: tabular-nums;
+      }
+      .pr-table th, .pr-table td {
+        border: 0.6pt solid #94a3b8;
+        padding: 2.5px 2px;
+        text-align: center;
+      }
+      .pr-table thead th {
+        background: #065f46 !important;
+        color: #ffffff !important;
+        font-weight: 800;
+      }
+      .pr-table thead th.pr-th-sun { background: #991b1b !important; color: #fee2e2 !important; }
+      .pr-table thead th.pr-th-sum { background: #022c22 !important; color: #fde047 !important; }
+      .pr-table td.pr-nm { text-align: left; padding-left: 5px; white-space: nowrap; font-weight: 700; }
+      .pr-table td.pr-sun { background: #ffe4e6 !important; color: #e11d48 !important; }
+      .pr-table td.pr-c-H { background: #dcfce7 !important; color: #065f46 !important; font-weight: 800; }
+      .pr-table td.pr-c-T { background: #fef3c7 !important; color: #b45309 !important; font-weight: 800; }
+      .pr-table td.pr-c-I { background: #e0f2fe !important; color: #0369a1 !important; font-weight: 800; }
+      .pr-table td.pr-c-S { background: #ffe4e6 !important; color: #be123c !important; font-weight: 800; }
+      .pr-table td.pr-c-A { background: #fee2e2 !important; color: #dc2626 !important; font-weight: 800; }
+      .pr-table td.pr-sum { font-weight: 800; background: #f8fafc !important; }
+      .pr-table td.pr-pct { font-weight: 800; background: #ecfdf5 !important; color: #065f46 !important; }
+
+      .pr-legend {
+        margin-top: 5px;
+        font-size: 7.2pt;
+        font-weight: 700;
+        color: #334155;
+      }
+      .pr-sign-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 12px;
+        padding: 0 14mm;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .pr-sign-col {
+        width: 58mm;
+        text-align: center;
+        font-size: 8.2pt;
+        color: #0f172a;
+      }
+      .pr-sign-stage {
+        position: relative;
+        height: 18mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pr-sign-stempel {
+        position: absolute;
+        left: 2mm;
+        top: -3mm;
+        height: 22mm;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        opacity: 0.9;
+      }
+      .pr-sign-ttd {
+        position: relative;
+        height: 17mm;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        margin-left: 6mm;
+      }
+      .pr-sign-name {
+        font-weight: 800;
+        text-decoration: underline;
+        color: #022c22;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1548,6 +1981,7 @@
           <div class="sub-tabs" id="subTabAbsenWrap">
             <button type="button" class="sub-tab-btn active" id="btnSubSudahAbsen" onclick="pilihSubAbsensi_('sudah', this)">Sudah Absen (0)</button>
             <button type="button" class="sub-tab-btn" id="btnSubBelumAbsen" onclick="pilihSubAbsensi_('belum', this)">Belum Absen (0)</button>
+            <button type="button" class="sub-tab-btn" id="btnSubMatriksAbsen" style="display:none;" onclick="pilihSubAbsensi_('matriks', this)">Matriks Bulanan</button>
           </div>
 
           <div id="panelSudahAbsen">
@@ -1564,6 +1998,48 @@
               <button type="button" id="btnMassAlpha" class="btn-mass-alpha" onclick="konfirmasiMassalAlpha_()">Tandai Semua Alpha</button>
             </div>
             <div id="listBelumAbsen"></div>
+          </div>
+
+          <div id="panelMatriksBulanan" style="display:none;">
+            <div class="mtx-toolbar-card">
+              <div class="mtx-toolbar-head">
+                <div>
+                  <div class="mtx-toolbar-title">Rekap Matriks Absensi Bulanan</div>
+                  <div class="mtx-toolbar-sub" id="subJudulMatriks">Format Siap Cetak PDF Landscape &amp; Excel</div>
+                </div>
+                <span class="mtx-scope-pill" id="pillScopeMatriks">-</span>
+              </div>
+              <div class="mtx-filter-grid">
+                <input type="month" id="inpBulanMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksBulanan_(false)" />
+                <select id="selKelasMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksBulanan_(false)">
+                  <option value="SEMUA">Memuat kelas...</option>
+                </select>
+              </div>
+              <div class="mtx-btn-row">
+                <button type="button" id="btnCetakPdfMatriks" class="btn-mtx-pdf" disabled onclick="cetakPdfMatriksBulanan_()">🖨️ Cetak PDF</button>
+                <button type="button" id="btnUnduhXlsMatriks" class="btn-mtx-xls" disabled onclick="eksporExcelMatriksBulanan_()">📊 Excel (.xls)</button>
+                <button type="button" id="btnRefreshMatriks" class="btn-mtx-ref" onclick="muatRekapMatriksBulanan_(true)" title="Segarkan Data">&#8635;</button>
+              </div>
+            </div>
+
+            <div class="mtx-kpi-grid" id="kpiMatriksWrap" style="display:none;">
+              <div class="mtx-kpi-box k-pct"><div class="mtx-kpi-val" style="color:#065f46;" id="kpiMtxPct">0%</div><div class="mtx-kpi-lbl">Kehadiran</div></div>
+              <div class="mtx-kpi-box k-hadir"><div class="mtx-kpi-val" style="color:#047857;" id="kpiMtxHT">0</div><div class="mtx-kpi-lbl">Hadir/Telat</div></div>
+              <div class="mtx-kpi-box k-izn"><div class="mtx-kpi-val" style="color:#0369a1;" id="kpiMtxIS">0</div><div class="mtx-kpi-lbl">Izin/Sakit</div></div>
+              <div class="mtx-kpi-box k-alp"><div class="mtx-kpi-val" style="color:#dc2626;" id="kpiMtxA">0</div><div class="mtx-kpi-lbl">Alpha</div></div>
+            </div>
+
+            <div id="wadahMatriksBulanan">
+              <div class="empty-box">Pilih bulan untuk memuat Rekap Matriks Absensi Bulanan.</div>
+            </div>
+
+            <div class="mtx-legend-bar">
+              <span class="mtx-leg-it"><span class="mtx-code mc-H">H</span> Hadir</span>
+              <span class="mtx-leg-it"><span class="mtx-code mc-T">T</span> Terlambat</span>
+              <span class="mtx-leg-it"><span class="mtx-code mc-I">I</span> Izin</span>
+              <span class="mtx-leg-it"><span class="mtx-code mc-S">S</span> Sakit</span>
+              <span class="mtx-leg-it"><span class="mtx-code mc-A">A</span> Alpha</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1587,15 +2063,6 @@
             <span class="tag tag-info">Mode Pantau</span>
           </div>
           <div id="listKeuanganKamad"></div>
-        </div>
-
-        <div class="section-card" id="cardKelolaPerangkat" style="display:none;">
-          <div class="section-head">
-            <h3>Kunci Perangkat Siswa (1 HP)</h3>
-            <span class="tag tag-ok" id="badgeJmlPerangkat">0 aktif</span>
-          </div>
-          <input type="text" id="inpCariPerangkat" class="radar-input" style="margin-bottom:10px;" placeholder="Cari nama, kelas, atau NISN siswa..." oninput="renderDaftarPerangkatGuru_()" />
-          <div id="listPerangkatSiswa"></div>
         </div>
 
         <div class="section-card">
@@ -1676,6 +2143,35 @@
         </div>
         <button type="submit" id="btnSubmitPoin" class="btn-primary">Simpan ke Database Poin</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: KELOLA KUNCI PERANGKAT SISWA (BERDIRI SENDIRI SEPERTI INPUT POIN) -->
+  <div id="modalPerangkat" class="sheet-backdrop" onclick="if(event.target===this) tutupModal_('modalPerangkat')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title-bar">
+        <div>
+          <h3 style="margin:0;">Kunci Perangkat Siswa (1 HP)</h3>
+          <div style="font-size:11px;font-weight:600;color:#64748b;margin-top:2px;" id="subJudulPerangkat">Kontrol tautan perangkat &amp; reset password portal</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn-mini" onclick="muatDataHomeGuru_(true)">&#8635;</button>
+          <button type="button" class="btn-x" onclick="tutupModal_('modalPerangkat')">&times;</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:9px 12px;border-radius:14px;background:linear-gradient(125deg,#ecfdf5 0%,#fffbeb 100%);border:1px solid #a7f3d0;">
+        <span style="font-size:11.5px;font-weight:800;color:#065f46;">Status Perangkat Tertaut</span>
+        <span class="tag tag-ok" id="badgeJmlPerangkat">0 tertaut</span>
+      </div>
+
+      <div class="radar-filter-row" id="filterPerangkatRow">
+        <select id="selKelasPerangkat" class="radar-input" onchange="renderDaftarPerangkatGuru_()"></select>
+        <input type="text" id="inpCariPerangkat" class="radar-input" placeholder="Cari nama / NISN..." oninput="renderDaftarPerangkatGuru_()" />
+      </div>
+
+      <div id="listPerangkatSiswa"></div>
     </div>
   </div>
 
@@ -1883,6 +2379,7 @@
     </div>
   </div>
 
+  <div id="printAreaMatriks"></div>
   <div id="toastBar" class="toast-bar"></div>
 
   <script>
@@ -2070,9 +2567,12 @@
 
       renderMenuUtamaSesuaiPeran_(role);
 
-      const bolehKelolaDev = (role === 'OP' || role === 'KAMAD' || Boolean(sesiGuru.waliKelas));
-      const cardDev = document.getElementById('cardKelolaPerangkat');
-      if (cardDev) cardDev.style.display = bolehKelolaDev ? 'block' : 'none';
+      const bolehMatriks = (role === 'OP' || role === 'KAMAD' || Boolean(sesiGuru.waliKelas));
+      const subWrap = document.getElementById('subTabAbsenWrap');
+      const btnMtx  = document.getElementById('btnSubMatriksAbsen');
+      if (btnMtx) btnMtx.style.display = bolehMatriks ? 'block' : 'none';
+      if (subWrap) subWrap.classList.toggle('cols-3', bolehMatriks);
+      siapkanKontrolMatriksBulanan_();
       perbaruiTombolWebPushGuru_();
 
       if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.daftarNotifikasiGuru === 'function') {
@@ -2089,19 +2589,22 @@
         info: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2V8zm-6 13a2 2 0 002-2h-4a2 2 0 002 2z"/></svg>',
         uang: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14.9V18h-2v-1.1c-1.5-.3-2.5-1.2-2.6-2.4h1.8c.1.6.7 1 1.7 1 1.1 0 1.7-.4 1.7-1s-.5-1-2-1.3c-2-.4-3.2-1.1-3.2-2.6 0-1.3 1-2.2 2.6-2.5V6h2v1.1c1.3.3 2.2 1.1 2.4 2.3h-1.8c-.2-.5-.6-.9-1.5-.9-.9 0-1.5.4-1.5.9s.5.9 2 1.2c2.1.4 3.3 1.2 3.3 2.7 0 1.4-1 2.3-2.9 2.6z"/></svg>',
         rapor:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"/></svg>',
+        matriks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 9h18M9 9v12M15 9v12M3 15h18"/></svg>',
         kunci:'<svg viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>'
       };
 
+      const punyaWalas = Boolean(sesiGuru && sesiGuru.waliKelas);
       let menu = [];
       if (role === 'KAMAD') {
         menu = [
-          { lbl: 'Pantau<br/>Soal',     cls: 'sq-blue',   svg: ikon.soal,    fn: "bukaRuangSoalTerpadu_()" },
-          { lbl: 'Pantau<br/>Absensi',  cls: 'sq-green',  svg: ikon.koreksi, fn: "pindahTabGuru_('absensi')" },
-          { lbl: 'Pantau<br/>Izin',     cls: 'sq-orange', svg: ikon.izin,    fn: "pindahTabGuru_('izin')" },
-          { lbl: 'Pantau<br/>Keuangan', cls: 'sq-purple', svg: ikon.uang,    fn: "window.location.href='bendahara.html'" },
-          { lbl: 'Pantau<br/>Poin',     cls: 'sq-amber',  svg: ikon.poin,    fn: "pindahTabGuru_('pantau')" },
-          { lbl: 'Siaran<br/>Info',     cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
-          { lbl: 'Hasil<br/>Ujian',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
+          { lbl: 'Pantau<br/>Soal',       cls: 'sq-blue',   svg: ikon.soal,    fn: "bukaRuangSoalTerpadu_()" },
+          { lbl: 'Matriks<br/>Absensi',   cls: 'sq-green',  svg: ikon.matriks, fn: "bukaRekapMatriksBulanan_()" },
+          { lbl: 'Pantau<br/>Izin',       cls: 'sq-orange', svg: ikon.izin,    fn: "pindahTabGuru_('izin')" },
+          { lbl: 'Pantau<br/>Keuangan',   cls: 'sq-purple', svg: ikon.uang,    fn: "window.location.href='bendahara.html'" },
+          { lbl: 'Pantau<br/>Poin',       cls: 'sq-amber',  svg: ikon.poin,    fn: "pindahTabGuru_('pantau')" },
+          { lbl: 'Siaran<br/>Info',       cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
+          { lbl: 'Kunci<br/>Perangkat',   cls: 'sq-slate',  svg: ikon.kunci,   fn: "bukaKelolaPerangkat_()" },
+          { lbl: 'Hasil<br/>Ujian',       cls: 'sq-pink',   svg: ikon.rapor,   fn: "window.open('https://mtsittifaq.blogspot.com/p/hasil-ujian.html','_blank')" }
         ];
       } else {
         menu = [
@@ -2112,12 +2615,13 @@
           { lbl: 'Kirim<br/>Tugas/Info',  cls: 'sq-teal',   svg: ikon.info,    fn: "bukaModalInfo_()" },
           { lbl: 'Rekap<br/>Absensi',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "pindahTabGuru_('absensi')" }
         ];
-        if (role === 'OP' || (role === 'GURU' && Boolean(sesiGuru && sesiGuru.waliKelas))) {
-          menu.push({ lbl: 'Kunci<br/>Perangkat', cls: 'sq-slate', svg: ikon.kunci, fn: "bukaKelolaPerangkat_()" });
+        if (role === 'OP' || punyaWalas) {
+          menu.push({ lbl: 'Matriks<br/>Bulanan',   cls: 'sq-green', svg: ikon.matriks, fn: "bukaRekapMatriksBulanan_()" });
+          menu.push({ lbl: 'Kunci<br/>Perangkat',   cls: 'sq-slate', svg: ikon.kunci,   fn: "bukaKelolaPerangkat_()" });
         }
         if (role === 'OP') {
-          menu.push({ lbl: 'Portal<br/>Bendahara', cls: 'sq-purple', svg: ikon.uang,  fn: "window.location.href='bendahara.html'" });
-          menu.push({ lbl: 'Folder<br/>Operator',  cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
+          menu.push({ lbl: 'Portal<br/>Bendahara',  cls: 'sq-purple', svg: ikon.uang,  fn: "window.location.href='bendahara.html'" });
+          menu.push({ lbl: 'Folder<br/>Operator',   cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
         }
         if (role === 'BENDAHARA') {
           menu.unshift({ lbl: 'Portal<br/>Bendahara', cls: 'sq-gold', svg: ikon.uang, fn: "window.location.href='bendahara.html'" });
@@ -2927,23 +3431,56 @@
       }
     });
 
-    // ================= KELOLA KUNCI PERANGKAT SISWA (1 HP) =================
+    // ================= KELOLA KUNCI PERANGKAT SISWA (MODAL MANDIRI SEPERTI INPUT POIN) =================
     function bukaKelolaPerangkat_() {
-      pindahTabGuru_('pantau');
-      const card = document.getElementById('cardKelolaPerangkat');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const modal = document.getElementById('modalPerangkat');
+      if (!modal) return;
+      const role = (sesiGuru && sesiGuru.role) || 'GURU';
+      const sub = document.getElementById('subJudulPerangkat');
+      if (sub) {
+        sub.textContent = (role === 'OP' || role === 'KAMAD')
+          ? 'Kelola kunci perangkat seluruh rombel MTs Ittifaq'
+          : ('Khusus rombel binaan Wali Kelas ' + ((sesiGuru && sesiGuru.waliKelas) || '-'));
+      }
+      siapkanKelasPerangkat_();
+      renderDaftarPerangkatGuru_();
+      modal.classList.add('open');
+      if (!dataHome) muatDataHomeGuru_(true);
+    }
+
+    function siapkanKelasPerangkat_() {
+      const sel = document.getElementById('selKelasPerangkat');
+      if (!sel) return;
+      const role = (sesiGuru && sesiGuru.role) || 'GURU';
+      const isFull = (role === 'OP' || role === 'KAMAD');
+      const listAll = (dataHome && Array.isArray(dataHome.perangkatList)) ? dataHome.perangkatList : [];
+
+      if (!isFull && sesiGuru && sesiGuru.waliKelas) {
+        sel.innerHTML = `<option value="${esc_(sesiGuru.waliKelas)}">Kelas ${esc_(sesiGuru.waliKelas)}</option>`;
+        sel.disabled = true;
+        return;
+      }
+      sel.disabled = false;
+      const prev = sel.value || 'SEMUA';
+      const kelasUnik = [...new Set(listAll.map(d => d.kelas).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      sel.innerHTML = '<option value="SEMUA">Semua Kelas</option>'
+        + kelasUnik.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
     }
 
     function renderDaftarPerangkatGuru_() {
       const box = document.getElementById('listPerangkatSiswa');
       const badge = document.getElementById('badgeJmlPerangkat');
       if (!box) return;
+      siapkanKelasPerangkat_();
       const listAll = (dataHome && Array.isArray(dataHome.perangkatList)) ? dataHome.perangkatList : [];
       if (badge) badge.textContent = listAll.length + ' tertaut';
 
+      const klsFilter = (document.getElementById('selKelasPerangkat') && document.getElementById('selKelasPerangkat').value) || 'SEMUA';
       const q = ((document.getElementById('inpCariPerangkat') && document.getElementById('inpCariPerangkat').value) || '').toLowerCase().trim();
       const tampil = listAll.filter(x =>
-        !q || x.nama.toLowerCase().includes(q) || x.kelas.toLowerCase().includes(q) || String(x.nisn).includes(q)
+        (klsFilter === 'SEMUA' || x.kelas === klsFilter) &&
+        (!q || x.nama.toLowerCase().includes(q) || x.kelas.toLowerCase().includes(q) || String(x.nisn).includes(q))
       );
       if (!tampil.length) {
         box.innerHTML = '<div class="empty-box">Belum ada perangkat siswa yang terkunci pada filter ini.</div>';
@@ -3220,9 +3757,445 @@
       subAbsensiAktif = mode;
       document.querySelectorAll('#subTabAbsenWrap .sub-tab-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      document.getElementById('panelSudahAbsen').style.display = (mode === 'sudah') ? 'block' : 'none';
-      document.getElementById('panelBelumAbsen').style.display = (mode === 'belum') ? 'block' : 'none';
+      document.getElementById('panelSudahAbsen').style.display     = (mode === 'sudah')   ? 'block' : 'none';
+      document.getElementById('panelBelumAbsen').style.display     = (mode === 'belum')   ? 'block' : 'none';
+      document.getElementById('panelMatriksBulanan').style.display = (mode === 'matriks') ? 'block' : 'none';
       if (mode === 'belum') renderRadarBelumAbsen_();
+      if (mode === 'matriks') muatRekapMatriksBulanan_(false);
+    }
+
+    // ================= REKAP MATRIKS ABSENSI BULANAN (PDF LANDSCAPE & EXCEL) =================
+    let dataMatriksBulanan = null;
+    let matriksKelasInit = false;
+
+    function bukaRekapMatriksBulanan_() {
+      pindahTabGuru_('absensi');
+      const btn = document.getElementById('btnSubMatriksAbsen');
+      pilihSubAbsensi_('matriks', btn);
+    }
+
+    function siapkanKontrolMatriksBulanan_() {
+      const inpBln = document.getElementById('inpBulanMatriks');
+      if (inpBln && !inpBln.value) {
+        inpBln.value = ambilIsoHariIniWIB_().slice(0, 7);
+      }
+      const role = (sesiGuru && sesiGuru.role) || 'GURU';
+      const isFull = (role === 'OP' || role === 'KAMAD');
+      const pill = document.getElementById('pillScopeMatriks');
+      const sel  = document.getElementById('selKelasMatriks');
+      if (pill) {
+        pill.textContent = isFull
+          ? 'Semua Kelas (OP/Kamad)'
+          : ('Khusus Walas ' + ((sesiGuru && sesiGuru.waliKelas) || '-'));
+      }
+      if (sel && !isFull && sesiGuru && sesiGuru.waliKelas) {
+        sel.innerHTML = `<option value="${esc_(sesiGuru.waliKelas)}">Kelas ${esc_(sesiGuru.waliKelas)}</option>`;
+        sel.disabled = true;
+      }
+    }
+
+    async function muatRekapMatriksBulanan_(paksa) {
+      if (!sesiGuru || !sesiGuru.id) return;
+      siapkanKontrolMatriksBulanan_();
+
+      const inpBln = document.getElementById('inpBulanMatriks');
+      const selKls = document.getElementById('selKelasMatriks');
+      const wadah  = document.getElementById('wadahMatriksBulanan');
+      const btnRef = document.getElementById('btnRefreshMatriks');
+      const btnPdf = document.getElementById('btnCetakPdfMatriks');
+      const btnXls = document.getElementById('btnUnduhXlsMatriks');
+
+      const ym = (inpBln && inpBln.value) || ambilIsoHariIniWIB_().slice(0, 7);
+      const role = sesiGuru.role || 'GURU';
+      const isFull = (role === 'OP' || role === 'KAMAD');
+      const kelasReq = isFull ? ((selKls && selKls.value) || 'SEMUA') : (sesiGuru.waliKelas || '');
+
+      if (btnRef) { btnRef.disabled = true; btnRef.textContent = '⏳'; }
+      if (btnPdf) btnPdf.disabled = true;
+      if (btnXls) btnXls.disabled = true;
+      if (wadah) wadah.innerHTML = '<div class="empty-box">Memuat matriks absensi bulan ' + esc_(ym) + '...</div>';
+
+      try {
+        const url = CONFIG_GURU.URL_WEBAPP_CBT + '?api=portal_rekap_absensi_bulanan'
+          + '&id=' + encodeURIComponent(sesiGuru.id)
+          + '&pass=' + encodeURIComponent(sesiGuru.passSync || '')
+          + '&ym=' + encodeURIComponent(ym)
+          + '&kelas=' + encodeURIComponent(kelasReq)
+          + (paksa ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'Gagal memuat matriks absensi.');
+        }
+
+        dataMatriksBulanan = hasil.data;
+
+        // Sinkron opsi kelas dropdown
+        if (selKls) {
+          if (hasil.data.isFullAccess) {
+            selKls.disabled = false;
+            const opsi = Array.isArray(hasil.data.daftarKelas) ? hasil.data.daftarKelas : [];
+            selKls.innerHTML = '<option value="SEMUA">Semua Kelas (' + opsi.length + ' Rombel)</option>'
+              + opsi.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
+            selKls.value = hasil.data.kelasTerpilih || 'SEMUA';
+            matriksKelasInit = true;
+          } else {
+            const kW = hasil.data.kelasTerpilih || (sesiGuru.waliKelas || '-');
+            selKls.innerHTML = `<option value="${esc_(kW)}">Kelas ${esc_(kW)}</option>`;
+            selKls.disabled = true;
+          }
+        }
+
+        renderMatriksBulananUI_(hasil.data);
+        if (paksa) showToast_('Rekap matriks ' + hasil.data.namaBulan + ' ' + hasil.data.tahun + ' diperbarui.');
+      } catch (err) {
+        dataMatriksBulanan = null;
+        if (wadah) {
+          wadah.innerHTML = `<div class="empty-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${esc_(err.message || 'Gagal memuat data.')}</div>`;
+        }
+        const kpi = document.getElementById('kpiMatriksWrap');
+        if (kpi) kpi.style.display = 'none';
+      } finally {
+        if (btnRef) { btnRef.disabled = false; btnRef.innerHTML = '&#8635;'; }
+      }
+    }
+
+    function labelHariSingkatBulan_(thn, bln, tgl) {
+      const h = ['M','S','S','R','K','J','S'];
+      return h[new Date(thn, bln - 1, tgl).getDay()] || '';
+    }
+
+    function renderMatriksBulananUI_(d) {
+      const wadah  = document.getElementById('wadahMatriksBulanan');
+      const kpi    = document.getElementById('kpiMatriksWrap');
+      const btnPdf = document.getElementById('btnCetakPdfMatriks');
+      const btnXls = document.getElementById('btnUnduhXlsMatriks');
+      const sub    = document.getElementById('subJudulMatriks');
+
+      const kelompok = Array.isArray(d.kelompokKelas) ? d.kelompokKelas : [];
+      const tg = d.totalGlobal || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+
+      if (sub) {
+        sub.textContent = d.namaBulan + ' ' + d.tahun + ' • ' + kelompok.length + ' Rombel (' + tg.siswa + ' Siswa)';
+      }
+
+      if (kpi) {
+        kpi.style.display = kelompok.length ? 'grid' : 'none';
+        document.getElementById('kpiMtxPct').textContent = (tg.persen || 0) + '%';
+        document.getElementById('kpiMtxHT').textContent  = (tg.H || 0) + (tg.T || 0);
+        document.getElementById('kpiMtxIS').textContent  = (tg.I || 0) + (tg.S || 0);
+        document.getElementById('kpiMtxA').textContent   = (tg.A || 0);
+      }
+
+      if (!kelompok.length) {
+        if (btnPdf) btnPdf.disabled = true;
+        if (btnXls) btnXls.disabled = true;
+        if (wadah) wadah.innerHTML = '<div class="empty-box">Tidak ada data siswa pada kelas yang dipilih.</div>';
+        return;
+      }
+
+      if (btnPdf) btnPdf.disabled = false;
+      if (btnXls) btnXls.disabled = false;
+
+      const setMinggu = new Set(d.mingguList || []);
+      const jmlHari = Number(d.jumlahHari) || 30;
+
+      // Header hari 1..jmlHari
+      let thHari = '';
+      for (let day = 1; day <= jmlHari; day++) {
+        const isSun = setMinggu.has(day);
+        const hr = labelHariSingkatBulan_(d.tahun, d.bulan, day);
+        thHari += `<th class="${isSun ? 'th-sun' : ''}">${day}<div style="font-size:7.5px;opacity:0.85;font-weight:700;">${hr}</div></th>`;
+      }
+
+      wadah.innerHTML = kelompok.map(klsObj => {
+        const sList = klsObj.siswa || [];
+        const sum = klsObj.summary || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+
+        const rowsHtml = sList.length ? sList.map((s, idx) => {
+          let tds = '';
+          for (let day = 1; day <= jmlHari; day++) {
+            const isSun = setMinggu.has(day);
+            const kd = (s.days && s.days[String(day)]) || '';
+            if (isSun) {
+              tds += `<td class="td-day td-sun">${kd ? `<span class="mtx-code mc-${kd}">${kd}</span>` : '·'}</td>`;
+            } else {
+              tds += `<td class="td-day">${kd ? `<span class="mtx-code mc-${kd}">${kd}</span>` : '<span class="mc-empty">·</span>'}</td>`;
+            }
+          }
+          const pctStr = (s.persen !== null && s.persen !== undefined) ? (s.persen + '%') : '-';
+          return `<tr>
+            <td class="col-no">${idx + 1}</td>
+            <td class="col-nama" title="${esc_(s.nama)}">${esc_(s.nama)}</td>
+            ${tds}
+            <td class="td-sum" style="color:#065f46;">${s.H}</td>
+            <td class="td-sum" style="color:#b45309;">${s.T}</td>
+            <td class="td-sum" style="color:#0369a1;">${s.I}</td>
+            <td class="td-sum" style="color:#be123c;">${s.S}</td>
+            <td class="td-sum" style="color:#dc2626;">${s.A}</td>
+            <td class="td-pct">${pctStr}</td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="${jmlHari + 8}" style="padding:14px;color:#64748b;font-weight:700;">Belum ada siswa di kelas ini.</td></tr>`;
+
+        return `
+          <div class="mtx-class-block">
+            <div class="mtx-class-head">
+              <div>
+                <div class="mtx-class-title">Kelas ${esc_(klsObj.kelas)} <span style="font-weight:600;color:#64748b;">(${sum.siswa} Siswa)</span></div>
+                <div class="mtx-class-walas">Wali Kelas: ${esc_(klsObj.waliKelas || '-')}</div>
+              </div>
+              <span class="mtx-class-badge">${sum.persen}% Hadir</span>
+            </div>
+            <div class="mtx-scroll">
+              <table class="mtx-table">
+                <thead>
+                  <tr>
+                    <th class="col-no">No</th>
+                    <th class="col-nama">Nama Peserta Didik</th>
+                    ${thHari}
+                    <th class="th-sum">H</th>
+                    <th class="th-sum">T</th>
+                    <th class="th-sum">I</th>
+                    <th class="th-sum">S</th>
+                    <th class="th-sum">A</th>
+                    <th class="th-sum">%</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function bangunHtmlPrintMatriks_(d) {
+      const logoKemenag = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_L6C8cRuk1qMk_v8G6LCjv7R72nF_9P6SgVTRwmmu0vqJcoIfinu0oMKZE_Aextix-A_sIVvnkdqjzlemqVzhyphenhyphensOKGobViRGMv5fn_QmsnSzUWfzkIGFz7jh1sk-L_JYAxGx5MKHn1h0nYnZnj_Yb20CgzV2nBjkHP1smDOpscatLKnVBAE3i1isxoeNO/s708/Kementerian_Agama_new_logo.png';
+      const stempelUrl  = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png';
+      const ttdUrl      = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png';
+
+      const setMinggu = new Set(d.mingguList || []);
+      const jmlHari = Number(d.jumlahHari) || 30;
+      let thHari = '';
+      for (let day = 1; day <= jmlHari; day++) {
+        const isSun = setMinggu.has(day);
+        thHari += `<th class="${isSun ? 'pr-th-sun' : ''}">${day}</th>`;
+      }
+
+      return (d.kelompokKelas || []).map(klsObj => {
+        const sList = klsObj.siswa || [];
+        const sum = klsObj.summary || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+
+        const rows = sList.map((s, idx) => {
+          let tds = '';
+          for (let day = 1; day <= jmlHari; day++) {
+            const isSun = setMinggu.has(day);
+            const kd = (s.days && s.days[String(day)]) || '';
+            const cls = kd ? ('pr-c-' + kd) : (isSun ? 'pr-sun' : '');
+            tds += `<td class="${cls}">${kd || (isSun ? 'M' : '')}</td>`;
+          }
+          const pctStr = (s.persen !== null && s.persen !== undefined) ? (s.persen + '%') : '-';
+          return `<tr>
+            <td>${idx + 1}</td>
+            <td class="pr-nm">${esc_(s.nama)}</td>
+            <td>${s.jk && /^P/i.test(s.jk) ? 'P' : (s.jk && /^L/i.test(s.jk) ? 'L' : '-')}</td>
+            ${tds}
+            <td class="pr-sum">${s.H}</td>
+            <td class="pr-sum">${s.T}</td>
+            <td class="pr-sum">${s.I}</td>
+            <td class="pr-sum">${s.S}</td>
+            <td class="pr-sum">${s.A}</td>
+            <td class="pr-pct">${pctStr}</td>
+          </tr>`;
+        }).join('');
+
+        return `
+          <div class="pr-sheet">
+            <div class="pr-kop">
+              <img src="${logoKemenag}" alt="Kemenag" />
+              <div class="pr-kop-center">
+                <div class="pr-kop-kemenag">Kementerian Agama Republik Indonesia</div>
+                <div class="pr-kop-school">MADRASAH TSANAWIYAH (MTs) ITTIFAQ PINGGIR</div>
+                <div class="pr-kop-addr">Jl. Gajah Mada KM 11, Kel. Titian Antui, Kec. Pinggir, Kab. Bengkalis, Riau</div>
+              </div>
+              <img src="${LOGO_MADRASAH_URL}" alt="MTs Ittifaq" />
+            </div>
+
+            <div class="pr-doc-head">
+              <div class="pr-doc-title">Rekapitulasi Kehadiran Peserta Didik — Bulan ${esc_(d.namaBulan)} ${esc_(d.tahun)}</div>
+              <div class="pr-doc-meta">Kelas: ${esc_(klsObj.kelas)} &nbsp;|&nbsp; Jumlah Siswa: ${sum.siswa} &nbsp;|&nbsp; Rata-rata Hadir: ${sum.persen}%</div>
+            </div>
+
+            <table class="pr-table">
+              <thead>
+                <tr>
+                  <th style="width:18px;">No</th>
+                  <th style="min-width:125px;text-align:left;padding-left:5px;">Nama Peserta Didik</th>
+                  <th style="width:18px;">JK</th>
+                  ${thHari}
+                  <th class="pr-th-sum">H</th>
+                  <th class="pr-th-sum">T</th>
+                  <th class="pr-th-sum">I</th>
+                  <th class="pr-th-sum">S</th>
+                  <th class="pr-th-sum">A</th>
+                  <th class="pr-th-sum">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+                <tr>
+                  <td colspan="${jmlHari + 3}" style="text-align:right;font-weight:800;padding-right:6px;background:#f1f5f9;">TOTAL REKAP KELAS ${esc_(klsObj.kelas)}</td>
+                  <td class="pr-sum">${sum.H}</td>
+                  <td class="pr-sum">${sum.T}</td>
+                  <td class="pr-sum">${sum.I}</td>
+                  <td class="pr-sum">${sum.S}</td>
+                  <td class="pr-sum">${sum.A}</td>
+                  <td class="pr-pct">${sum.persen}%</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="pr-legend">
+              Keterangan: <b>H</b> = Hadir &nbsp;•&nbsp; <b>T</b> = Terlambat &nbsp;•&nbsp; <b>I</b> = Izin &nbsp;•&nbsp; <b>S</b> = Sakit &nbsp;•&nbsp; <b>A</b> = Alpha &nbsp;•&nbsp; <b>M</b> = Hari Minggu (Libur)
+            </div>
+
+            <div class="pr-sign-row">
+              <div class="pr-sign-col">
+                <div>Mengetahui,</div>
+                <div style="font-weight:700;">Kepala Madrasah</div>
+                <div class="pr-sign-stage">
+                  <img class="pr-sign-stempel" src="${stempelUrl}" alt="Stempel" />
+                  <img class="pr-sign-ttd" src="${ttdUrl}" alt="TTD" />
+                </div>
+                <div class="pr-sign-name">TUMIRAH, S.Pd.</div>
+              </div>
+              <div class="pr-sign-col">
+                <div>Pinggir, ${esc_(d.dicetakTgl || '-')}</div>
+                <div style="font-weight:700;">Wali Kelas ${esc_(klsObj.kelas)}</div>
+                <div class="pr-sign-stage"></div>
+                <div class="pr-sign-name">${esc_(klsObj.waliKelas || '........................')}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function cetakPdfMatriksBulanan_() {
+      if (!dataMatriksBulanan || !Array.isArray(dataMatriksBulanan.kelompokKelas) || !dataMatriksBulanan.kelompokKelas.length) {
+        showToast_('Data matriks belum tersedia untuk dicetak.');
+        return;
+      }
+      const area = document.getElementById('printAreaMatriks');
+      if (!area) return;
+      area.innerHTML = bangunHtmlPrintMatriks_(dataMatriksBulanan);
+
+      const judulDoc = 'Rekap_Absensi_' + dataMatriksBulanan.namaBulan + '_' + dataMatriksBulanan.tahun
+        + '_' + String(dataMatriksBulanan.kelasTerpilih || 'SEMUA').replace(/\s+/g, '_');
+
+      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.cetakHalaman === 'function') {
+        try { window.AndroidApp.cetakHalaman(judulDoc); return; } catch (e) {}
+      }
+      const oldTitle = document.title;
+      document.title = judulDoc;
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { document.title = oldTitle; }, 600);
+      }, 180);
+    }
+
+    function eksporExcelMatriksBulanan_() {
+      if (!dataMatriksBulanan || !Array.isArray(dataMatriksBulanan.kelompokKelas) || !dataMatriksBulanan.kelompokKelas.length) {
+        showToast_('Data matriks belum tersedia untuk diekspor.');
+        return;
+      }
+      const d = dataMatriksBulanan;
+      const setMinggu = new Set(d.mingguList || []);
+      const jmlHari = Number(d.jumlahHari) || 30;
+      const colTotal = jmlHari + 10;
+
+      const styleKode = {
+        H: 'background:#dcfce7;color:#065f46;font-weight:bold;',
+        T: 'background:#fef3c7;color:#b45309;font-weight:bold;',
+        I: 'background:#e0f2fe;color:#0369a1;font-weight:bold;',
+        S: 'background:#ffe4e6;color:#be123c;font-weight:bold;',
+        A: 'background:#fee2e2;color:#dc2626;font-weight:bold;'
+      };
+
+      let tablesHtml = '';
+      d.kelompokKelas.forEach(klsObj => {
+        const sum = klsObj.summary || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+        let thDays = '';
+        for (let day = 1; day <= jmlHari; day++) {
+          const bg = setMinggu.has(day) ? '#991b1b' : '#065f46';
+          thDays += `<th style="background:${bg};color:#ffffff;border:1px solid #94a3b8;text-align:center;">${day}</th>`;
+        }
+
+        const rows = (klsObj.siswa || []).map((s, idx) => {
+          let tds = '';
+          for (let day = 1; day <= jmlHari; day++) {
+            const isSun = setMinggu.has(day);
+            const kd = (s.days && s.days[String(day)]) || '';
+            const st = kd ? styleKode[kd] : (isSun ? 'background:#ffe4e6;color:#e11d48;' : '');
+            tds += `<td style="border:1px solid #cbd5e1;text-align:center;${st}">${kd || (isSun ? 'M' : '')}</td>`;
+          }
+          const pctStr = (s.persen !== null && s.persen !== undefined) ? (s.persen + '%') : '-';
+          return `<tr>
+            <td style="border:1px solid #cbd5e1;text-align:center;">${idx + 1}</td>
+            <td style="border:1px solid #cbd5e1;mso-number-format:'\\@';">${esc_(s.nisn)}</td>
+            <td style="border:1px solid #cbd5e1;font-weight:bold;">${esc_(s.nama)}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;">${esc_(s.jk || '-')}</td>
+            ${tds}
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#f0fdf4;">${s.H}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fffbeb;">${s.T}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#eff6ff;">${s.I}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fff1f2;">${s.S}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fef2f2;">${s.A}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#ecfdf5;color:#065f46;">${pctStr}</td>
+          </tr>`;
+        }).join('');
+
+        tablesHtml += `
+          <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:10pt;margin-bottom:24px;">
+            <tr><td colspan="${colTotal}" style="font-size:13pt;font-weight:bold;background:#022c22;color:#fde047;text-align:center;">REKAP MATRIKS ABSENSI BULANAN — MTs ITTIFAQ PINGGIR</td></tr>
+            <tr><td colspan="${colTotal}" style="font-weight:bold;background:#ecfdf5;color:#064e3b;">Kelas: ${esc_(klsObj.kelas)} | Bulan: ${esc_(d.namaBulan)} ${esc_(d.tahun)} | Wali Kelas: ${esc_(klsObj.waliKelas || '-')} | Rata-rata Hadir: ${sum.persen}%</td></tr>
+            <tr>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">No</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">NISN</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">Nama Peserta Didik</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">JK</th>
+              ${thDays}
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">H</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">T</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">I</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">S</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">A</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">%</th>
+            </tr>
+            ${rows}
+            <tr>
+              <td colspan="${jmlHari + 4}" style="text-align:right;font-weight:bold;background:#f1f5f9;">TOTAL KELAS ${esc_(klsObj.kelas)}</td>
+              <td style="text-align:center;font-weight:bold;background:#dcfce7;">${sum.H}</td>
+              <td style="text-align:center;font-weight:bold;background:#fef3c7;">${sum.T}</td>
+              <td style="text-align:center;font-weight:bold;background:#e0f2fe;">${sum.I}</td>
+              <td style="text-align:center;font-weight:bold;background:#ffe4e6;">${sum.S}</td>
+              <td style="text-align:center;font-weight:bold;background:#fee2e2;">${sum.A}</td>
+              <td style="text-align:center;font-weight:bold;background:#065f46;color:#fde047;">${sum.persen}%</td>
+            </tr>
+          </table><br/>`;
+      });
+
+      const xlsDoc = `\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"/></head><body>${tablesHtml}</body></html>`;
+      const blob = new Blob([xlsDoc], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_Absensi_' + d.namaBulan + '_' + d.tahun + '_' + String(d.kelasTerpilih || 'SEMUA').replace(/\s+/g, '_') + '.xls';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast_('Berkas Excel (.xls) berhasil diunduh.');
     }
 
     function siapkanKelasRadar_() {
