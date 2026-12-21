@@ -1308,15 +1308,17 @@
       mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     }
     .kp-iframe-wrap {
-      width: 70mm; height: 108mm; max-width: 100%;
+      width: 260px; height: 414px; max-width: 100%;
       border-radius: 16px; overflow: hidden;
       background: #f0fdf4;
       box-shadow: 0 20px 38px -12px rgba(2, 44, 34, 0.36);
       position: relative;
     }
     .kp-iframe-live {
-      width: 70mm; height: 108mm; border: none; display: block;
+      width: 54mm; height: 86mm; border: none; display: block;
       background: transparent;
+      transform: scale(1.274);
+      transform-origin: top left;
     }
     .kp-name-capsule {
       position: relative; z-index: 4; margin: -8px 14px 14px;
@@ -3144,8 +3146,8 @@
         </div>
       </div>
       <div class="sem-tabs" style="grid-template-columns:1fr 1fr;" id="tabSisiKP">
-        <button type="button" class="sem-tab-btn active" onclick="pilihSisiKP_('depan', this)">Tampak Depan</button>
-        <button type="button" class="sem-tab-btn" onclick="pilihSisiKP_('belakang', this)">Tampak Belakang (QR)</button>
+        <button type="button" class="sem-tab-btn active" onclick="pilihSisiKP_('depan', this)">Tampak Depan (QR)</button>
+        <button type="button" class="sem-tab-btn" onclick="pilihSisiKP_('belakang', this)">Tampak Belakang</button>
       </div>
       <div id="wadahKartuPelajar" class="kp-stage"></div>
     </div>
@@ -4925,7 +4927,7 @@ ${tagar}`;
       document.getElementById('modalInfoRingkas').classList.add('open');
     }
 
-    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v2_';
+    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v3_';
     let htmlKartuGasAktif = '';
     let nisnKartuGasAktif = '';
 
@@ -4963,26 +4965,29 @@ ${tagar}`;
         html, body {
           margin: 0 !important;
           padding: 0 !important;
-          width: 70mm !important;
-          height: 108mm !important;
+          width: 54mm !important;
+          height: 86mm !important;
           background: transparent !important;
           overflow: hidden !important;
         }
-        .no-print, .toolbar { display: none !important; }
-        #areaCetak, .pasang-kartu {
+        .no-print, .toolbar, .card-dl-bar, .dl-modal-backdrop { display: none !important; }
+        #areaCetak, .siswa-wrapper, .pasang-kartu {
           margin: 0 !important;
           padding: 0 !important;
           gap: 0 !important;
+          border: none !important;
+          background: transparent !important;
+          box-shadow: none !important;
           max-width: none !important;
-          width: 70mm !important;
-          height: 108mm !important;
+          width: 54mm !important;
+          height: 86mm !important;
           display: block !important;
         }
         .kartu-eg, .kartu-portrait {
           box-shadow: none !important;
           margin: 0 !important;
-          width: 70mm !important;
-          height: 108mm !important;
+          width: 54mm !important;
+          height: 86mm !important;
         }
         body.kp-mode-depan .pasang-kartu > .kartu-eg:nth-child(2),
         body.kp-mode-depan #areaCetak > .kartu-eg:nth-of-type(2),
@@ -5096,44 +5101,49 @@ ${tagar}`;
 
       if (sisiKPAktif === 'depan') {
         box.innerHTML = `
-          <div class="kp-card">
+          <div class="kp-card" style="width:260px;height:414px;">
             <div class="kp-pattern"></div>
             <div class="kp-inner-frame"></div>
-            <div class="kp-front-head">
-              <div class="kp-logo-circle"><img src="${logoKemenag}" alt="Kemenag"/></div>
+            <div class="kp-front-head" style="padding:11px 11px 14px;">
+              <div class="kp-logo-circle" style="width:34px;height:34px;"><img src="${logoKemenag}" alt="Kemenag"/></div>
               <div style="flex:1;text-align:center;min-width:0;">
                 <div style="font-size:6.5px;font-weight:800;color:#fde68a;letter-spacing:0.09em;text-transform:uppercase;">Kementerian Agama RI</div>
                 <div style="font-size:10px;font-weight:900;color:#ffffff;letter-spacing:0.02em;line-height:1.15;margin-top:1px;">MTs ITTIFAQ PINGGIR</div>
                 <div style="font-size:6px;font-weight:600;color:#a7f3d0;margin-top:1px;">Jl. Gajah Mada KM 11, Kab. Bengkalis</div>
               </div>
-              <div class="kp-logo-circle"><img src="${logoMadrasah}" alt="MTs Ittifaq"/></div>
+              <div class="kp-logo-circle" style="width:34px;height:34px;"><img src="${logoMadrasah}" alt="MTs Ittifaq"/></div>
             </div>
-            <div class="kp-title-wrap">
-              <span class="kp-title-line"></span>
-              <span class="kp-title-big">KARTU PELAJAR</span>
-              <span class="kp-title-line"></span>
-            </div>
-            <div class="kp-photo-area">
-              <div class="kp-photo-aura"></div>
-              <img class="kp-photo-img" src="${escHtml_(foto)}" referrerpolicy="no-referrer" alt="Foto Siswa"/>
-            </div>
-            <div class="kp-name-capsule">
-              <div style="color:#ffffff;font-weight:900;font-size:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml_(p.nama)}</div>
-              <div class="kp-nisn-pill">NISN: ${escHtml_(p.nisn)}</div>
+            <div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 15px 14px;">
+              <div class="kp-title-wrap" style="margin-top:0;width:100%;padding:0;">
+                <span class="kp-title-line"></span>
+                <span class="kp-title-big" style="font-size:13px;">KARTU PELAJAR</span>
+                <span class="kp-title-line"></span>
+              </div>
+              <div style="padding:3px;border-radius:13px;background:linear-gradient(135deg,#b45309,#fbbf24,#fef08a,#d97706,#065f46);box-shadow:0 8px 18px rgba(2,44,34,0.24);">
+                <div style="width:114px;height:163px;aspect-ratio:3.5/5;border-radius:10px;overflow:hidden;border:1.5px solid #ffffff;background:#e2e8f0;">
+                  <img src="${escHtml_(foto)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" alt="Foto Siswa"/>
+                </div>
+              </div>
+              <div class="kp-name-capsule" style="margin:0;width:100%;padding:7px 9px;border-radius:12px;">
+                <div style="color:#ffffff;font-weight:900;font-size:11.5px;text-transform:uppercase;line-height:1.2;">${escHtml_(p.nama)}</div>
+              </div>
+              <div style="width:74px;height:74px;background:#ffffff;padding:4px;border-radius:9px;border:1.5px solid #065f46;box-shadow:0 0 0 1px rgba(251,191,36,0.6),0 4px 12px rgba(2,44,34,0.16);">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=M&margin=2&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR Absensi"/>
+              </div>
             </div>
             <div class="kp-bottom-bar"></div>
           </div>`;
       } else {
         box.innerHTML = `
-          <div class="kp-card">
+          <div class="kp-card" style="width:260px;height:414px;">
             <div class="kp-pattern"></div>
             <div class="kp-inner-frame"></div>
             <div class="kp-back-head">Identitas &amp; Ketentuan</div>
             <div class="kp-back-body">
-              <div class="kp-bio-box">
+              <div class="kp-bio-box" style="border-left:3.5px solid #f59e0b;">
                 <table class="kp-back-table">
                   <tr><td style="width:68px;white-space:nowrap;color:#065f46;font-weight:800;">Nama</td><td style="width:8px;color:#d97706;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
-                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td>${escHtml_(p.nisn)}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td style="font-weight:800;color:#022c22;">${escHtml_(p.nisn)}</td></tr>
                   <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Jenis Kelamin</td><td style="color:#d97706;">:</td><td>${escHtml_(p.jk || p.jenisKelamin || '-')}</td></tr>
                   <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
                   <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
@@ -5141,25 +5151,23 @@ ${tagar}`;
               </div>
               <div style="border-top:1.5px dashed rgba(6,95,70,0.35);margin:8px 0 6px;"></div>
               <div style="font-size:8px;font-weight:900;color:#064e3b;text-transform:uppercase;margin-bottom:3px;">Ketentuan Peserta Didik:</div>
-              <ol style="margin:0;padding-left:14px;font-size:8.5px;font-weight:700;line-height:1.38;color:#1e293b;">
+              <ol style="margin:0;padding-left:14px;font-size:8.2px;font-weight:700;line-height:1.38;color:#1e293b;">
                 <li>Bertaqwa kepada Allah SWT dan berakhlak mulia.</li>
                 <li>Hormat dan patuh kepada orang tua serta pendidik.</li>
                 <li>Sanggup mematuhi seluruh tata tertib MTs Ittifaq Pinggir.</li>
                 <li>Kartu ini digunakan untuk identitas &amp; absensi selama aktif.</li>
               </ol>
             </div>
-            <div class="kp-back-foot">
-              <div style="text-align:center;">
-                <div style="width:78px;height:78px;background:#fff;padding:4px;border-radius:9px;border:1.5px solid #065f46;box-shadow:0 4px 10px rgba(2,44,34,0.16);">
-                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=M&margin=2&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR NISN"/>
-                </div>
-                <div style="font-size:6.5px;font-weight:800;color:#064e3b;margin-top:2px;letter-spacing:0.07em;">${escHtml_(p.nisn)}</div>
+            <div class="kp-back-foot" style="padding:4px 14px 14px;">
+              <div style="width:92px;padding:6px 7px;border-radius:9px;background:rgba(255,255,255,0.85);border:1px solid rgba(217,119,6,0.42);">
+                <div style="font-size:6.5px;font-weight:900;color:#065f46;text-transform:uppercase;margin-bottom:2px;">Kartu Resmi</div>
+                <div style="font-size:6.2px;font-weight:600;color:#475569;line-height:1.3;">Berlaku selama menjadi siswa aktif MTs Ittifaq Pinggir.</div>
               </div>
-              <div style="text-align:center;width:88px;margin-left:auto;font-size:7.5px;color:#1e293b;position:relative;flex-shrink:0;">
+              <div style="text-align:center;width:110px;margin-left:auto;font-size:7.5px;color:#1e293b;position:relative;flex-shrink:0;">
                 <div style="font-weight:700;color:#064e3b;white-space:nowrap;position:relative;z-index:3;">Kepala Madrasah,</div>
-                <div style="position:relative;height:56px;display:flex;align-items:center;justify-content:center;">
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-30px;top:-19px;height:96px;mix-blend-mode:multiply;opacity:0.9;z-index:1;pointer-events:none;" alt="Stempel"/>
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:77px;mix-blend-mode:multiply;margin-left:8px;z-index:2;" alt="TTD"/>
+                <div style="position:relative;height:52px;display:flex;align-items:center;justify-content:center;">
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png" style="position:absolute;left:-22px;top:-18px;height:90px;mix-blend-mode:multiply;opacity:0.9;z-index:1;pointer-events:none;" alt="Stempel"/>
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png" style="position:relative;height:72px;mix-blend-mode:multiply;margin-left:8px;z-index:2;" alt="TTD"/>
                 </div>
                 <div style="font-weight:900;text-decoration:underline;font-size:8.5px;color:#022c22;position:relative;z-index:3;white-space:nowrap;">TUMIRAH, S.Pd.</div>
               </div>
