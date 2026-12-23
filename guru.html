@@ -1427,6 +1427,63 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .mtx-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 4px;
+      margin-bottom: 10px;
+      background: rgba(2, 24, 18, 0.45);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 13px;
+    }
+    .mtx-mode-btn {
+      border: none;
+      background: transparent;
+      color: #d1fae5;
+      padding: 7.5px 6px;
+      border-radius: 9.5px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mtx-mode-btn.active {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      box-shadow: 0 4px 10px -3px rgba(245, 158, 11, 0.55);
+    }
+    .mtx-filter-sem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mtx-filter-sem-grid .span-2 { grid-column: 1 / -1; }
+    .mtx-sem-cell {
+      min-width: 44px;
+      padding: 4px 3px !important;
+      line-height: 1.15;
+    }
+    .mtx-sem-ht {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #065f46;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .mtx-sem-abs {
+      display: block;
+      margin-top: 2px;
+      font-size: 8px;
+      font-weight: 800;
+      color: #dc2626;
+      white-space: nowrap;
+    }
+
     .mtx-filter-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1981,7 +2038,7 @@
           <div class="sub-tabs" id="subTabAbsenWrap">
             <button type="button" class="sub-tab-btn active" id="btnSubSudahAbsen" onclick="pilihSubAbsensi_('sudah', this)">Sudah Absen (0)</button>
             <button type="button" class="sub-tab-btn" id="btnSubBelumAbsen" onclick="pilihSubAbsensi_('belum', this)">Belum Absen (0)</button>
-            <button type="button" class="sub-tab-btn" id="btnSubMatriksAbsen" style="display:none;" onclick="pilihSubAbsensi_('matriks', this)">Matriks Bulanan</button>
+            <button type="button" class="sub-tab-btn" id="btnSubMatriksAbsen" style="display:none;" onclick="pilihSubAbsensi_('matriks', this)">Rekap Matriks</button>
           </div>
 
           <div id="panelSudahAbsen">
@@ -2004,21 +2061,39 @@
             <div class="mtx-toolbar-card">
               <div class="mtx-toolbar-head">
                 <div>
-                  <div class="mtx-toolbar-title">Rekap Matriks Absensi Bulanan</div>
+                  <div class="mtx-toolbar-title" id="judulMatriksToolbar">Rekap Matriks Absensi</div>
                   <div class="mtx-toolbar-sub" id="subJudulMatriks">Format Siap Cetak PDF Landscape &amp; Excel</div>
                 </div>
                 <span class="mtx-scope-pill" id="pillScopeMatriks">-</span>
               </div>
-              <div class="mtx-filter-grid">
-                <input type="month" id="inpBulanMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksBulanan_(false)" />
-                <select id="selKelasMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksBulanan_(false)">
+
+              <div class="mtx-mode-switch" id="mtxModeSwitch">
+                <button type="button" class="mtx-mode-btn active" id="btnModeMtxBulan" onclick="pilihModeMatriks_('bulanan', this)">📅 Per Bulan</button>
+                <button type="button" class="mtx-mode-btn" id="btnModeMtxSem" onclick="pilihModeMatriks_('semester', this)">🎓 Per Semester</button>
+              </div>
+
+              <div class="mtx-filter-grid" id="filterMtxBulanan">
+                <input type="month" id="inpBulanMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksAktif_(false)" />
+                <select id="selKelasMatriks" class="mtx-ctrl-input" onchange="sinkronKelasMatriks_(this.value)">
                   <option value="SEMUA">Memuat kelas...</option>
                 </select>
               </div>
+
+              <div class="mtx-filter-sem-grid" id="filterMtxSemester" style="display:none;">
+                <select id="selTaMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksAktif_(false)"></select>
+                <select id="selSemMatriks" class="mtx-ctrl-input" onchange="muatRekapMatriksAktif_(false)">
+                  <option value="GANJIL">Semester Ganjil (Jul–Des)</option>
+                  <option value="GENAP">Semester Genap (Jan–Jun)</option>
+                </select>
+                <select id="selKelasMatriksSem" class="mtx-ctrl-input span-2" onchange="sinkronKelasMatriks_(this.value)">
+                  <option value="SEMUA">Memuat kelas...</option>
+                </select>
+              </div>
+
               <div class="mtx-btn-row">
-                <button type="button" id="btnCetakPdfMatriks" class="btn-mtx-pdf" disabled onclick="cetakPdfMatriksBulanan_()">🖨️ Cetak PDF</button>
-                <button type="button" id="btnUnduhXlsMatriks" class="btn-mtx-xls" disabled onclick="eksporExcelMatriksBulanan_()">📊 Excel (.xls)</button>
-                <button type="button" id="btnRefreshMatriks" class="btn-mtx-ref" onclick="muatRekapMatriksBulanan_(true)" title="Segarkan Data">&#8635;</button>
+                <button type="button" id="btnCetakPdfMatriks" class="btn-mtx-pdf" disabled onclick="cetakPdfMatriksAktif_()">🖨️ Cetak PDF</button>
+                <button type="button" id="btnUnduhXlsMatriks" class="btn-mtx-xls" disabled onclick="eksporExcelMatriksAktif_()">📊 Excel (.xls)</button>
+                <button type="button" id="btnRefreshMatriks" class="btn-mtx-ref" onclick="muatRekapMatriksAktif_(true)" title="Segarkan Data">&#8635;</button>
               </div>
             </div>
 
@@ -2030,14 +2105,14 @@
             </div>
 
             <div id="wadahMatriksBulanan">
-              <div class="empty-box">Pilih bulan untuk memuat Rekap Matriks Absensi Bulanan.</div>
+              <div class="empty-box">Pilih bulan atau semester untuk memuat Rekap Matriks Absensi.</div>
             </div>
 
-            <div class="mtx-legend-bar">
+            <div class="mtx-legend-bar" id="legendMatriksBar">
               <span class="mtx-leg-it"><span class="mtx-code mc-H">H</span> Hadir</span>
               <span class="mtx-leg-it"><span class="mtx-code mc-T">T</span> Terlambat</span>
-              <span class="mtx-leg-it"><span class="mtx-code mc-I">I</span> Izin</span>
               <span class="mtx-leg-it"><span class="mtx-code mc-S">S</span> Sakit</span>
+              <span class="mtx-leg-it"><span class="mtx-code mc-I">I</span> Izin</span>
               <span class="mtx-leg-it"><span class="mtx-code mc-A">A</span> Alpha</span>
             </div>
           </div>
@@ -2616,7 +2691,7 @@
           { lbl: 'Rekap<br/>Absensi',     cls: 'sq-pink',   svg: ikon.rapor,   fn: "pindahTabGuru_('absensi')" }
         ];
         if (role === 'OP' || punyaWalas) {
-          menu.push({ lbl: 'Matriks<br/>Bulanan',   cls: 'sq-green', svg: ikon.matriks, fn: "bukaRekapMatriksBulanan_()" });
+          menu.push({ lbl: 'Matriks<br/>Absensi',   cls: 'sq-green', svg: ikon.matriks, fn: "bukaRekapMatriksBulanan_()" });
           menu.push({ lbl: 'Kunci<br/>Perangkat',   cls: 'sq-slate', svg: ikon.kunci,   fn: "bukaKelolaPerangkat_()" });
         }
         if (role === 'OP') {
@@ -3761,12 +3836,14 @@
       document.getElementById('panelBelumAbsen').style.display     = (mode === 'belum')   ? 'block' : 'none';
       document.getElementById('panelMatriksBulanan').style.display = (mode === 'matriks') ? 'block' : 'none';
       if (mode === 'belum') renderRadarBelumAbsen_();
-      if (mode === 'matriks') muatRekapMatriksBulanan_(false);
+      if (mode === 'matriks') muatRekapMatriksAktif_(false);
     }
 
-    // ================= REKAP MATRIKS ABSENSI BULANAN (PDF LANDSCAPE & EXCEL) =================
+    // ================= REKAP MATRIKS ABSENSI (PER BULAN & PER SEMESTER — PDF & EXCEL) =================
+    let modeMatriksAktif = 'bulanan';
     let dataMatriksBulanan = null;
-    let matriksKelasInit = false;
+    let dataMatriksSemester = null;
+    let matriksKelasTerpilih = 'SEMUA';
 
     function bukaRekapMatriksBulanan_() {
       pindahTabGuru_('absensi');
@@ -3774,24 +3851,104 @@
       pilihSubAbsensi_('matriks', btn);
     }
 
+    function pilihModeMatriks_(mode, btnEl) {
+      modeMatriksAktif = (mode === 'semester') ? 'semester' : 'bulanan';
+      document.querySelectorAll('#mtxModeSwitch .mtx-mode-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('filterMtxBulanan').style.display  = (modeMatriksAktif === 'bulanan')  ? 'grid' : 'none';
+      document.getElementById('filterMtxSemester').style.display = (modeMatriksAktif === 'semester') ? 'grid' : 'none';
+      const jdl = document.getElementById('judulMatriksToolbar');
+      if (jdl) {
+        jdl.textContent = (modeMatriksAktif === 'semester')
+          ? 'Rekap Absensi Per Semester (Rapor)'
+          : 'Rekap Matriks Absensi Bulanan';
+      }
+      muatRekapMatriksAktif_(false);
+    }
+
+    function sinkronKelasMatriks_(val) {
+      matriksKelasTerpilih = val || 'SEMUA';
+      const s1 = document.getElementById('selKelasMatriks');
+      const s2 = document.getElementById('selKelasMatriksSem');
+      if (s1 && s1.value !== matriksKelasTerpilih && [...s1.options].some(o => o.value === matriksKelasTerpilih)) s1.value = matriksKelasTerpilih;
+      if (s2 && s2.value !== matriksKelasTerpilih && [...s2.options].some(o => o.value === matriksKelasTerpilih)) s2.value = matriksKelasTerpilih;
+      muatRekapMatriksAktif_(false);
+    }
+
     function siapkanKontrolMatriksBulanan_() {
+      const isoToday = ambilIsoHariIniWIB_();
+      const thnKini = parseInt(isoToday.slice(0, 4), 10) || new Date().getFullYear();
+      const blnKini = parseInt(isoToday.slice(5, 7), 10) || (new Date().getMonth() + 1);
+
       const inpBln = document.getElementById('inpBulanMatriks');
       if (inpBln && !inpBln.value) {
-        inpBln.value = ambilIsoHariIniWIB_().slice(0, 7);
+        inpBln.value = isoToday.slice(0, 7);
       }
+
+      const selTa = document.getElementById('selTaMatriks');
+      if (selTa && !selTa.options.length) {
+        const taAktifStart = (blnKini >= 7) ? thnKini : (thnKini - 1);
+        const taList = [taAktifStart - 1, taAktifStart, taAktifStart + 1];
+        selTa.innerHTML = taList.map(t => `<option value="${t}/${t + 1}">TA ${t}/${t + 1}</option>`).join('');
+        selTa.value = taAktifStart + '/' + (taAktifStart + 1);
+      }
+
+      const selSem = document.getElementById('selSemMatriks');
+      if (selSem && !selSem.dataset.init) {
+        selSem.dataset.init = '1';
+        selSem.value = (blnKini >= 7) ? 'GANJIL' : 'GENAP';
+      }
+
       const role = (sesiGuru && sesiGuru.role) || 'GURU';
       const isFull = (role === 'OP' || role === 'KAMAD');
       const pill = document.getElementById('pillScopeMatriks');
-      const sel  = document.getElementById('selKelasMatriks');
+      const sel1 = document.getElementById('selKelasMatriks');
+      const sel2 = document.getElementById('selKelasMatriksSem');
       if (pill) {
         pill.textContent = isFull
           ? 'Semua Kelas (OP/Kamad)'
           : ('Khusus Walas ' + ((sesiGuru && sesiGuru.waliKelas) || '-'));
       }
-      if (sel && !isFull && sesiGuru && sesiGuru.waliKelas) {
-        sel.innerHTML = `<option value="${esc_(sesiGuru.waliKelas)}">Kelas ${esc_(sesiGuru.waliKelas)}</option>`;
-        sel.disabled = true;
+      if (!isFull && sesiGuru && sesiGuru.waliKelas) {
+        const optW = `<option value="${esc_(sesiGuru.waliKelas)}">Kelas ${esc_(sesiGuru.waliKelas)}</option>`;
+        if (sel1) { sel1.innerHTML = optW; sel1.disabled = true; }
+        if (sel2) { sel2.innerHTML = optW; sel2.disabled = true; }
       }
+    }
+
+    function sinkronOpsiDropdownKelasMatriks_(dataObj) {
+      const sel1 = document.getElementById('selKelasMatriks');
+      const sel2 = document.getElementById('selKelasMatriksSem');
+      [sel1, sel2].forEach(selKls => {
+        if (!selKls) return;
+        if (dataObj.isFullAccess) {
+          selKls.disabled = false;
+          const opsi = Array.isArray(dataObj.daftarKelas) ? dataObj.daftarKelas : [];
+          selKls.innerHTML = '<option value="SEMUA">Semua Kelas (' + opsi.length + ' Rombel)</option>'
+            + opsi.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
+          selKls.value = dataObj.kelasTerpilih || 'SEMUA';
+        } else {
+          const kW = dataObj.kelasTerpilih || ((sesiGuru && sesiGuru.waliKelas) || '-');
+          selKls.innerHTML = `<option value="${esc_(kW)}">Kelas ${esc_(kW)}</option>`;
+          selKls.disabled = true;
+        }
+      });
+      matriksKelasTerpilih = dataObj.kelasTerpilih || 'SEMUA';
+    }
+
+    function muatRekapMatriksAktif_(paksa) {
+      if (modeMatriksAktif === 'semester') muatRekapMatriksSemester_(paksa);
+      else muatRekapMatriksBulanan_(paksa);
+    }
+
+    function cetakPdfMatriksAktif_() {
+      if (modeMatriksAktif === 'semester') cetakPdfMatriksSemester_();
+      else cetakPdfMatriksBulanan_();
+    }
+
+    function eksporExcelMatriksAktif_() {
+      if (modeMatriksAktif === 'semester') eksporExcelMatriksSemester_();
+      else eksporExcelMatriksBulanan_();
     }
 
     async function muatRekapMatriksBulanan_(paksa) {
@@ -3799,7 +3956,6 @@
       siapkanKontrolMatriksBulanan_();
 
       const inpBln = document.getElementById('inpBulanMatriks');
-      const selKls = document.getElementById('selKelasMatriks');
       const wadah  = document.getElementById('wadahMatriksBulanan');
       const btnRef = document.getElementById('btnRefreshMatriks');
       const btnPdf = document.getElementById('btnCetakPdfMatriks');
@@ -3808,7 +3964,7 @@
       const ym = (inpBln && inpBln.value) || ambilIsoHariIniWIB_().slice(0, 7);
       const role = sesiGuru.role || 'GURU';
       const isFull = (role === 'OP' || role === 'KAMAD');
-      const kelasReq = isFull ? ((selKls && selKls.value) || 'SEMUA') : (sesiGuru.waliKelas || '');
+      const kelasReq = isFull ? (matriksKelasTerpilih || 'SEMUA') : (sesiGuru.waliKelas || '');
 
       if (btnRef) { btnRef.disabled = true; btnRef.textContent = '⏳'; }
       if (btnPdf) btnPdf.disabled = true;
@@ -3830,29 +3986,70 @@
         }
 
         dataMatriksBulanan = hasil.data;
-
-        // Sinkron opsi kelas dropdown
-        if (selKls) {
-          if (hasil.data.isFullAccess) {
-            selKls.disabled = false;
-            const opsi = Array.isArray(hasil.data.daftarKelas) ? hasil.data.daftarKelas : [];
-            selKls.innerHTML = '<option value="SEMUA">Semua Kelas (' + opsi.length + ' Rombel)</option>'
-              + opsi.map(k => `<option value="${esc_(k)}">Kelas ${esc_(k)}</option>`).join('');
-            selKls.value = hasil.data.kelasTerpilih || 'SEMUA';
-            matriksKelasInit = true;
-          } else {
-            const kW = hasil.data.kelasTerpilih || (sesiGuru.waliKelas || '-');
-            selKls.innerHTML = `<option value="${esc_(kW)}">Kelas ${esc_(kW)}</option>`;
-            selKls.disabled = true;
-          }
+        sinkronOpsiDropdownKelasMatriks_(hasil.data);
+        if (modeMatriksAktif === 'bulanan') {
+          renderMatriksBulananUI_(hasil.data);
         }
-
-        renderMatriksBulananUI_(hasil.data);
         if (paksa) showToast_('Rekap matriks ' + hasil.data.namaBulan + ' ' + hasil.data.tahun + ' diperbarui.');
       } catch (err) {
         dataMatriksBulanan = null;
         if (wadah) {
           wadah.innerHTML = `<div class="empty-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${esc_(err.message || 'Gagal memuat data.')}</div>`;
+        }
+        const kpi = document.getElementById('kpiMatriksWrap');
+        if (kpi) kpi.style.display = 'none';
+      } finally {
+        if (btnRef) { btnRef.disabled = false; btnRef.innerHTML = '&#8635;'; }
+      }
+    }
+
+    async function muatRekapMatriksSemester_(paksa) {
+      if (!sesiGuru || !sesiGuru.id) return;
+      siapkanKontrolMatriksBulanan_();
+
+      const selTa  = document.getElementById('selTaMatriks');
+      const selSem = document.getElementById('selSemMatriks');
+      const wadah  = document.getElementById('wadahMatriksBulanan');
+      const btnRef = document.getElementById('btnRefreshMatriks');
+      const btnPdf = document.getElementById('btnCetakPdfMatriks');
+      const btnXls = document.getElementById('btnUnduhXlsMatriks');
+
+      const ta  = (selTa && selTa.value) || '';
+      const sem = (selSem && selSem.value) || 'GANJIL';
+      const role = sesiGuru.role || 'GURU';
+      const isFull = (role === 'OP' || role === 'KAMAD');
+      const kelasReq = isFull ? (matriksKelasTerpilih || 'SEMUA') : (sesiGuru.waliKelas || '');
+
+      if (btnRef) { btnRef.disabled = true; btnRef.textContent = '⏳'; }
+      if (btnPdf) btnPdf.disabled = true;
+      if (btnXls) btnXls.disabled = true;
+      if (wadah) wadah.innerHTML = '<div class="empty-box">Memuat rekap absensi Semester ' + esc_(sem) + ' TA ' + esc_(ta) + '...</div>';
+
+      try {
+        const url = CONFIG_GURU.URL_WEBAPP_CBT + '?api=portal_rekap_absensi_semester'
+          + '&id=' + encodeURIComponent(sesiGuru.id)
+          + '&pass=' + encodeURIComponent(sesiGuru.passSync || '')
+          + '&ta=' + encodeURIComponent(ta)
+          + '&sem=' + encodeURIComponent(sem)
+          + '&kelas=' + encodeURIComponent(kelasReq)
+          + (paksa ? '&refresh=1' : '');
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const hasil = await res.json();
+        if (!hasil || !hasil.success || !hasil.data) {
+          throw new Error((hasil && hasil.message) || 'Gagal memuat rekap absensi per semester.');
+        }
+
+        dataMatriksSemester = hasil.data;
+        sinkronOpsiDropdownKelasMatriks_(hasil.data);
+        if (modeMatriksAktif === 'semester') {
+          renderMatriksSemesterUI_(hasil.data);
+        }
+        if (paksa) showToast_('Rekap Semester ' + hasil.data.semester + ' TA ' + hasil.data.tahunAjaran + ' diperbarui.');
+      } catch (err) {
+        dataMatriksSemester = null;
+        if (wadah) {
+          wadah.innerHTML = `<div class="empty-box" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">${esc_(err.message || 'Gagal memuat data semester.')}</div>`;
         }
         const kpi = document.getElementById('kpiMatriksWrap');
         if (kpi) kpi.style.display = 'none';
@@ -3901,7 +4098,6 @@
       const setMinggu = new Set(d.mingguList || []);
       const jmlHari = Number(d.jumlahHari) || 30;
 
-      // Header hari 1..jmlHari
       let thHari = '';
       for (let day = 1; day <= jmlHari; day++) {
         const isSun = setMinggu.has(day);
@@ -3931,8 +4127,8 @@
             ${tds}
             <td class="td-sum" style="color:#065f46;">${s.H}</td>
             <td class="td-sum" style="color:#b45309;">${s.T}</td>
-            <td class="td-sum" style="color:#0369a1;">${s.I}</td>
             <td class="td-sum" style="color:#be123c;">${s.S}</td>
+            <td class="td-sum" style="color:#0369a1;">${s.I}</td>
             <td class="td-sum" style="color:#dc2626;">${s.A}</td>
             <td class="td-pct">${pctStr}</td>
           </tr>`;
@@ -3956,8 +4152,105 @@
                     ${thHari}
                     <th class="th-sum">H</th>
                     <th class="th-sum">T</th>
-                    <th class="th-sum">I</th>
                     <th class="th-sum">S</th>
+                    <th class="th-sum">I</th>
+                    <th class="th-sum">A</th>
+                    <th class="th-sum">%</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderMatriksSemesterUI_(d) {
+      const wadah  = document.getElementById('wadahMatriksBulanan');
+      const kpi    = document.getElementById('kpiMatriksWrap');
+      const btnPdf = document.getElementById('btnCetakPdfMatriks');
+      const btnXls = document.getElementById('btnUnduhXlsMatriks');
+      const sub    = document.getElementById('subJudulMatriks');
+
+      const kelompok = Array.isArray(d.kelompokKelas) ? d.kelompokKelas : [];
+      const bulanList = Array.isArray(d.bulanList) ? d.bulanList : [];
+      const tg = d.totalGlobal || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+
+      if (sub) {
+        sub.textContent = 'Sem. ' + esc_(d.semester) + ' TA ' + esc_(d.tahunAjaran) + ' • ' + kelompok.length + ' Rombel (' + tg.siswa + ' Siswa)';
+      }
+
+      if (kpi) {
+        kpi.style.display = kelompok.length ? 'grid' : 'none';
+        document.getElementById('kpiMtxPct').textContent = (tg.persen || 0) + '%';
+        document.getElementById('kpiMtxHT').textContent  = (tg.H || 0) + (tg.T || 0);
+        document.getElementById('kpiMtxIS').textContent  = (tg.I || 0) + (tg.S || 0);
+        document.getElementById('kpiMtxA').textContent   = (tg.A || 0);
+      }
+
+      if (!kelompok.length) {
+        if (btnPdf) btnPdf.disabled = true;
+        if (btnXls) btnXls.disabled = true;
+        if (wadah) wadah.innerHTML = '<div class="empty-box">Tidak ada data siswa pada kelas yang dipilih.</div>';
+        return;
+      }
+
+      if (btnPdf) btnPdf.disabled = false;
+      if (btnXls) btnXls.disabled = false;
+
+      const thBulan = bulanList.map(b => `<th style="min-width:44px;">${esc_(b.label)}<div style="font-size:7.5px;opacity:0.82;font-weight:700;">${esc_(b.tahun)}</div></th>`).join('');
+
+      wadah.innerHTML = kelompok.map(klsObj => {
+        const sList = klsObj.siswa || [];
+        const sum = klsObj.summary || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+
+        const rowsHtml = sList.length ? sList.map((s, idx) => {
+          const tdsBln = bulanList.map(b => {
+            const bm = (s.perBulan && s.perBulan[b.ym]) || { H: 0, T: 0, I: 0, S: 0, A: 0, ht: 0, abs: 0 };
+            const totB = bm.ht + bm.abs;
+            if (totB === 0) return '<td class="mtx-sem-cell"><span class="mc-empty">·</span></td>';
+            const absParts = [];
+            if (bm.S > 0) absParts.push('S' + bm.S);
+            if (bm.I > 0) absParts.push('I' + bm.I);
+            if (bm.A > 0) absParts.push('A' + bm.A);
+            const absTag = absParts.length ? `<span class="mtx-sem-abs">${absParts.join(' ')}</span>` : '';
+            return `<td class="mtx-sem-cell"><span class="mtx-sem-ht">${bm.ht}</span>${absTag}</td>`;
+          }).join('');
+
+          const pctStr = (s.persen !== null && s.persen !== undefined) ? (s.persen + '%') : '-';
+          return `<tr>
+            <td class="col-no">${idx + 1}</td>
+            <td class="col-nama" title="${esc_(s.nama)}">${esc_(s.nama)}</td>
+            ${tdsBln}
+            <td class="td-sum" style="color:#065f46;">${s.H}</td>
+            <td class="td-sum" style="color:#b45309;">${s.T}</td>
+            <td class="td-sum" style="color:#be123c;">${s.S}</td>
+            <td class="td-sum" style="color:#0369a1;">${s.I}</td>
+            <td class="td-sum" style="color:#dc2626;">${s.A}</td>
+            <td class="td-pct">${pctStr}</td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="${bulanList.length + 8}" style="padding:14px;color:#64748b;font-weight:700;">Belum ada siswa di kelas ini.</td></tr>`;
+
+        return `
+          <div class="mtx-class-block">
+            <div class="mtx-class-head">
+              <div>
+                <div class="mtx-class-title">Kelas ${esc_(klsObj.kelas)} <span style="font-weight:600;color:#64748b;">(${sum.siswa} Siswa)</span></div>
+                <div class="mtx-class-walas">Wali Kelas: ${esc_(klsObj.waliKelas || '-')} • Sem. ${esc_(d.semester)} ${esc_(d.tahunAjaran)}</div>
+              </div>
+              <span class="mtx-class-badge">${sum.persen}% Hadir</span>
+            </div>
+            <div class="mtx-scroll">
+              <table class="mtx-table">
+                <thead>
+                  <tr>
+                    <th class="col-no">No</th>
+                    <th class="col-nama">Nama Peserta Didik</th>
+                    ${thBulan}
+                    <th class="th-sum">H</th>
+                    <th class="th-sum">T</th>
+                    <th class="th-sum">S</th>
+                    <th class="th-sum">I</th>
                     <th class="th-sum">A</th>
                     <th class="th-sum">%</th>
                   </tr>
@@ -4002,8 +4295,8 @@
             ${tds}
             <td class="pr-sum">${s.H}</td>
             <td class="pr-sum">${s.T}</td>
-            <td class="pr-sum">${s.I}</td>
             <td class="pr-sum">${s.S}</td>
+            <td class="pr-sum">${s.I}</td>
             <td class="pr-sum">${s.A}</td>
             <td class="pr-pct">${pctStr}</td>
           </tr>`;
@@ -4035,8 +4328,8 @@
                   ${thHari}
                   <th class="pr-th-sum">H</th>
                   <th class="pr-th-sum">T</th>
-                  <th class="pr-th-sum">I</th>
                   <th class="pr-th-sum">S</th>
+                  <th class="pr-th-sum">I</th>
                   <th class="pr-th-sum">A</th>
                   <th class="pr-th-sum">%</th>
                 </tr>
@@ -4047,8 +4340,8 @@
                   <td colspan="${jmlHari + 3}" style="text-align:right;font-weight:800;padding-right:6px;background:#f1f5f9;">TOTAL REKAP KELAS ${esc_(klsObj.kelas)}</td>
                   <td class="pr-sum">${sum.H}</td>
                   <td class="pr-sum">${sum.T}</td>
-                  <td class="pr-sum">${sum.I}</td>
                   <td class="pr-sum">${sum.S}</td>
+                  <td class="pr-sum">${sum.I}</td>
                   <td class="pr-sum">${sum.A}</td>
                   <td class="pr-pct">${sum.persen}%</td>
                 </tr>
@@ -4056,7 +4349,117 @@
             </table>
 
             <div class="pr-legend">
-              Keterangan: <b>H</b> = Hadir &nbsp;•&nbsp; <b>T</b> = Terlambat &nbsp;•&nbsp; <b>I</b> = Izin &nbsp;•&nbsp; <b>S</b> = Sakit &nbsp;•&nbsp; <b>A</b> = Alpha &nbsp;•&nbsp; <b>M</b> = Hari Minggu (Libur)
+              Keterangan: <b>H</b> = Hadir &nbsp;•&nbsp; <b>T</b> = Terlambat &nbsp;•&nbsp; <b>S</b> = Sakit &nbsp;•&nbsp; <b>I</b> = Izin &nbsp;•&nbsp; <b>A</b> = Alpha &nbsp;•&nbsp; <b>M</b> = Hari Minggu (Libur)
+            </div>
+
+            <div class="pr-sign-row">
+              <div class="pr-sign-col">
+                <div>Mengetahui,</div>
+                <div style="font-weight:700;">Kepala Madrasah</div>
+                <div class="pr-sign-stage">
+                  <img class="pr-sign-stempel" src="${stempelUrl}" alt="Stempel" />
+                  <img class="pr-sign-ttd" src="${ttdUrl}" alt="TTD" />
+                </div>
+                <div class="pr-sign-name">TUMIRAH, S.Pd.</div>
+              </div>
+              <div class="pr-sign-col">
+                <div>Pinggir, ${esc_(d.dicetakTgl || '-')}</div>
+                <div style="font-weight:700;">Wali Kelas ${esc_(klsObj.kelas)}</div>
+                <div class="pr-sign-stage"></div>
+                <div class="pr-sign-name">${esc_(klsObj.waliKelas || '........................')}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function bangunHtmlPrintSemester_(d) {
+      const logoKemenag = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_L6C8cRuk1qMk_v8G6LCjv7R72nF_9P6SgVTRwmmu0vqJcoIfinu0oMKZE_Aextix-A_sIVvnkdqjzlemqVzhyphenhyphensOKGobViRGMv5fn_QmsnSzUWfzkIGFz7jh1sk-L_JYAxGx5MKHn1h0nYnZnj_Yb20CgzV2nBjkHP1smDOpscatLKnVBAE3i1isxoeNO/s708/Kementerian_Agama_new_logo.png';
+      const stempelUrl  = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEipYhImLKJF1LQlxMNOBKFp5ohLMc2fN0uE2Y3wxQqsWTp_TS8XJkTAieqrkZFRw-V9bPEfjRw7lCVVnU7ou897-isPYT9fT8Zqn1KZ7xGQ_Zo1Xd8BgbqzeG95G4rhlLy1YSDC5jP6_GzrGcM1lwmvY5bPWONMAY7rXi8DCPfxiumPqVxfev9NHX4Gj273/s320/Stempel.png';
+      const ttdUrl      = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYZbf7KyfZBFbWSIBBmfuXmRLwgJ0lVAzDmEAN1-oLBNDU2Lc3jYg8zdZ9MT0ZcM7PN4oDYUHql_Llv4I6QwJ7hYCfVdRYHg99AtZLSrRGTAr6VQFCP_tsyPSDJe_AVGEMxAI7dhyphenhyphenBpQlpfICaQ2i92JdNGku7w4SEYB_w-YO8m4FENZa433t4cQSVfLJM/s320/ttd%20bt.png';
+
+      const bulanList = Array.isArray(d.bulanList) ? d.bulanList : [];
+      const thBln = bulanList.map(b => `<th>${esc_(b.nama)}<br/><span style="font-size:6.5pt;font-weight:600;">(Hadir / Ket.)</span></th>`).join('');
+
+      return (d.kelompokKelas || []).map(klsObj => {
+        const sList = klsObj.siswa || [];
+        const sum = klsObj.summary || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+
+        const rows = sList.map((s, idx) => {
+          const tdsB = bulanList.map(b => {
+            const bm = (s.perBulan && s.perBulan[b.ym]) || { H: 0, T: 0, I: 0, S: 0, A: 0, ht: 0, abs: 0 };
+            if (bm.ht + bm.abs === 0) return '<td style="color:#94a3b8;">-</td>';
+            const absArr = [];
+            if (bm.S > 0) absArr.push('S:' + bm.S);
+            if (bm.I > 0) absArr.push('I:' + bm.I);
+            if (bm.A > 0) absArr.push('A:' + bm.A);
+            return `<td><b>${bm.ht}</b>${absArr.length ? (' <span style="font-size:6.5pt;color:#b91c1c;">(' + absArr.join(' ') + ')</span>') : ''}</td>`;
+          }).join('');
+          const pctStr = (s.persen !== null && s.persen !== undefined) ? (s.persen + '%') : '-';
+          return `<tr>
+            <td>${idx + 1}</td>
+            <td>${esc_(s.nisn)}</td>
+            <td class="pr-nm">${esc_(s.nama)}</td>
+            <td>${s.jk && /^P/i.test(s.jk) ? 'P' : (s.jk && /^L/i.test(s.jk) ? 'L' : '-')}</td>
+            ${tdsB}
+            <td class="pr-sum pr-c-H">${s.H}</td>
+            <td class="pr-sum pr-c-T">${s.T}</td>
+            <td class="pr-sum pr-c-S">${s.S}</td>
+            <td class="pr-sum pr-c-I">${s.I}</td>
+            <td class="pr-sum pr-c-A">${s.A}</td>
+            <td class="pr-pct">${pctStr}</td>
+          </tr>`;
+        }).join('');
+
+        return `
+          <div class="pr-sheet">
+            <div class="pr-kop">
+              <img src="${logoKemenag}" alt="Kemenag" />
+              <div class="pr-kop-center">
+                <div class="pr-kop-kemenag">Kementerian Agama Republik Indonesia</div>
+                <div class="pr-kop-school">MADRASAH TSANAWIYAH (MTs) ITTIFAQ PINGGIR</div>
+                <div class="pr-kop-addr">Jl. Gajah Mada KM 11, Kel. Titian Antui, Kec. Pinggir, Kab. Bengkalis, Riau</div>
+              </div>
+              <img src="${LOGO_MADRASAH_URL}" alt="MTs Ittifaq" />
+            </div>
+
+            <div class="pr-doc-head">
+              <div class="pr-doc-title">Rekapitulasi Kehadiran Semester ${esc_(d.labelSemester)} — TA ${esc_(d.tahunAjaran)}</div>
+              <div class="pr-doc-meta">Kelas: ${esc_(klsObj.kelas)} &nbsp;|&nbsp; Jumlah Siswa: ${sum.siswa} &nbsp;|&nbsp; Rata-rata Hadir: ${sum.persen}%</div>
+            </div>
+
+            <table class="pr-table" style="font-size:8pt;">
+              <thead>
+                <tr>
+                  <th style="width:22px;">No</th>
+                  <th style="width:68px;">NISN</th>
+                  <th style="min-width:140px;text-align:left;padding-left:5px;">Nama Peserta Didik</th>
+                  <th style="width:22px;">JK</th>
+                  ${thBln}
+                  <th class="pr-th-sum">H</th>
+                  <th class="pr-th-sum">T</th>
+                  <th class="pr-th-sum">S</th>
+                  <th class="pr-th-sum">I</th>
+                  <th class="pr-th-sum">A</th>
+                  <th class="pr-th-sum">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+                <tr>
+                  <td colspan="${bulanList.length + 4}" style="text-align:right;font-weight:800;padding-right:8px;background:#f1f5f9;">TOTAL REKAP SEMESTER KELAS ${esc_(klsObj.kelas)}</td>
+                  <td class="pr-sum">${sum.H}</td>
+                  <td class="pr-sum">${sum.T}</td>
+                  <td class="pr-sum">${sum.S}</td>
+                  <td class="pr-sum">${sum.I}</td>
+                  <td class="pr-sum">${sum.A}</td>
+                  <td class="pr-pct">${sum.persen}%</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="pr-legend">
+              Keterangan: Angka pada kolom bulan menunjukkan jumlah <b>Hadir + Terlambat</b> • <b>H</b> = Hadir • <b>T</b> = Terlambat • <b>S</b> = Sakit • <b>I</b> = Izin • <b>A</b> = Alpha (Tanpa Keterangan)
             </div>
 
             <div class="pr-sign-row">
@@ -4082,7 +4485,7 @@
 
     function cetakPdfMatriksBulanan_() {
       if (!dataMatriksBulanan || !Array.isArray(dataMatriksBulanan.kelompokKelas) || !dataMatriksBulanan.kelompokKelas.length) {
-        showToast_('Data matriks belum tersedia untuk dicetak.');
+        showToast_('Data matriks bulanan belum tersedia untuk dicetak.');
         return;
       }
       const area = document.getElementById('printAreaMatriks');
@@ -4103,9 +4506,33 @@
       }, 180);
     }
 
+    function cetakPdfMatriksSemester_() {
+      if (!dataMatriksSemester || !Array.isArray(dataMatriksSemester.kelompokKelas) || !dataMatriksSemester.kelompokKelas.length) {
+        showToast_('Data rekap semester belum tersedia untuk dicetak.');
+        return;
+      }
+      const area = document.getElementById('printAreaMatriks');
+      if (!area) return;
+      area.innerHTML = bangunHtmlPrintSemester_(dataMatriksSemester);
+
+      const taSafe = String(dataMatriksSemester.tahunAjaran || '').replace(/\//g, '-');
+      const judulDoc = 'Rekap_Absensi_Semester_' + dataMatriksSemester.semester + '_' + taSafe
+        + '_' + String(dataMatriksSemester.kelasTerpilih || 'SEMUA').replace(/\s+/g, '_');
+
+      if (typeof window.AndroidApp !== 'undefined' && typeof window.AndroidApp.cetakHalaman === 'function') {
+        try { window.AndroidApp.cetakHalaman(judulDoc); return; } catch (e) {}
+      }
+      const oldTitle = document.title;
+      document.title = judulDoc;
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { document.title = oldTitle; }, 600);
+      }, 180);
+    }
+
     function eksporExcelMatriksBulanan_() {
       if (!dataMatriksBulanan || !Array.isArray(dataMatriksBulanan.kelompokKelas) || !dataMatriksBulanan.kelompokKelas.length) {
-        showToast_('Data matriks belum tersedia untuk diekspor.');
+        showToast_('Data matriks bulanan belum tersedia untuk diekspor.');
         return;
       }
       const d = dataMatriksBulanan;
@@ -4147,8 +4574,8 @@
             ${tds}
             <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#f0fdf4;">${s.H}</td>
             <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fffbeb;">${s.T}</td>
-            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#eff6ff;">${s.I}</td>
             <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fff1f2;">${s.S}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#eff6ff;">${s.I}</td>
             <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fef2f2;">${s.A}</td>
             <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#ecfdf5;color:#065f46;">${pctStr}</td>
           </tr>`;
@@ -4166,8 +4593,8 @@
               ${thDays}
               <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">H</th>
               <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">T</th>
-              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">I</th>
               <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">S</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">I</th>
               <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">A</th>
               <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">%</th>
             </tr>
@@ -4176,8 +4603,8 @@
               <td colspan="${jmlHari + 4}" style="text-align:right;font-weight:bold;background:#f1f5f9;">TOTAL KELAS ${esc_(klsObj.kelas)}</td>
               <td style="text-align:center;font-weight:bold;background:#dcfce7;">${sum.H}</td>
               <td style="text-align:center;font-weight:bold;background:#fef3c7;">${sum.T}</td>
-              <td style="text-align:center;font-weight:bold;background:#e0f2fe;">${sum.I}</td>
               <td style="text-align:center;font-weight:bold;background:#ffe4e6;">${sum.S}</td>
+              <td style="text-align:center;font-weight:bold;background:#e0f2fe;">${sum.I}</td>
               <td style="text-align:center;font-weight:bold;background:#fee2e2;">${sum.A}</td>
               <td style="text-align:center;font-weight:bold;background:#065f46;color:#fde047;">${sum.persen}%</td>
             </tr>
@@ -4195,7 +4622,94 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast_('Berkas Excel (.xls) berhasil diunduh.');
+      showToast_('Berkas Excel Bulanan (.xls) berhasil diunduh.');
+    }
+
+    function eksporExcelMatriksSemester_() {
+      if (!dataMatriksSemester || !Array.isArray(dataMatriksSemester.kelompokKelas) || !dataMatriksSemester.kelompokKelas.length) {
+        showToast_('Data rekap semester belum tersedia untuk diekspor.');
+        return;
+      }
+      const d = dataMatriksSemester;
+      const bulanList = Array.isArray(d.bulanList) ? d.bulanList : [];
+      const colTotal = bulanList.length + 10;
+
+      let tablesHtml = '';
+      d.kelompokKelas.forEach(klsObj => {
+        const sum = klsObj.summary || { siswa: 0, H: 0, T: 0, I: 0, S: 0, A: 0, persen: 0 };
+        const thBln = bulanList.map(b => `<th style="background:#065f46;color:#ffffff;border:1px solid #94a3b8;text-align:center;">${esc_(b.nama)} ${esc_(b.tahun)}</th>`).join('');
+
+        const rows = (klsObj.siswa || []).map((s, idx) => {
+          const tdsB = bulanList.map(b => {
+            const bm = (s.perBulan && s.perBulan[b.ym]) || { H: 0, T: 0, I: 0, S: 0, A: 0, ht: 0, abs: 0 };
+            if (bm.ht + bm.abs === 0) return '<td style="border:1px solid #cbd5e1;text-align:center;color:#94a3b8;">-</td>';
+            const absArr = [];
+            if (bm.S > 0) absArr.push('S:' + bm.S);
+            if (bm.I > 0) absArr.push('I:' + bm.I);
+            if (bm.A > 0) absArr.push('A:' + bm.A);
+            const txt = bm.ht + (absArr.length ? (' (' + absArr.join(' ') + ')') : '');
+            return `<td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#f8fafc;">${txt}</td>`;
+          }).join('');
+
+          const pctStr = (s.persen !== null && s.persen !== undefined) ? (s.persen + '%') : '-';
+          return `<tr>
+            <td style="border:1px solid #cbd5e1;text-align:center;">${idx + 1}</td>
+            <td style="border:1px solid #cbd5e1;mso-number-format:'\\@';">${esc_(s.nisn)}</td>
+            <td style="border:1px solid #cbd5e1;font-weight:bold;">${esc_(s.nama)}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;">${esc_(s.jk || '-')}</td>
+            ${tdsB}
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#dcfce7;color:#065f46;">${s.H}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fef3c7;color:#b45309;">${s.T}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#ffe4e6;color:#be123c;">${s.S}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#e0f2fe;color:#0369a1;">${s.I}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#fee2e2;color:#dc2626;">${s.A}</td>
+            <td style="border:1px solid #cbd5e1;text-align:center;font-weight:bold;background:#ecfdf5;color:#065f46;">${pctStr}</td>
+          </tr>`;
+        }).join('');
+
+        tablesHtml += `
+          <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:10pt;margin-bottom:24px;">
+            <tr><td colspan="${colTotal}" style="font-size:13pt;font-weight:bold;background:#022c22;color:#fde047;text-align:center;">REKAP ABSENSI PER SEMESTER — MTs ITTIFAQ PINGGIR</td></tr>
+            <tr><td colspan="${colTotal}" style="font-weight:bold;background:#ecfdf5;color:#064e3b;">Kelas: ${esc_(klsObj.kelas)} | Semester: ${esc_(d.labelSemester)} | TA: ${esc_(d.tahunAjaran)} | Wali Kelas: ${esc_(klsObj.waliKelas || '-')} | Rata-rata Hadir: ${sum.persen}%</td></tr>
+            <tr>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">No</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">NISN</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">Nama Peserta Didik</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">JK</th>
+              ${thBln}
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">H</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">T</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">S</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">I</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">A</th>
+              <th style="background:#022c22;color:#fde047;border:1px solid #94a3b8;">%</th>
+            </tr>
+            ${rows}
+            <tr>
+              <td colspan="${bulanList.length + 4}" style="text-align:right;font-weight:bold;background:#f1f5f9;">TOTAL SEMESTER KELAS ${esc_(klsObj.kelas)}</td>
+              <td style="text-align:center;font-weight:bold;background:#dcfce7;">${sum.H}</td>
+              <td style="text-align:center;font-weight:bold;background:#fef3c7;">${sum.T}</td>
+              <td style="text-align:center;font-weight:bold;background:#ffe4e6;">${sum.S}</td>
+              <td style="text-align:center;font-weight:bold;background:#e0f2fe;">${sum.I}</td>
+              <td style="text-align:center;font-weight:bold;background:#fee2e2;">${sum.A}</td>
+              <td style="text-align:center;font-weight:bold;background:#065f46;color:#fde047;">${sum.persen}%</td>
+            </tr>
+          </table><br/>`;
+      });
+
+      const taSafe = String(d.tahunAjaran || '').replace(/\//g, '-');
+      const xlsDoc = `\uFEFF<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"/></head><body>${tablesHtml}</body></html>`;
+      const blob = new Blob([xlsDoc], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_Absensi_Semester_' + d.semester + '_' + taSafe + '_' + String(d.kelasTerpilih || 'SEMUA').replace(/\s+/g, '_') + '.xls';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast_('Berkas Excel Semester (.xls) berhasil diunduh.');
     }
 
     function siapkanKelasRadar_() {
@@ -5034,6 +5548,11 @@ ${tagar}`;
         setTimeout(() => prosesAntreanAbsenLatar_(), 900);
       }
       setTimeout(() => muatBeritaGuruDariServer_(false, true), 650);
+    }
+
+    // Daftarkan Service Worker Terpadu sejak awal (Proteksi halaman offline elegan + Web Push)
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./firebase-messaging-sw.js').catch(() => {});
     }
   </script>
 </body>
