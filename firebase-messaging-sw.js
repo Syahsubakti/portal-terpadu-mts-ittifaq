@@ -3,13 +3,13 @@
 // 1. Proteksi Offline Elegan (Menampilkan ./offline.html, tanpa URL GitHub)
 // 2. Notifikasi Layar Kunci FCM Web Push (iPhone PWA & Browser)
 // =========================================================================
-const CACHE_OFFLINE_NAME = 'mti-portal-offline-v2';
+const CACHE_OFFLINE_NAME = 'mti-portal-offline-v3';
 const OFFLINE_PAGE_URL   = './offline.html';
 
 self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_OFFLINE_NAME).then(function(cache) {
-      return cache.addAll([OFFLINE_PAGE_URL]);
+      return cache.add(new Request(OFFLINE_PAGE_URL, { cache: 'reload' }));
     }).catch(function() {})
   );
   self.skipWaiting();
