@@ -3,92 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#022c22" />
-  <title>Koneksi Terputus - Portal MTs ITTIFAQ PINGGIR</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>Koneksi Terputus - MTs ITTIFAQ PINGGIR</title>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      background: linear-gradient(155deg, #022c22 0%, #064e3b 48%, #047857 100%);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
-      overflow-x: hidden;
+      background: linear-gradient(165deg, #ffffff 0%, #f5fbf8 58%, #edf8f2 100%);
+      color: #022c22;
+      -webkit-font-smoothing: antialiased;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
     }
 
-    /* Pola Islami Geometris Halus di Latar Belakang */
-    .bg-pattern {
+    /* Corak Hijau Bermotif Islami Transparan Halus Penuh Satu Layar */
+    .bg-motif {
       position: fixed;
       inset: 0;
-      opacity: 0.08;
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fde047' stroke-width='1.1'%3E%3Cpath d='M32 4L40 24L60 32L40 40L32 60L24 40L4 32L24 24Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 64px 64px;
-    }
-    .bg-glow {
-      position: fixed;
-      top: -90px;
-      right: -70px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.22) 0%, rgba(16, 185, 129, 0.06) 55%, transparent 75%);
-      pointer-events: none;
-    }
-    .bg-glow-2 {
-      position: fixed;
-      bottom: -100px;
-      left: -80px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, transparent 72%);
-      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%23065f46' stroke-width='1.2'%3E%3Cpath d='M34 4L42.5 25.5L64 34L42.5 42.5L34 64L25.5 42.5L4 34L25.5 25.5Z'/%3E%3Ccircle cx='34' cy='34' r='6.5'/%3E%3Cpath d='M0 0L12 12M68 0L56 12M0 68L12 56M68 68L56 56' opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 68px 68px;
     }
 
-    .card {
+    /* Cahaya Lembut Zamrud & Emas di Sudut */
+    .bg-aura-top {
+      position: fixed;
+      top: -120px;
+      right: -100px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(251, 191, 36, 0.08) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-aura-bot {
+      position: fixed;
+      bottom: -130px;
+      left: -100px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 95, 70, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Garis Aksen Tipis di Tepian Atas Layar */
+    .top-stripe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #065f46 0%, #10b981 45%, #fbbf24 75%, #065f46 100%);
+      z-index: 5;
+    }
+
+    /* Wadah Penuh Satu Halaman Tanpa Scroll */
+    .page-shell {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 390px;
-      background: rgba(255, 255, 255, 0.97);
-      color: #0f172a;
-      border-radius: 28px;
-      padding: 28px 24px 24px;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
       text-align: center;
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
-      box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.48), 0 0 0 4px rgba(255, 255, 255, 0.12);
     }
 
-    .top-bar-accent {
-      width: 56px;
-      height: 4.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #059669 0%, #fbbf24 50%, #059669 100%);
-      margin: 0 auto 18px;
-    }
-
-    .brand-pill {
+    .brand-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      background: rgba(236, 253, 245, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.25);
       color: #065f46;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 18px;
     }
     .brand-dot {
       width: 7px;
@@ -97,92 +113,76 @@
       background: #f59e0b;
     }
 
-    .icon-stage {
+    .center-stage {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-box {
       position: relative;
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 18px;
+      width: clamp(78px, 20vw, 96px);
+      height: clamp(78px, 20vw, 96px);
       border-radius: 26px;
       background: linear-gradient(145deg, #022c22 0%, #065f46 60%, #047857 100%);
       border: 2px solid #fbbf24;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 14px 28px -8px rgba(6, 78, 59, 0.45);
+      margin-bottom: 22px;
+      box-shadow: 0 18px 34px -12px rgba(6, 78, 59, 0.36);
     }
-    .icon-stage::after {
+    .icon-box::after {
       content: '';
       position: absolute;
-      inset: -8px;
-      border-radius: 32px;
-      border: 1.5px dashed rgba(217, 119, 6, 0.35);
-      animation: pulseRing 2.6s ease-in-out infinite;
+      inset: -9px;
+      border-radius: 33px;
+      border: 1.5px dashed rgba(6, 95, 70, 0.22);
+      animation: softPulse 2.8s ease-in-out infinite;
     }
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
       50%      { transform: scale(1.06); opacity: 0.25; }
     }
 
     h1 {
       margin: 0 0 8px;
-      font-size: 20px;
+      font-size: clamp(20px, 5.5vw, 24px);
       font-weight: 800;
       color: #022c22;
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
 
-    .desc {
+    .subtitle {
       margin: 0 0 18px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       color: #475569;
-      line-height: 1.58;
+      line-height: 1.5;
+      max-width: 280px;
     }
 
-    .tips-box {
-      text-align: left;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #334155;
-      line-height: 1.55;
-    }
-    .tips-title {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #065f46;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 5px;
-    }
-    .tips-list {
-      margin: 0;
-      padding-left: 16px;
-    }
-    .tips-list li { margin-bottom: 3px; }
-    .tips-list li:last-child { margin-bottom: 0; }
-
-    .status-chip {
+    .status-line {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 7px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: #fef2f2;
+      background: rgba(254, 242, 242, 0.92);
       border: 1px solid #fecaca;
       color: #b91c1c;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
-    .status-chip.online {
-      background: #dcfce7;
+    .status-line.online {
+      background: rgba(220, 252, 231, 0.95);
       border-color: #86efac;
       color: #047857;
     }
@@ -191,14 +191,18 @@
       height: 7px;
       border-radius: 50%;
       background: #dc2626;
+      flex-shrink: 0;
     }
-    .status-chip.online .status-dot { background: #16a34a; }
+    .status-line.online .status-dot {
+      background: #16a34a;
+    }
 
     .btn-retry {
       width: 100%;
-      padding: 13.5px 16px;
+      max-width: 260px;
+      padding: 14px 20px;
       border: none;
-      border-radius: 15px;
+      border-radius: 16px;
       background: linear-gradient(135deg, #065f46 0%, #047857 100%);
       color: #fde047;
       font-family: inherit;
@@ -209,107 +213,74 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 12px 24px -8px rgba(4, 120, 87, 0.52);
+      box-shadow: 0 12px 24px -8px rgba(4, 120, 87, 0.45);
       transition: transform 0.14s ease, opacity 0.14s ease;
     }
     .btn-retry:active { transform: scale(0.97); }
     .btn-retry:disabled { opacity: 0.7; cursor: wait; }
 
-    .btn-back {
-      width: 100%;
-      margin-top: 9px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-back:active { transform: scale(0.98); background: #f8fafc; }
-
-    .foot-note {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px dashed #e2e8f0;
-      font-size: 10.5px;
+    .foot-brand {
+      font-size: 11px;
       font-weight: 700;
       color: #64748b;
+      letter-spacing: 0.04em;
     }
   </style>
 </head>
 <body>
-  <div class="bg-pattern"></div>
-  <div class="bg-glow"></div>
-  <div class="bg-glow-2"></div>
+  <div class="top-stripe"></div>
+  <div class="bg-motif"></div>
+  <div class="bg-aura-top"></div>
+  <div class="bg-aura-bot"></div>
 
-  <main class="card">
-    <div class="top-bar-accent"></div>
-
-    <div class="brand-pill">
+  <main class="page-shell">
+    <div class="brand-tag">
       <span class="brand-dot"></span>
-      <span>Portal Terpadu MTs ITTIFAQ</span>
+      <span>Portal MTs ITTIFAQ</span>
     </div>
 
-    <div class="icon-stage" aria-hidden="true">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5 12.55a11 11 0 0 1 14.08 0" opacity="0.4"/>
-        <path d="M1.42 9a16 16 0 0 1 21.16 0" opacity="0.25"/>
-        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" opacity="0.7"/>
-        <circle cx="12" cy="20" r="1.2" fill="#fde047" stroke="none"/>
-        <line x1="3" y1="3" x2="21" y2="21" stroke="#ffffff" stroke-width="2.4"/>
-      </svg>
-    </div>
+    <section class="center-stage">
+      <div class="icon-box" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" opacity="0.4"/>
+          <path d="M1.42 9a16 16 0 0 1 21.16 0" opacity="0.24"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" opacity="0.72"/>
+          <circle cx="12" cy="20" r="1.25" fill="#fde047" stroke="none"/>
+          <line x1="3" y1="3" x2="21" y2="21" stroke="#ffffff" stroke-width="2.4"/>
+        </svg>
+      </div>
 
-    <h1>Koneksi Internet Terputus</h1>
-    <p class="desc">
-      Portal MTs Ittifaq Pinggir belum dapat terhubung ke server madrasah. Periksa paket data seluler atau jaringan Wi-Fi pada perangkat.
-    </p>
+      <h1>Koneksi Terputus</h1>
+      <p class="subtitle">Aktifkan data seluler atau Wi-Fi, lalu muat ulang.</p>
 
-    <div id="statusChip" class="status-chip">
-      <span class="status-dot"></span>
-      <span id="statusTxt">Status: Sedang Offline</span>
-    </div>
+      <div id="statusLine" class="status-line">
+        <span class="status-dot"></span>
+        <span id="statusTxt">Sedang Offline</span>
+      </div>
 
-    <div class="tips-box">
-      <div class="tips-title">Langkah Cepat</div>
-      <ul class="tips-list">
-        <li>Pastikan Data Seluler atau Wi-Fi dalam keadaan aktif.</li>
-        <li>Matikan Mode Pesawat bila sedang aktif.</li>
-        <li>Halaman akan memuat ulang otomatis begitu sinyal kembali stabil.</li>
-      </ul>
-    </div>
+      <button type="button" id="btnRetry" class="btn-retry" onclick="cobaMuatUlang_()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+        <span id="btnRetryTxt">Coba Muat Ulang</span>
+      </button>
+    </section>
 
-    <button type="button" id="btnRetry" class="btn-retry" onclick="cobaMuatUlang_()">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-        <polyline points="21 3 21 9 15 9"/>
-      </svg>
-      <span id="btnRetryTxt">Coba Muat Ulang</span>
-    </button>
-
-    <button type="button" id="btnKembali" class="btn-back" style="display:none;" onclick="kembaliKeBeranda_()">
-      Kembali ke Halaman Sebelumnya
-    </button>
-
-    <div class="foot-note">
-      MTs ITTIFAQ PINGGIR • Jl. Gajah Mada KM 11, Kab. Bengkalis
-    </div>
+    <div class="foot-brand">MTs ITTIFAQ PINGGIR</div>
   </main>
 
   <script>
-    function perbaruiStatusJaringan_() {
-      const chip = document.getElementById('statusChip');
-      const txt  = document.getElementById('statusTxt');
-      if (!chip || !txt) return;
+    function perbaruiStatus_() {
+      const box = document.getElementById('statusLine');
+      const txt = document.getElementById('statusTxt');
+      if (!box || !txt) return;
       if (navigator.onLine) {
-        chip.classList.add('online');
-        txt.textContent = 'Sinyal terdeteksi — Memuat ulang...';
+        box.classList.add('online');
+        txt.textContent = 'Sinyal Kembali • Memuat...';
       } else {
-        chip.classList.remove('online');
-        txt.textContent = 'Status: Tidak Ada Koneksi Internet';
+        box.classList.remove('online');
+        txt.textContent = 'Sedang Offline';
       }
     }
 
@@ -337,25 +308,13 @@
       }, 250);
     }
 
-    function kembaliKeBeranda_() {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = './index.html';
-      }
-    }
-
     window.addEventListener('online', function() {
-      perbaruiStatusJaringan_();
+      perbaruiStatus_();
       setTimeout(cobaMuatUlang_, 600);
     });
-    window.addEventListener('offline', perbaruiStatusJaringan_);
+    window.addEventListener('offline', perbaruiStatus_);
 
-    if (window.history.length > 1 && location.protocol !== 'file:') {
-      const b = document.getElementById('btnKembali');
-      if (b) b.style.display = 'block';
-    }
-    perbaruiStatusJaringan_();
+    perbaruiStatus_();
   </script>
 </body>
 </html>
