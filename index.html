@@ -3146,8 +3146,8 @@
         </div>
       </div>
       <div class="sem-tabs" style="grid-template-columns:1fr 1fr;" id="tabSisiKP">
-        <button type="button" class="sem-tab-btn active" onclick="pilihSisiKP_('depan', this)">Tampak Depan (QR)</button>
-        <button type="button" class="sem-tab-btn" onclick="pilihSisiKP_('belakang', this)">Tampak Belakang</button>
+        <button type="button" class="sem-tab-btn active" onclick="pilihSisiKP_('depan', this)">Tampak Depan</button>
+        <button type="button" class="sem-tab-btn" onclick="pilihSisiKP_('belakang', this)">Tampak Belakang (QR)</button>
       </div>
       <div id="wadahKartuPelajar" class="kp-stage"></div>
     </div>
@@ -4927,7 +4927,7 @@ ${tagar}`;
       document.getElementById('modalInfoRingkas').classList.add('open');
     }
 
-    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v3_';
+    const STORAGE_PREFIX_KP_GAS = 'mti_portal_kp_gas_v4_';
     let htmlKartuGasAktif = '';
     let nisnKartuGasAktif = '';
 
@@ -5075,7 +5075,7 @@ ${tagar}`;
         if (berubah || paksaSegarkan) {
           pasangHtmlKartuGasKeIframe_(htmlBaru, sisiKPAktif);
         }
-        if (sub) sub.textContent = 'Tersinkron live dari GAS';
+        if (sub) sub.textContent = 'Tersinkron live dari GAS (' + (hasil.data.templateName || 'kartu-pelajar') + '.html)';
         if (paksaSegarkan) showToast('Desain Kartu Pelajar disegarkan dari server GAS.');
       } catch (err) {
         if (!htmlKartuGasAktif) {
@@ -5103,32 +5103,36 @@ ${tagar}`;
         box.innerHTML = `
           <div class="kp-card" style="width:260px;height:414px;">
             <div class="kp-pattern"></div>
-            <div class="kp-inner-frame"></div>
-            <div class="kp-front-head" style="padding:11px 11px 14px;">
-              <div class="kp-logo-circle" style="width:34px;height:34px;"><img src="${logoKemenag}" alt="Kemenag"/></div>
+            <div class="kp-front-head" style="padding:10px 11px 14px;">
+              <div class="kp-logo-circle" style="width:33px;height:33px;"><img src="${logoKemenag}" alt="Kemenag"/></div>
               <div style="flex:1;text-align:center;min-width:0;">
-                <div style="font-size:6.5px;font-weight:800;color:#fde68a;letter-spacing:0.09em;text-transform:uppercase;">Kementerian Agama RI</div>
-                <div style="font-size:10px;font-weight:900;color:#ffffff;letter-spacing:0.02em;line-height:1.15;margin-top:1px;">MTs ITTIFAQ PINGGIR</div>
-                <div style="font-size:6px;font-weight:600;color:#a7f3d0;margin-top:1px;">Jl. Gajah Mada KM 11, Kab. Bengkalis</div>
+                <div style="font-size:6.2px;font-weight:800;color:#fde68a;letter-spacing:0.08em;text-transform:uppercase;">Kementerian Agama RI</div>
+                <div style="font-size:9.8px;font-weight:900;color:#ffffff;letter-spacing:0.02em;line-height:1.15;margin-top:1px;">MTs ITTIFAQ PINGGIR</div>
               </div>
-              <div class="kp-logo-circle" style="width:34px;height:34px;"><img src="${logoMadrasah}" alt="MTs Ittifaq"/></div>
+              <div class="kp-logo-circle" style="width:33px;height:33px;"><img src="${logoMadrasah}" alt="MTs Ittifaq"/></div>
             </div>
-            <div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 15px 14px;">
+            <div style="position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 14px 12px;">
               <div class="kp-title-wrap" style="margin-top:0;width:100%;padding:0;">
                 <span class="kp-title-line"></span>
-                <span class="kp-title-big" style="font-size:13px;">KARTU PELAJAR</span>
+                <span class="kp-title-big" style="font-size:12.5px;">KARTU PELAJAR</span>
                 <span class="kp-title-line"></span>
               </div>
-              <div style="padding:3px;border-radius:13px;background:linear-gradient(135deg,#b45309,#fbbf24,#fef08a,#d97706,#065f46);box-shadow:0 8px 18px rgba(2,44,34,0.24);">
-                <div style="width:114px;height:163px;aspect-ratio:3.5/5;border-radius:10px;overflow:hidden;border:1.5px solid #ffffff;background:#e2e8f0;">
+              <div style="margin-top:7px;padding:2px;background:#ffffff;border:2px solid #0d9488;box-shadow:0 8px 16px rgba(2,44,34,0.22);">
+                <div style="width:98px;height:131px;aspect-ratio:3/4;overflow:hidden;background:#e2e8f0;">
                   <img src="${escHtml_(foto)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" alt="Foto Siswa"/>
                 </div>
               </div>
-              <div class="kp-name-capsule" style="margin:0;width:100%;padding:7px 9px;border-radius:12px;">
-                <div style="color:#ffffff;font-weight:900;font-size:11.5px;text-transform:uppercase;line-height:1.2;">${escHtml_(p.nama)}</div>
+              <div style="margin-top:9px;text-align:center;width:100%;">
+                <div style="color:#022c22;font-weight:900;font-size:11.5px;text-transform:uppercase;line-height:1.18;">${escHtml_(p.nama)}</div>
+                <div style="width:74px;height:3px;border-radius:99px;margin:4px auto 0;background:linear-gradient(90deg,#059669,#fbbf24,#0d9488);"></div>
               </div>
-              <div style="width:74px;height:74px;background:#ffffff;padding:4px;border-radius:9px;border:1.5px solid #065f46;box-shadow:0 0 0 1px rgba(251,191,36,0.6),0 4px 12px rgba(2,44,34,0.16);">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=M&margin=2&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR Absensi"/>
+              <div class="kp-bio-box" style="margin-top:8px;width:100%;border-left:3.5px solid #f59e0b;font-size:7.8px;padding:6px 8px;">
+                <table class="kp-back-table">
+                  <tr><td style="width:46px;white-space:nowrap;color:#065f46;font-weight:800;">NISN</td><td style="width:7px;color:#d97706;">:</td><td style="font-weight:800;color:#022c22;">${escHtml_(p.nisn)}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Jenis.Kel</td><td style="color:#d97706;">:</td><td>${escHtml_(p.jk || p.jenisKelamin || '-')}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
+                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
+                </table>
               </div>
             </div>
             <div class="kp-bottom-bar"></div>
@@ -5137,29 +5141,24 @@ ${tagar}`;
         box.innerHTML = `
           <div class="kp-card" style="width:260px;height:414px;">
             <div class="kp-pattern"></div>
-            <div class="kp-inner-frame"></div>
-            <div class="kp-back-head">Identitas &amp; Ketentuan</div>
-            <div class="kp-back-body">
-              <div class="kp-bio-box" style="border-left:3.5px solid #f59e0b;">
-                <table class="kp-back-table">
-                  <tr><td style="width:68px;white-space:nowrap;color:#065f46;font-weight:800;">Nama</td><td style="width:8px;color:#d97706;">:</td><td style="font-weight:800;text-transform:uppercase;color:#0f172a;">${escHtml_(p.nama)}</td></tr>
-                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">NISN</td><td style="color:#d97706;">:</td><td style="font-weight:800;color:#022c22;">${escHtml_(p.nisn)}</td></tr>
-                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Jenis Kelamin</td><td style="color:#d97706;">:</td><td>${escHtml_(p.jk || p.jenisKelamin || '-')}</td></tr>
-                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">TTL</td><td style="color:#d97706;">:</td><td>${escHtml_(p.ttl || '-')}</td></tr>
-                  <tr><td style="white-space:nowrap;color:#065f46;font-weight:800;">Alamat</td><td style="color:#d97706;">:</td><td>${escHtml_(p.alamat || '-')}</td></tr>
-                </table>
+            <div class="kp-back-head">Ketentuan &amp; Absensi QR</div>
+            <div class="kp-back-body" style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:112px;height:112px;background:#ffffff;padding:4px;border:1.5px solid #065f46;box-shadow:0 6px 14px rgba(2,44,34,0.14);margin:4px 0 6px;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=M&margin=2&data=${encodeURIComponent(p.nisn)}" style="width:100%;height:100%;display:block;" alt="QR Absensi"/>
               </div>
-              <div style="border-top:1.5px dashed rgba(6,95,70,0.35);margin:8px 0 6px;"></div>
-              <div style="font-size:8px;font-weight:900;color:#064e3b;text-transform:uppercase;margin-bottom:3px;">Ketentuan Peserta Didik:</div>
-              <ol style="margin:0;padding-left:14px;font-size:8.2px;font-weight:700;line-height:1.38;color:#1e293b;">
-                <li>Bertaqwa kepada Allah SWT dan berakhlak mulia.</li>
-                <li>Hormat dan patuh kepada orang tua serta pendidik.</li>
-                <li>Sanggup mematuhi seluruh tata tertib MTs Ittifaq Pinggir.</li>
-                <li>Kartu ini digunakan untuk identitas &amp; absensi selama aktif.</li>
-              </ol>
+              <div style="width:100%;border-top:1.5px dashed rgba(6,95,70,0.35);margin:8px 0 6px;"></div>
+              <div style="width:100%;">
+                <div style="font-size:8px;font-weight:900;color:#064e3b;text-transform:uppercase;margin-bottom:3px;">Ketentuan Peserta Didik:</div>
+                <ol style="margin:0;padding-left:14px;font-size:8.2px;font-weight:700;line-height:1.38;color:#1e293b;">
+                  <li>Bertaqwa kepada Allah SWT dan berakhlak mulia.</li>
+                  <li>Hormat dan patuh kepada orang tua serta pendidik.</li>
+                  <li>Sanggup mematuhi seluruh tata tertib MTs Ittifaq Pinggir.</li>
+                  <li>Kartu ini digunakan untuk identitas &amp; absensi selama aktif.</li>
+                </ol>
+              </div>
             </div>
             <div class="kp-back-foot" style="padding:4px 14px 14px;">
-              <div style="width:92px;padding:6px 7px;border-radius:9px;background:rgba(255,255,255,0.85);border:1px solid rgba(217,119,6,0.42);">
+              <div style="width:92px;padding:6px 7px;border-radius:9px;background:rgba(255,255,255,0.85);border:1px solid rgba(6,95,70,0.28);">
                 <div style="font-size:6.5px;font-weight:900;color:#065f46;text-transform:uppercase;margin-bottom:2px;">Kartu Resmi</div>
                 <div style="font-size:6.2px;font-weight:600;color:#475569;line-height:1.3;">Berlaku selama menjadi siswa aktif MTs Ittifaq Pinggir.</div>
               </div>
@@ -5836,6 +5835,11 @@ ${tagar}`;
     document.querySelectorAll('.sheet-backdrop').forEach(el => {
       obsScrollSiswa.observe(el, { attributes: true, attributeFilter: ['class'] });
     });
+
+    // Daftarkan Service Worker Terpadu sejak awal (Proteksi halaman offline elegan + Web Push)
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./firebase-messaging-sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
