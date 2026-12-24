@@ -2312,29 +2312,11 @@
       <div class="sheet-title-bar">
         <div>
           <div style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:#fcd34d;text-transform:uppercase;">Kendali Eksklusif OP</div>
-          <h3 id="judulModalOp">Buka Folder Operator</h3>
+          <h3 id="judulModalOp">Folder Operator Madrasah</h3>
         </div>
         <button type="button" class="btn-x" onclick="tutupModal_('modalOperator')">&times;</button>
       </div>
-      <div id="opPinStage" style="text-align:center;">
-        <p id="opPinMsg" style="margin:0;font-size:12px;color:#a7f3d0;">Masukkan 6 digit PIN Operator</p>
-        <div class="pin-dots" id="opPinDots"></div>
-        <div class="kp-grid">
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('1')">1</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('2')">2</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('3')">3</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('4')">4</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('5')">5</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('6')">6</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('7')">7</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('8')">8</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('9')">9</button>
-          <button type="button" class="kp-btn" style="font-size:13px;color:#fcd34d;" onclick="pinOpBuf='';renderPinDots_('')">C</button>
-          <button type="button" class="kp-btn" onclick="tekanPinOp_('0')">0</button>
-          <button type="button" class="kp-btn" style="font-size:13px;color:#fcd34d;" onclick="pinOpBuf=pinOpBuf.slice(0,-1);renderPinDots_('')">&#9003;</button>
-        </div>
-      </div>
-      <div id="opVaultStage" style="display:none;">
+      <div id="opVaultStage">
         <div class="op-grid" id="gridMenuOperator"></div>
       </div>
     </div>
@@ -2459,7 +2441,6 @@
 
   <script>
     const CONFIG_GURU = {
-      PIN_OPERATOR: '160188',
       URL_WEBAPP_CBT: 'https://script.google.com/macros/s/AKfycbxiO5CyFhdULdHFoXktpCQwaCTKQZ7q7nP9_v4l28E4U_dbfsKgJ0djHW4eFNrwm1As/exec',
       URL_BG_MASJID: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvsanKnr1FRAmKoyTf3sHFcqo-ywiqbx3RScwFIGG2LWrwFsAqPEMdi43ApqQEZeEVVEB3TaeJ446LAljudRvVIVS962kh4dxJpZrxwW5wvVxksn0XC3p6gu5C4S9OxIt_Wxoi_8ycHjTTLbJUN4uiSb9KRAetaSDsivYOsU3OZIWFPXE4lKPaXVKxYaF0/s2720/Gemini_Generated_Image_nsi0aknsi0aknsi0%20(2)-200kb.jpg',
       LINK_BOS: 'GANTI_LINK_BOS_MADRASAH',
@@ -4986,37 +4967,14 @@
       }
     }
 
-    // ================= FOLDER OPERATOR EKSKLUSIF OP + PIN =================
-    let pinOpBuf = '', opUnlocked = false;
+    // ================= FOLDER OPERATOR EKSKLUSIF OP (LANGSUNG BUKA TANPA PIN) =================
     function bukaFolderOperator_() {
       if (!sesiGuru || sesiGuru.role !== 'OP') return;
+      tampilkanVaultOp_();
       document.getElementById('modalOperator').classList.add('open');
-      if (opUnlocked) { tampilkanVaultOp_(); return; }
-      pinOpBuf = '';
-      document.getElementById('opPinStage').style.display = 'block';
-      document.getElementById('opVaultStage').style.display = 'none';
-      renderPinDots_('');
-    }
-    function renderPinDots_(extra) {
-      let html = '';
-      for (let i = 0; i < CONFIG_GURU.PIN_OPERATOR.length; i++) {
-        let c = 'pin-dot' + (extra ? ' ' + extra : (i < pinOpBuf.length ? ' filled' : ''));
-        html += `<span class="${c}"></span>`;
-      }
-      document.getElementById('opPinDots').innerHTML = html;
-    }
-    function tekanPinOp_(n) {
-      if (pinOpBuf.length >= CONFIG_GURU.PIN_OPERATOR.length) return;
-      pinOpBuf += n; renderPinDots_('');
-      if (pinOpBuf.length === CONFIG_GURU.PIN_OPERATOR.length) {
-        if (pinOpBuf === CONFIG_GURU.PIN_OPERATOR) { opUnlocked = true; tampilkanVaultOp_(); }
-        else { renderPinDots_('err'); setTimeout(() => { pinOpBuf = ''; renderPinDots_(''); }, 450); }
-      }
     }
     function tampilkanVaultOp_() {
       document.getElementById('judulModalOp').textContent = 'Folder Operator Madrasah';
-      document.getElementById('opPinStage').style.display = 'none';
-      document.getElementById('opVaultStage').style.display = 'block';
       document.getElementById('gridMenuOperator').innerHTML = APPS_OPERATOR.map((a, i) => `
         <button type="button" class="op-app" onclick="bukaAppOp_(${i})">
           <div class="squircle-3d ${a.warna}" style="width:44px;height:44px;border-radius:14px;margin-bottom:6px;">
