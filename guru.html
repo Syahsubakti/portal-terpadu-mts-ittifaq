@@ -2495,6 +2495,7 @@
 
     const APPS_OPERATOR = [
       { nama: 'Bendahara',       warna: 'sq-green',  url: 'bendahara.html', internal: true },
+      { nama: 'Web & SPMB',      warna: 'sq-teal',   url: 'op-spmb.html', internal: true },
       { nama: 'Operator CBT',    warna: 'sq-green',  url: 'https://mtsittifaq.blogspot.com/p/operator-cbt.html', internal: true },
       { nama: 'Jadwal Ujian',    warna: 'sq-amber',  url: 'https://mtsittifaq.blogspot.com/p/cetak-jadwal.html', internal: true },
       { nama: 'Pusat Cetak',     warna: 'sq-blue',   url: 'https://mtsittifaq.blogspot.com/p/cetak-rekap-ujian.html', internal: true },
@@ -2665,6 +2666,7 @@
         uang: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14.9V18h-2v-1.1c-1.5-.3-2.5-1.2-2.6-2.4h1.8c.1.6.7 1 1.7 1 1.1 0 1.7-.4 1.7-1s-.5-1-2-1.3c-2-.4-3.2-1.1-3.2-2.6 0-1.3 1-2.2 2.6-2.5V6h2v1.1c1.3.3 2.2 1.1 2.4 2.3h-1.8c-.2-.5-.6-.9-1.5-.9-.9 0-1.5.4-1.5.9s.5.9 2 1.2c2.1.4 3.3 1.2 3.3 2.7 0 1.4-1 2.3-2.9 2.6z"/></svg>',
         rapor:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h4v8H3v-8zm7-6h4v14h-4V7zm7-4h4v18h-4V3z"/></svg>',
         matriks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 9h18M9 9v12M15 9v12M3 15h18"/></svg>',
+        web:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
         kunci:'<svg viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>'
       };
 
@@ -2696,6 +2698,7 @@
         }
         if (role === 'OP') {
           menu.push({ lbl: 'Portal<br/>Bendahara',  cls: 'sq-purple', svg: ikon.uang,  fn: "window.location.href='bendahara.html'" });
+          menu.push({ lbl: 'Kelola Web<br/>&amp; SPMB', cls: 'sq-teal',   svg: ikon.web,   fn: "bukaPanelWebSpmbOp_()" });
           menu.push({ lbl: 'Folder<br/>Operator',   cls: 'sq-gold',   svg: ikon.kunci, fn: "bukaFolderOperator_()" });
         }
         if (role === 'BENDAHARA') {
@@ -2712,6 +2715,10 @@
     }
 
     function bukaRuangSoalTerpadu_() { window.location.href = 'soal-guru.html'; }
+    function bukaPanelWebSpmbOp_() {
+      if (!sesiGuru || sesiGuru.role !== 'OP') { showToast_('Menu ini khusus untuk Operator (OP).'); return; }
+      window.location.href = 'op-spmb.html';
+    }
     function aksiBannerUtama_() { bukaRuangSoalTerpadu_(); }
     function aksiTombolTengahNav_() {
       if ((sesiGuru && sesiGuru.role) === 'KAMAD') pindahTabGuru_('pantau');
