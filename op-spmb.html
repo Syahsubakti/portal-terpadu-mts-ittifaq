@@ -47,102 +47,22 @@
     }
     html.modal-open, body.modal-open { overflow: hidden !important; }
 
-    /* ================= PIN GATE (GERBANG KHUSUS OP) ================= */
-    .gate-screen {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: linear-gradient(145deg, #022c22 0%, #065f46 58%, #0d9488 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .gate-card {
-      width: 100%;
-      max-width: 370px;
-      background: #ffffff;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1.5px solid rgba(253, 224, 71, 0.65);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
-    }
-    .gate-head {
-      background: linear-gradient(135deg, #022c22 0%, #065f46 72%, #0d9488 100%);
-      color: #ffffff;
-      padding: 20px 18px 18px;
-      text-align: center;
-      border-bottom: 2px solid var(--gold-400);
-    }
-    .gate-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid var(--gold-300);
-      margin: 0 auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .gate-logo img { width: 84%; height: 84%; object-fit: contain; }
-    .gate-title { margin: 0; font-size: 16.5px; font-weight: 900; color: #fde047; }
-    .gate-sub { margin: 4px 0 0; font-size: 11.5px; color: #d1fae5; font-weight: 600; }
-    .gate-body { padding: 18px; text-align: center; }
-
-    .pin-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 2px solid #a7f3d0;
-      background: #f0fdf4;
-      font-family: inherit;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.35em;
-      text-align: center;
-      color: #022c22;
-      outline: none;
-      margin-bottom: 12px;
-    }
-    .pin-input:focus { border-color: #047857; background: #ffffff; }
-    .pin-keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .pk-btn {
-      height: 46px;
-      border-radius: 13px;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #0f172a;
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .pk-btn:active { transform: scale(0.95); background: #dcfce7; border-color: #059669; }
-    .pk-btn.fn { font-size: 12.5px; background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-    .pk-btn.go { font-size: 12.5px; background: linear-gradient(135deg, #065f46, #047857); color: #fde047; border-color: #047857; }
-
-    .err-box {
+    .err-banner-op {
       display: none;
-      padding: 10px 12px;
-      border-radius: 12px;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
       background: #fef2f2;
-      border: 1px solid #fecaca;
+      border: 1.5px solid #fecaca;
       color: #b91c1c;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 11px;
-      text-align: left;
+      line-height: 1.45;
     }
 
     /* ================= MAIN OP APP SHELL ================= */
     .app-shell {
-      display: none;
+      display: block;
       position: relative;
       width: 100%;
       max-width: 1040px;
@@ -154,7 +74,6 @@
       padding-bottom: calc(92px + var(--safe-bottom));
       overflow-x: clip;
     }
-    .app-shell.active { display: block; }
 
     .app-header {
       position: relative;
@@ -714,47 +633,6 @@
 </head>
 <body>
 
-  <!-- ================= GERBANG PIN KHUSUS OP ================= -->
-  <div class="gate-screen" id="gateScreen">
-    <div class="gate-card">
-      <div class="gate-head">
-        <div class="gate-logo">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
-        </div>
-        <h1 class="gate-title">Panel OP • Web &amp; SPMB</h1>
-        <p class="gate-sub">Kendali Pendaftar, Pengaturan &amp; Galeri MTs Ittifaq Pinggir</p>
-      </div>
-      <div class="gate-body">
-        <div id="errGatePin" class="err-box"></div>
-        <input
-          type="password"
-          id="inpPinOp"
-          class="pin-input"
-          inputmode="numeric"
-          maxlength="8"
-          placeholder="••••••"
-          oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-          onkeydown="if(event.key==='Enter'){ event.preventDefault(); masukPanelOp_(); }"
-        />
-        <div class="pin-keypad">
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('1')">1</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('2')">2</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('3')">3</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('4')">4</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('5')">5</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('6')">6</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('7')">7</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('8')">8</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('9')">9</button>
-          <button type="button" class="pk-btn fn" onclick="hapusPinOp_()">⌫ Hapus</button>
-          <button type="button" class="pk-btn" onclick="tekanPinOp_('0')">0</button>
-          <button type="button" class="pk-btn go" id="btnMasukOp" onclick="masukPanelOp_()">Masuk ✓</button>
-        </div>
-        <a href="guru.html" class="btn-outline" style="width:100%;">&larr; Kembali ke Portal Guru</a>
-      </div>
-    </div>
-  </div>
-
   <!-- ================= SHELL UTAMA PANEL OP ================= -->
   <div class="app-shell" id="appShell">
     <header class="app-header">
@@ -771,12 +649,13 @@
         <div class="top-btns">
           <button type="button" class="btn-top" id="btnSegarkanOp" onclick="muatDashboardOp_(true)">&#8635; Sync</button>
           <a href="guru.html" class="btn-top">&larr; Guru</a>
-          <button type="button" class="btn-top lock" onclick="kunciPanelOp_()">🔒</button>
+          
         </div>
       </div>
     </header>
 
     <main class="main-body">
+      <div id="errBannerOp" class="err-banner-op"></div>
       <!-- Ringkasan Global -->
       <section class="stats-grid">
         <div class="st-box"><div class="st-num" id="stTotal">0</div><div class="st-lbl">Total</div></div>
@@ -935,7 +814,7 @@
               <input type="text" id="setKelasMig" placeholder="7A" />
             </div>
             <div class="field">
-              <label>Ganti PIN Panitia/OP (Kosongkan jika tetap)</label>
+              <label>Ganti PIN Panitia di spmb.html (Kosongkan jika tetap)</label>
               <input type="text" id="setPinBaru" inputmode="numeric" maxlength="8" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="4–8 digit angka" />
             </div>
           </div>
@@ -1055,11 +934,10 @@
     const CONFIG_OP = {
       URL_API_GAS: 'https://script.google.com/macros/s/AKfycbw_DfaZzpoy08Jvko_UihtcdRA8vWQdYx4nXvut2a_1TEUng7uegjNTSsXi-IY4TY1NYw/exec',
       URL_SPMB_PUBLIK: 'https://syahsubakti.github.io/ITTIFAQ/spmb.html',
-      STORAGE_KEY_GURU: 'mti_portal_guru_v1',
-      KEY_PIN: 'OP_SPMB_PIN_MTI_V1'
+      STORAGE_KEY_GURU: 'mti_portal_guru_v1'
     };
 
-    // Pengaman Lapis 1: Pastikan hanya sesi aktif ber-role OP dari guru.html yang dapat membuka halaman ini
+    // Pengaman SSO Sesi OP: Hanya akun ber-role OP yang sudah login di guru.html yang dapat membuka halaman ini (tanpa perlu ketik PIN ulang)
     let sesiOpAktif = null;
     try {
       const rawG = localStorage.getItem(CONFIG_OP.STORAGE_KEY_GURU);
@@ -1067,7 +945,7 @@
     } catch (e) {
       sesiOpAktif = null;
     }
-    if (!sesiOpAktif || !sesiOpAktif.id || String(sesiOpAktif.role || '').toUpperCase() !== 'OP') {
+    if (!sesiOpAktif || !sesiOpAktif.id || !sesiOpAktif.passSync || String(sesiOpAktif.role || '').toUpperCase() !== 'OP') {
       window.location.replace(sesiOpAktif && sesiOpAktif.id ? 'guru.html' : 'index.html');
     }
 
@@ -1101,8 +979,11 @@
     }
 
     async function callApiOp_(apiName, payloadObj) {
-      const pin = sessionStorage.getItem(CONFIG_OP.KEY_PIN) || (payloadObj && payloadObj.pin) || '';
-      const body = Object.assign({ api: apiName, pin: pin }, payloadObj || {});
+      const body = Object.assign({
+        api: apiName,
+        opId: (sesiOpAktif && sesiOpAktif.id) || '',
+        opPass: (sesiOpAktif && sesiOpAktif.passSync) || ''
+      }, payloadObj || {});
       const postUrl = CONFIG_OP.URL_API_GAS + '?api=' + encodeURIComponent(apiName);
       const res = await fetch(postUrl, {
         method: 'POST',
@@ -1110,65 +991,6 @@
         body: JSON.stringify(body)
       });
       return await res.json();
-    }
-
-    // ================= GERBANG PIN OP =================
-    function tekanPinOp_(d) {
-      const inp = document.getElementById('inpPinOp');
-      if (inp && inp.value.length < 8) inp.value += d;
-    }
-    function hapusPinOp_() {
-      const inp = document.getElementById('inpPinOp');
-      if (inp) inp.value = inp.value.slice(0, -1);
-    }
-
-    async function masukPanelOp_() {
-      const inp = document.getElementById('inpPinOp');
-      const err = document.getElementById('errGatePin');
-      const btn = document.getElementById('btnMasukOp');
-      const pin = String((inp && inp.value) || '').trim();
-      err.style.display = 'none';
-
-      if (pin.length < 4) {
-        err.textContent = 'Masukkan minimal 4 digit PIN Panitia / OP.';
-        err.style.display = 'block';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = '⏳...';
-      try {
-        const res = await callApiOp_('spmb_op_dashboard', { pin: pin });
-        if (!res || !res.success || !res.data) {
-          let msg = (res && res.message) || 'PIN tidak cocok.';
-          if (/endpoint post tidak dikenal/i.test(msg)) {
-            msg = 'Server GAS belum diperbarui ke Code_SPMB_v16.js. Deploy Versi baru di Apps Script SPMB terlebih dahulu.';
-          }
-          err.textContent = msg;
-          err.style.display = 'block';
-          if (inp) inp.value = '';
-          return;
-        }
-        sessionStorage.setItem(CONFIG_OP.KEY_PIN, pin);
-        document.getElementById('gateScreen').style.display = 'none';
-        document.getElementById('appShell').classList.add('active');
-        terapkanDashboardOp_(res.data);
-        showToast_('Panel Kendali OP aktif.');
-      } catch (e) {
-        err.textContent = 'Gagal terhubung ke server SPMB: ' + e.message;
-        err.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Masuk ✓';
-      }
-    }
-
-    function kunciPanelOp_() {
-      sessionStorage.removeItem(CONFIG_OP.KEY_PIN);
-      document.getElementById('appShell').classList.remove('active');
-      document.getElementById('gateScreen').style.display = 'flex';
-      document.getElementById('inpPinOp').value = '';
-      showToast_('Panel OP telah dikunci.');
     }
 
     // ================= NAVIGASI TAB =================
@@ -1182,15 +1004,18 @@
 
     async function muatDashboardOp_(tampilNotif) {
       const btn = document.getElementById('btnSegarkanOp');
+      const errBan = document.getElementById('errBannerOp');
+      if (errBan) { errBan.style.display = 'none'; errBan.textContent = ''; }
       if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
       try {
         const res = await callApiOp_('spmb_op_dashboard', {});
         if (!res || !res.success || !res.data) {
-          if (/pin panitia/i.test((res && res.message) || '')) {
-            kunciPanelOp_();
-            return;
+          let msg = (res && res.message) || 'Gagal memuat dashboard OP.';
+          if (/pin panitia|endpoint post tidak dikenal/i.test(msg)) {
+            msg = 'Server GAS SPMB perlu diperbarui ke Code_SPMB_v17.js (Deploy -> Kelola deployment -> Edit -> Versi baru) agar akses otomatis OP tanpa PIN langsung aktif.';
           }
-          throw new Error((res && res.message) || 'Gagal memuat dashboard OP.');
+          if (errBan) { errBan.textContent = msg; errBan.style.display = 'block'; }
+          throw new Error(msg);
         }
         terapkanDashboardOp_(res.data);
         if (tampilNotif) showToast_('Seluruh data SPMB, Pengaturan & Galeri disegarkan.');
@@ -1499,9 +1324,6 @@
       try {
         const res = await callApiOp_('spmb_op_save_settings', { pengaturan: payloadSet });
         if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menyimpan pengaturan.');
-        if (res.pinBaru) {
-          sessionStorage.setItem(CONFIG_OP.KEY_PIN, res.pinBaru);
-        }
         showToast_(res.message || 'Pengaturan tersimpan!');
         await muatDashboardOp_(false);
       } catch (e) {
@@ -1699,16 +1521,16 @@
       }
     });
 
-    // Auto-buka jika PIN sesi masih tersimpan di browser OP
+    // Langsung muat dashboard OP tanpa PIN menggunakan sesi aktif dari guru.html
     (function initOpPanel_() {
       if (sesiOpAktif && sesiOpAktif.nama) {
         const subEl = document.getElementById('subOpNama');
         if (subEl) subEl.textContent = 'OP • ' + sesiOpAktif.nama;
       }
-      const savedPin = sessionStorage.getItem(CONFIG_OP.KEY_PIN) || '';
-      if (savedPin) {
-        document.getElementById('inpPinOp').value = savedPin;
-        masukPanelOp_();
+      if (sesiOpAktif && sesiOpAktif.id && sesiOpAktif.passSync) {
+        document.getElementById('gridPendaftarOp').innerHTML =
+          '<div style="grid-column:1/-1;text-align:center;padding:26px;color:#065f46;font-size:12.5px;font-weight:700;">⏳ Memuat data pendaftar, pengaturan &amp; galeri...</div>';
+        muatDashboardOp_(false);
       }
     })();
   </script>
