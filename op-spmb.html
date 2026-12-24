@@ -764,7 +764,7 @@
             <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
           </div>
           <div style="min-width:0;">
-            <div class="brand-sub">Khusus Operator (OP)</div>
+            <div class="brand-sub" id="subOpNama">Khusus Operator (OP)</div>
             <div class="brand-title">Manajemen Web &amp; SPMB</div>
           </div>
         </div>
@@ -1055,8 +1055,21 @@
     const CONFIG_OP = {
       URL_API_GAS: 'https://script.google.com/macros/s/AKfycbw_DfaZzpoy08Jvko_UihtcdRA8vWQdYx4nXvut2a_1TEUng7uegjNTSsXi-IY4TY1NYw/exec',
       URL_SPMB_PUBLIK: 'https://syahsubakti.github.io/ITTIFAQ/spmb.html',
+      STORAGE_KEY_GURU: 'mti_portal_guru_v1',
       KEY_PIN: 'OP_SPMB_PIN_MTI_V1'
     };
+
+    // Pengaman Lapis 1: Pastikan hanya sesi aktif ber-role OP dari guru.html yang dapat membuka halaman ini
+    let sesiOpAktif = null;
+    try {
+      const rawG = localStorage.getItem(CONFIG_OP.STORAGE_KEY_GURU);
+      sesiOpAktif = rawG ? JSON.parse(rawG) : null;
+    } catch (e) {
+      sesiOpAktif = null;
+    }
+    if (!sesiOpAktif || !sesiOpAktif.id || String(sesiOpAktif.role || '').toUpperCase() !== 'OP') {
+      window.location.replace(sesiOpAktif && sesiOpAktif.id ? 'guru.html' : 'index.html');
+    }
 
     let stateOp = {
       ringkasan: {},
@@ -1688,6 +1701,10 @@
 
     // Auto-buka jika PIN sesi masih tersimpan di browser OP
     (function initOpPanel_() {
+      if (sesiOpAktif && sesiOpAktif.nama) {
+        const subEl = document.getElementById('subOpNama');
+        if (subEl) subEl.textContent = 'OP • ' + sesiOpAktif.nama;
+      }
       const savedPin = sessionStorage.getItem(CONFIG_OP.KEY_PIN) || '';
       if (savedPin) {
         document.getElementById('inpPinOp').value = savedPin;
