@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#022c22" />
+  <title>Panel OP — Manajemen Website &amp; SPMB MTs ITTIFAQ PINGGIR</title>
+  <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #dfeae5;
+      --bg-app: #f4f7f6;
+      --em-950: #022c22;
+      --em-900: #064e3b;
+      --em-800: #065f46;
+      --em-700: #047857;
+      --em-600: #059669;
+      --em-500: #10b981;
+      --em-100: #d1fae5;
+      --em-50:  #ecfdf5;
+      --teal-600: #0d9488;
+      --gold-300: #fde047;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --danger: #dc2626;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-outer);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    html.modal-open, body.modal-open { overflow: hidden !important; }
+
+    /* ================= PIN GATE (GERBANG KHUSUS OP) ================= */
+    .gate-screen {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(145deg, #022c22 0%, #065f46 58%, #0d9488 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 370px;
+      background: #ffffff;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+    }
+    .gate-head {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 72%, #0d9488 100%);
+      color: #ffffff;
+      padding: 20px 18px 18px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold-400);
+    }
+    .gate-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--gold-300);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gate-logo img { width: 84%; height: 84%; object-fit: contain; }
+    .gate-title { margin: 0; font-size: 16.5px; font-weight: 900; color: #fde047; }
+    .gate-sub { margin: 4px 0 0; font-size: 11.5px; color: #d1fae5; font-weight: 600; }
+    .gate-body { padding: 18px; text-align: center; }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #a7f3d0;
+      background: #f0fdf4;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      text-align: center;
+      color: #022c22;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .pin-input:focus { border-color: #047857; background: #ffffff; }
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pk-btn {
+      height: 46px;
+      border-radius: 13px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .pk-btn:active { transform: scale(0.95); background: #dcfce7; border-color: #059669; }
+    .pk-btn.fn { font-size: 12.5px; background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .pk-btn.go { font-size: 12.5px; background: linear-gradient(135deg, #065f46, #047857); color: #fde047; border-color: #047857; }
+
+    .err-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 11px;
+      text-align: left;
+    }
+
+    /* ================= MAIN OP APP SHELL ================= */
+    .app-shell {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      box-shadow: 0 0 44px rgba(2, 44, 34, 0.16);
+      padding-bottom: calc(92px + var(--safe-bottom));
+      overflow-x: clip;
+    }
+    .app-shell.active { display: block; }
+
+    .app-header {
+      position: relative;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 58%, #0d9488 100%);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 52px;
+      color: #ffffff;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      border-bottom: 2.5px solid var(--gold-400);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--gold-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .brand-logo img { width: 84%; height: 84%; object-fit: contain; }
+    .brand-sub { font-size: 9.5px; font-weight: 800; color: #fef08a; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-title { font-size: 14.5px; font-weight: 900; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .top-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-top {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-top.lock { border-color: rgba(254, 202, 202, 0.55); background: rgba(220, 38, 38, 0.32); color: #fecaca; }
+
+    .main-body {
+      position: relative;
+      z-index: 3;
+      padding: 0 14px;
+      margin-top: -36px;
+    }
+
+    /* ================= SUMMARY STRIP ================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .st-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid #cce3d8;
+      box-shadow: 0 10px 22px -14px rgba(2, 44, 34, 0.2);
+    }
+    .st-num { font-size: 18px; font-weight: 900; color: var(--em-950); font-variant-numeric: tabular-nums; }
+    .st-lbl { font-size: 9.5px; font-weight: 800; color: var(--slate-500); text-transform: uppercase; margin-top: 2px; }
+
+    .rekap-bar {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 13px;
+      border: 1px solid #d1e7dd;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--em-900);
+    }
+    .rs-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .rs-chip {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--em-50);
+      border: 1px solid #a7f3d0;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--em-800);
+    }
+
+    /* ================= TAB VIEWS & CARDS ================= */
+    .tab-view { display: none; animation: fadeIn 0.2s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #d1e7dd;
+      box-shadow: 0 8px 20px -14px rgba(2, 44, 34, 0.14);
+      margin-bottom: 12px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--em-950); }
+    .card-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--slate-500); font-weight: 600; }
+
+    /* ================= TOOLS & FILTER ================= */
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tools-row input {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .tools-row input:focus { border-color: var(--em-600); background: #ffffff; }
+
+    .btn-primary {
+      border: none;
+      padding: 10.5px 15px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fde047;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px -6px rgba(4, 120, 87, 0.45);
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+    .btn-gold {
+      border: none;
+      padding: 10.5px 15px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #022c22;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-outline {
+      border: 1.5px solid #cbd5e1;
+      padding: 9.5px 13px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .f-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-600);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-chip.active { background: var(--em-800); border-color: var(--em-800); color: var(--gold-300); }
+
+    /* ================= LIST PENDAFTAR OP ================= */
+    .pendaftar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .p-card {
+      background: #ffffff;
+      border: 1.5px solid #d1e7dd;
+      border-radius: 18px;
+      padding: 13px;
+      box-shadow: 0 6px 16px -12px rgba(2, 44, 34, 0.16);
+    }
+    .p-head { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 9px; }
+    .p-foto {
+      width: 50px;
+      height: 64px;
+      border-radius: 10px;
+      border: 1.5px solid #059669;
+      background: var(--em-50);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .p-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .p-tag {
+      padding: 2.5px 7px;
+      border-radius: 7px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .p-tag.mig { background: #dcfce7; color: #047857; }
+    .p-ctrl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 9px 0;
+    }
+    .p-ctrl select, .p-ctrl input {
+      width: 100%;
+      padding: 8.5px 10px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+    .p-ctrl select:focus, .p-ctrl input:focus { border-color: var(--em-600); background: #ffffff; }
+    .p-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .p-btn {
+      flex: 1;
+      min-width: 74px;
+      padding: 8px 8px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .p-btn.save  { background: linear-gradient(135deg, #065f46, #047857); color: #fde047; }
+    .p-btn.det   { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .p-btn.drive { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .p-btn.wa    { background: #16a34a; color: #ffffff; }
+    .p-btn.del   { flex: 0 0 auto; min-width: 36px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .p-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* ================= FORM PENGATURAN SPMB ================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .field { margin-bottom: 10px; }
+    .field.span-2 { grid-column: 1 / -1; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--em-900);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10.5px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-900);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--em-600); background: #ffffff; }
+    .fee-prev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+    .fp-box {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--em-50);
+      border: 1.5px solid #a7f3d0;
+    }
+    .fp-box.putri { background: #fffbeb; border-color: #fde68a; }
+    .fp-lbl { font-size: 10.5px; font-weight: 800; color: var(--slate-600); }
+    .fp-val { font-size: 15px; font-weight: 900; color: var(--em-900); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .fp-box.putri .fp-val { color: #92400e; }
+
+    /* ================= LIST GALERI_WEB ================= */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .g-card {
+      background: #ffffff;
+      border: 1.5px solid #d1e7dd;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .g-card.arsip { opacity: 0.68; border-style: dashed; }
+    .g-thumb {
+      width: 88px;
+      height: 74px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #64748b;
+    }
+    .g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .g-info { flex: 1; min-width: 0; }
+    .g-badge {
+      display: inline-block;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      margin-right: 4px;
+    }
+    .gb-keg { background: #dcfce7; color: #065f46; }
+    .gb-fas { background: #e0f2fe; color: #0369a1; }
+    .gb-pre { background: #fef3c7; color: #b45309; }
+    .gb-ars { background: #f1f5f9; color: #64748b; }
+
+    /* ================= BOTTOM NAV ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1040px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid #d1e7dd;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      box-shadow: 0 -10px 28px rgba(2, 44, 34, 0.09);
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 15px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--slate-500);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bnav-btn.active { background: #dcfce7; color: #047857; font-weight: 900; }
+
+    /* ================= MODALS (DETAIL 23 KOLOM & FORM GALERI) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 24, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90dvh;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52);
+    }
+    .modal-head {
+      background: linear-gradient(135deg, #022c22 0%, #065f46 70%, #0d9488 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--gold-400);
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 900; color: #fde047; }
+    .btn-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-body { padding: 15px 16px 18px; overflow-y: auto; flex: 1; }
+
+    .detail-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .detail-table td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    .detail-table td.dk { width: 138px; font-weight: 800; color: var(--em-800); }
+    .detail-table td.dv { font-weight: 700; color: var(--slate-900); word-break: break-word; }
+
+    .gal-up-prev {
+      width: 100%;
+      height: 150px;
+      border-radius: 14px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+    .gal-up-prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .uc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .uc-lbl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9.5px 8px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .uc-lbl input { display: none; }
+    .uc-lbl.cam { background: linear-gradient(135deg, #065f46, #047857); color: #fde047; }
+    .uc-lbl.gal { background: #ffffff; color: var(--em-800); border: 1.5px solid #a7f3d0; }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 160;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #022c22;
+      border: 1px solid var(--gold-400);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 820px) {
+      body { padding: 16px 20px 24px; }
+      .app-shell { border-radius: 26px; min-height: calc(100vh - 40px); }
+      .app-header { padding: 20px 26px 56px; border-top-left-radius: 26px; border-top-right-radius: 26px; }
+      .main-body { padding: 0 26px; }
+      .pendaftar-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .bottom-nav {
+        bottom: 14px;
+        max-width: 480px;
+        border-radius: 999px;
+        border: 1.5px solid #cce3d8;
+        padding: 7px 10px;
+        box-shadow: 0 16px 34px rgba(2, 44, 34, 0.18);
+      }
+      .bnav-btn { flex-direction: row; gap: 7px; border-radius: 999px; font-size: 12.5px; padding: 10px 8px; }
+    }
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-grid, .fee-prev-grid, .p-ctrl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= GERBANG PIN KHUSUS OP ================= -->
+  <div class="gate-screen" id="gateScreen">
+    <div class="gate-card">
+      <div class="gate-head">
+        <div class="gate-logo">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
+        </div>
+        <h1 class="gate-title">Panel OP • Web &amp; SPMB</h1>
+        <p class="gate-sub">Kendali Pendaftar, Pengaturan &amp; Galeri MTs Ittifaq Pinggir</p>
+      </div>
+      <div class="gate-body">
+        <div id="errGatePin" class="err-box"></div>
+        <input
+          type="password"
+          id="inpPinOp"
+          class="pin-input"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="••••••"
+          oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+          onkeydown="if(event.key==='Enter'){ event.preventDefault(); masukPanelOp_(); }"
+        />
+        <div class="pin-keypad">
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('1')">1</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('2')">2</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('3')">3</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('4')">4</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('5')">5</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('6')">6</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('7')">7</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('8')">8</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('9')">9</button>
+          <button type="button" class="pk-btn fn" onclick="hapusPinOp_()">⌫ Hapus</button>
+          <button type="button" class="pk-btn" onclick="tekanPinOp_('0')">0</button>
+          <button type="button" class="pk-btn go" id="btnMasukOp" onclick="masukPanelOp_()">Masuk ✓</button>
+        </div>
+        <a href="guru.html" class="btn-outline" style="width:100%;">&larr; Kembali ke Portal Guru</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHELL UTAMA PANEL OP ================= -->
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-logo">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiinZgP26QrDO8D4RLHCVqPZlmdYjYqT5RfQgqvO1L5mX-RimWy_XLw1GHe07yy-rgVh7qYvClEydC1F7OE6XYD0dXHAvwKhH8goaTcLi19zQZXxWUqIdBbc3VPXABsNOQGnCKkrlMw8Hu-aks8W9I5x6NmHx5-jY5SCx_h_16M5CCtsR_r0lClbcL3Dwe4/w214-h214/Logo%20Ittifaq.png" alt="Logo" />
+          </div>
+          <div style="min-width:0;">
+            <div class="brand-sub">Khusus Operator (OP)</div>
+            <div class="brand-title">Manajemen Web &amp; SPMB</div>
+          </div>
+        </div>
+        <div class="top-btns">
+          <button type="button" class="btn-top" id="btnSegarkanOp" onclick="muatDashboardOp_(true)">&#8635; Sync</button>
+          <a href="guru.html" class="btn-top">&larr; Guru</a>
+          <button type="button" class="btn-top lock" onclick="kunciPanelOp_()">🔒</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-body">
+      <!-- Ringkasan Global -->
+      <section class="stats-grid">
+        <div class="st-box"><div class="st-num" id="stTotal">0</div><div class="st-lbl">Total</div></div>
+        <div class="st-box"><div class="st-num" id="stMenunggu" style="color:#b45309;">0</div><div class="st-lbl">Menunggu</div></div>
+        <div class="st-box"><div class="st-num" id="stVerif" style="color:#0369a1;">0</div><div class="st-lbl">Terverif</div></div>
+        <div class="st-box"><div class="st-num" id="stDiterima" style="color:#047857;">0</div><div class="st-lbl">Diterima</div></div>
+        <div class="st-box"><div class="st-num" id="stCadangan" style="color:#7e22ce;">0</div><div class="st-lbl">Cadangan</div></div>
+      </section>
+
+      <div class="rekap-bar">
+        <span id="txtGenderOp">👦 Putra: 0 • 👧 Putri: 0</span>
+        <div class="rs-chips" id="chipsSeragamOp">
+          <span class="rs-chip">S: 0</span><span class="rs-chip">M: 0</span><span class="rs-chip">L: 0</span><span class="rs-chip">XL: 0</span><span class="rs-chip">XXL: 0</span>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           TAB 1: PENDAFTAR & DETAIL LENGKAP + MIGRASI 1-KLIK
+           ================================================================ -->
+      <section class="tab-view active" id="view-pendaftar">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Kelola Pendaftar &amp; Status</h2>
+              <p class="card-sub">Lihat seluruh 23 kolom biodata, cek berkas Drive, ubah status, dan migrasi ke Kelas 7</p>
+            </div>
+            <button type="button" class="btn-gold" id="btnMigrasiOp" onclick="jalankanMigrasiOp_()">🚀 Migrasi DITERIMA</button>
+          </div>
+
+          <div class="tools-row">
+            <input type="text" id="inpCariOp" placeholder="Cari nama, No. Reg, NISN, NIK, asal sekolah..." oninput="renderPendaftarOp_()" />
+          </div>
+
+          <div class="filter-chips" id="filterPendaftarOp">
+            <button type="button" class="f-chip active" onclick="pilihFilterOp_('SEMUA', this)">Semua</button>
+            <button type="button" class="f-chip" onclick="pilihFilterOp_('MENUNGGU VERIFIKASI', this)">Menunggu</button>
+            <button type="button" class="f-chip" onclick="pilihFilterOp_('TERVERIFIKASI', this)">Terverifikasi</button>
+            <button type="button" class="f-chip" onclick="pilihFilterOp_('DITERIMA', this)">Diterima</button>
+            <button type="button" class="f-chip" onclick="pilihFilterOp_('CADANGAN', this)">Cadangan</button>
+            <button type="button" class="f-chip" onclick="pilihFilterOp_('DITOLAK', this)">Ditolak</button>
+          </div>
+
+          <div class="pendaftar-grid" id="gridPendaftarOp"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: PENGATURAN SPMB_Pengaturan (BIAYA, KUOTA, JADWAL, PIN)
+           ================================================================ -->
+      <section class="tab-view" id="view-pengaturan">
+        <form class="card" onsubmit="simpanPengaturanOp_(event)">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Pengaturan SPMB &amp; Biaya</h2>
+              <p class="card-sub">Mengubah langsung sheet <b>SPMB_Pengaturan</b> tanpa membuka Google Sheets</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Status Pendaftaran</label>
+              <select id="setStatusBuka">
+                <option value="BUKA">BUKA (Terima Pendaftar)</option>
+                <option value="TUTUP">TUTUP (Tutup Sementara)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tahun Ajaran</label>
+              <input type="text" id="setTa" placeholder="2027/2028" required />
+            </div>
+
+            <div class="field">
+              <label>Kuota Utama (Kursi)</label>
+              <input type="number" id="setKuota" min="1" max="500" required />
+            </div>
+            <div class="field">
+              <label>Label Gelombang</label>
+              <input type="text" id="setGelombang" placeholder="Gelombang I" />
+            </div>
+
+            <div class="field span-2">
+              <label>Rentang Jadwal Pendaftaran</label>
+              <input type="text" id="setJadwal" placeholder="Januari – Juli 2027" />
+            </div>
+
+            <div class="field">
+              <label>Tanggal Terakhir Pendaftaran</label>
+              <input type="text" id="setTglAkhir" placeholder="10 Juli 2027" />
+            </div>
+            <div class="field">
+              <label>Jadwal Daftar Ulang</label>
+              <input type="text" id="setTglDu" placeholder="12 – 15 Juli 2027" />
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px dashed #cbd5e1;margin:14px 0;" />
+          <div style="font-size:13px;font-weight:900;color:#065f46;margin-bottom:10px;">💰 Rincian Biaya (Angka Rupiah Tanpa Titik)</div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Biaya Formulir (Rp)</label>
+              <input type="number" id="setFeeForm" min="0" oninput="hitungPreviewTotalBiaya_()" />
+            </div>
+            <div class="field">
+              <label>Uang Pembangunan (Rp)</label>
+              <input type="number" id="setFeePemb" min="0" oninput="hitungPreviewTotalBiaya_()" />
+            </div>
+            <div class="field">
+              <label>Baju Melayu (Rp)</label>
+              <input type="number" id="setFeeMelayu" min="0" oninput="hitungPreviewTotalBiaya_()" />
+            </div>
+            <div class="field">
+              <label>Baju Olahraga (Rp)</label>
+              <input type="number" id="setFeeOlah" min="0" oninput="hitungPreviewTotalBiaya_()" />
+            </div>
+            <div class="field">
+              <label>Jilbab — Khusus Perempuan (Rp)</label>
+              <input type="number" id="setFeeJilbab" min="0" oninput="hitungPreviewTotalBiaya_()" />
+            </div>
+            <div class="field">
+              <label>SPP Bulanan (Rp / bln)</label>
+              <input type="number" id="setFeeSpp" min="0" oninput="hitungPreviewTotalBiaya_()" />
+            </div>
+          </div>
+
+          <div class="fee-prev-grid">
+            <div class="fp-box">
+              <div class="fp-lbl">👦 Pratinjau Total Masuk Laki-laki</div>
+              <div class="fp-val" id="prevTotL">Rp 0</div>
+            </div>
+            <div class="fp-box putri">
+              <div class="fp-lbl">👧 Pratinjau Total Masuk Perempuan</div>
+              <div class="fp-val" id="prevTotP">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Catatan Keterangan Biaya</label>
+            <textarea id="setBiayaInfo" rows="2"></textarea>
+          </div>
+
+          <hr style="border:none;border-top:1px dashed #cbd5e1;margin:14px 0;" />
+          <div style="font-size:13px;font-weight:900;color:#065f46;margin-bottom:10px;">⚙️ Kontak, Migrasi &amp; Keamanan PIN</div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Nomor WA Panitia (Awalan 62)</label>
+              <input type="tel" id="setWaPanitia" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="62812..." />
+            </div>
+            <div class="field">
+              <label>Email Notifikasi Pendaftar (Opsional)</label>
+              <input type="email" id="setEmailNotif" placeholder="email@madrasah.com" />
+            </div>
+            <div class="field">
+              <label>Kelas Tujuan Migrasi Siswa Baru</label>
+              <input type="text" id="setKelasMig" placeholder="7A" />
+            </div>
+            <div class="field">
+              <label>Ganti PIN Panitia/OP (Kosongkan jika tetap)</label>
+              <input type="text" id="setPinBaru" inputmode="numeric" maxlength="8" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="4–8 digit angka" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSimpanSet" style="width:100%;padding:13px;margin-top:6px;">
+            💾 Simpan Seluruh Pengaturan ke Spreadsheet
+          </button>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: KELOLA GALERI_WEB (UPLOAD FOTO LANGSUNG / LINK)
+           ================================================================ -->
+      <section class="tab-view" id="view-galeri">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Kelola Galeri Website (Galeri_Web)</h2>
+              <p class="card-sub">Tambah, unggah foto langsung, arsipkan, atau hapus foto galeri di halaman depan website</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="bukaModalGaleri_(null)">+ Tambah Foto</button>
+          </div>
+
+          <div class="gal-grid" id="gridGaleriOp"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="bnav-btn active" id="bnav-pendaftar" onclick="pilihTabOp_('pendaftar')">
+        <span>👥</span><span>Pendaftar</span>
+      </button>
+      <button type="button" class="bnav-btn" id="bnav-pengaturan" onclick="pilihTabOp_('pengaturan')">
+        <span>⚙️</span><span>Pengaturan</span>
+      </button>
+      <button type="button" class="bnav-btn" id="bnav-galeri" onclick="pilihTabOp_('galeri')">
+        <span>🖼️</span><span>Galeri Web</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL DETAIL LENGKAP 23 KOLOM PENDAFTAR ================= -->
+  <div class="modal-backdrop" id="modalDetailOp" onclick="if(event.target===this) tutupModalDetailOp_()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="detTitle">Detail Lengkap Pendaftar</h3>
+        <button type="button" class="btn-x" onclick="tutupModalDetailOp_()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="detBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TAMBAH / EDIT GALERI_WEB ================= -->
+  <div class="modal-backdrop" id="modalGaleriOp" onclick="if(event.target===this) tutupModalGaleriOp_()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="galModalTitle">Tambah Foto Galeri</h3>
+        <button type="button" class="btn-x" onclick="tutupModalGaleriOp_()" aria-label="Tutup">&times;</button>
+      </div>
+      <form class="modal-body" onsubmit="simpanGaleriOp_(event)">
+        <input type="hidden" id="galRowIdx" value="0" />
+        <div class="form-grid">
+          <div class="field">
+            <label>Kategori</label>
+            <select id="galKategori">
+              <option value="KEGIATAN">KEGIATAN</option>
+              <option value="FASILITAS">FASILITAS</option>
+              <option value="PRESTASI">PRESTASI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status Tampil</label>
+            <select id="galStatus">
+              <option value="AKTIF">AKTIF (Tampil di Web)</option>
+              <option value="ARSIP">ARSIP (Sembunyikan)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Judul Foto / Dokumentasi</label>
+          <input type="text" id="galJudul" placeholder="Contoh: Shalat Dhuha Berjamaah" required />
+        </div>
+
+        <div class="field">
+          <label>Keterangan Singkat</label>
+          <textarea id="galKet" rows="2" placeholder="Penjelasan singkat kegiatan atau prestasi..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Foto Dokumentasi (Unggah Langsung atau Tempel Tautan)</label>
+          <div class="gal-up-prev" id="galPrevBox">Belum ada pratinjau foto</div>
+          <div class="uc-pair">
+            <label class="uc-lbl cam">
+              <span>📷 Foto Kamera</span>
+              <input type="file" accept="image/*" capture="environment" onchange="prosesKompresGaleri_(this)" />
+            </label>
+            <label class="uc-lbl gal">
+              <span>🖼️ Pilih File / Galeri</span>
+              <input type="file" accept="image/*" onchange="prosesKompresGaleri_(this)" />
+            </label>
+          </div>
+          <input type="url" id="galLinkFoto" placeholder="Atau tempel link foto Google Drive / Blogger..." oninput="previewLinkGaleriManual_()" />
+        </div>
+
+        <button type="submit" class="btn-primary" id="btnSimpanGal" style="width:100%;padding:12.5px;">
+          💾 Simpan ke Galeri_Web
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    const CONFIG_OP = {
+      URL_API_GAS: 'https://script.google.com/macros/s/AKfycbw_DfaZzpoy08Jvko_UihtcdRA8vWQdYx4nXvut2a_1TEUng7uegjNTSsXi-IY4TY1NYw/exec',
+      URL_SPMB_PUBLIK: 'https://syahsubakti.github.io/ITTIFAQ/spmb.html',
+      KEY_PIN: 'OP_SPMB_PIN_MTI_V1'
+    };
+
+    let stateOp = {
+      ringkasan: {},
+      pendaftar: [],
+      pengaturan: {},
+      galeri: []
+    };
+    let filterStatusOp = 'SEMUA';
+    let galeriBase64Siap = '';
+
+    function esc_(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m];
+      });
+    }
+
+    function fmtRp_(n) {
+      const num = parseInt(String(n || '0').replace(/[^0-9]/g, ''), 10) || 0;
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    let toastTimer = null;
+    function showToast_(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { el.classList.remove('show'); }, 3200);
+    }
+
+    async function callApiOp_(apiName, payloadObj) {
+      const pin = sessionStorage.getItem(CONFIG_OP.KEY_PIN) || (payloadObj && payloadObj.pin) || '';
+      const body = Object.assign({ api: apiName, pin: pin }, payloadObj || {});
+      const postUrl = CONFIG_OP.URL_API_GAS + '?api=' + encodeURIComponent(apiName);
+      const res = await fetch(postUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      return await res.json();
+    }
+
+    // ================= GERBANG PIN OP =================
+    function tekanPinOp_(d) {
+      const inp = document.getElementById('inpPinOp');
+      if (inp && inp.value.length < 8) inp.value += d;
+    }
+    function hapusPinOp_() {
+      const inp = document.getElementById('inpPinOp');
+      if (inp) inp.value = inp.value.slice(0, -1);
+    }
+
+    async function masukPanelOp_() {
+      const inp = document.getElementById('inpPinOp');
+      const err = document.getElementById('errGatePin');
+      const btn = document.getElementById('btnMasukOp');
+      const pin = String((inp && inp.value) || '').trim();
+      err.style.display = 'none';
+
+      if (pin.length < 4) {
+        err.textContent = 'Masukkan minimal 4 digit PIN Panitia / OP.';
+        err.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳...';
+      try {
+        const res = await callApiOp_('spmb_op_dashboard', { pin: pin });
+        if (!res || !res.success || !res.data) {
+          let msg = (res && res.message) || 'PIN tidak cocok.';
+          if (/endpoint post tidak dikenal/i.test(msg)) {
+            msg = 'Server GAS belum diperbarui ke Code_SPMB_v16.js. Deploy Versi baru di Apps Script SPMB terlebih dahulu.';
+          }
+          err.textContent = msg;
+          err.style.display = 'block';
+          if (inp) inp.value = '';
+          return;
+        }
+        sessionStorage.setItem(CONFIG_OP.KEY_PIN, pin);
+        document.getElementById('gateScreen').style.display = 'none';
+        document.getElementById('appShell').classList.add('active');
+        terapkanDashboardOp_(res.data);
+        showToast_('Panel Kendali OP aktif.');
+      } catch (e) {
+        err.textContent = 'Gagal terhubung ke server SPMB: ' + e.message;
+        err.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ✓';
+      }
+    }
+
+    function kunciPanelOp_() {
+      sessionStorage.removeItem(CONFIG_OP.KEY_PIN);
+      document.getElementById('appShell').classList.remove('active');
+      document.getElementById('gateScreen').style.display = 'flex';
+      document.getElementById('inpPinOp').value = '';
+      showToast_('Panel OP telah dikunci.');
+    }
+
+    // ================= NAVIGASI TAB =================
+    function pilihTabOp_(tab) {
+      ['pendaftar', 'pengaturan', 'galeri'].forEach(function(k) {
+        document.getElementById('view-' + k).classList.toggle('active', k === tab);
+        document.getElementById('bnav-' + k).classList.toggle('active', k === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function muatDashboardOp_(tampilNotif) {
+      const btn = document.getElementById('btnSegarkanOp');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        const res = await callApiOp_('spmb_op_dashboard', {});
+        if (!res || !res.success || !res.data) {
+          if (/pin panitia/i.test((res && res.message) || '')) {
+            kunciPanelOp_();
+            return;
+          }
+          throw new Error((res && res.message) || 'Gagal memuat dashboard OP.');
+        }
+        terapkanDashboardOp_(res.data);
+        if (tampilNotif) showToast_('Seluruh data SPMB, Pengaturan & Galeri disegarkan.');
+      } catch (err) {
+        showToast_(err.message || 'Gagal menyegarkan data.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '&#8635; Sync'; }
+      }
+    }
+
+    function terapkanDashboardOp_(data) {
+      stateOp = {
+        ringkasan: data.ringkasan || {},
+        pendaftar: Array.isArray(data.pendaftar) ? data.pendaftar : [],
+        pengaturan: data.pengaturan || {},
+        galeri: Array.isArray(data.galeri) ? data.galeri : []
+      };
+
+      const rg = stateOp.ringkasan;
+      document.getElementById('stTotal').textContent    = rg.total || 0;
+      document.getElementById('stMenunggu').textContent = rg.menunggu || 0;
+      document.getElementById('stVerif').textContent    = rg.terverifikasi || 0;
+      document.getElementById('stDiterima').textContent = rg.diterima || 0;
+      document.getElementById('stCadangan').textContent = rg.cadangan || 0;
+      document.getElementById('txtGenderOp').textContent = '👦 Putra: ' + (rg.putra || 0) + ' • 👧 Putri: ' + (rg.putri || 0);
+
+      const sg = rg.seragam || {};
+      document.getElementById('chipsSeragamOp').innerHTML = ['S', 'M', 'L', 'XL', 'XXL'].map(function(sz) {
+        return '<span class="rs-chip">' + sz + ': ' + (sg[sz] || 0) + '</span>';
+      }).join('');
+
+      isiFormPengaturanOp_(stateOp.pengaturan);
+      renderPendaftarOp_();
+      renderGaleriOp_();
+    }
+
+    // ================= TAB 1: PENDAFTAR & DETAIL 23 KOLOM =================
+    function pilihFilterOp_(st, btnEl) {
+      filterStatusOp = st;
+      document.querySelectorAll('#filterPendaftarOp .f-chip').forEach(function(b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+      renderPendaftarOp_();
+    }
+
+    function renderPendaftarOp_() {
+      const box = document.getElementById('gridPendaftarOp');
+      const q = (document.getElementById('inpCariOp').value || '').toLowerCase().trim();
+
+      const tampil = stateOp.pendaftar.filter(function(item) {
+        if (filterStatusOp !== 'SEMUA' && String(item.status || '').toUpperCase() !== filterStatusOp) return false;
+        if (!q) return true;
+        return String(item.nama || '').toLowerCase().indexOf(q) > -1
+          || String(item.noReg || '').toLowerCase().indexOf(q) > -1
+          || String(item.nisn || '').toLowerCase().indexOf(q) > -1
+          || String(item.nik || '').toLowerCase().indexOf(q) > -1
+          || String(item.asalSekolah || '').toLowerCase().indexOf(q) > -1;
+      });
+
+      if (!tampil.length) {
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748b;font-size:12.5px;font-weight:700;background:#f8fafc;border-radius:14px;border:1.5px dashed #cbd5e1;">Tidak ada data pendaftar pada filter ini.</div>';
+        return;
+      }
+
+      const opsiSt = ['MENUNGGU VERIFIKASI', 'TERVERIFIKASI', 'DITERIMA', 'CADANGAN', 'DITOLAK', 'MUNDUR'];
+      box.innerHTML = tampil.map(function(item) {
+        const regSafe = item.noReg.replace(/[^A-Za-z0-9_-]/g, '');
+        const fotoHtml = item.linkFoto
+          ? '<img src="' + esc_(item.linkFoto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'👤\'" />'
+          : '👤';
+        const optHtml = opsiSt.map(function(st) {
+          return '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>';
+        }).join('');
+        const migTag = String(item.migrasi || '').toUpperCase() === 'SUDAH'
+          ? '<span class="p-tag mig">✓ Migrasi Kelas 7</span>'
+          : '';
+        const btnDrive = item.linkFolder
+          ? '<a class="p-btn drive" href="' + esc_(item.linkFolder) + '" target="_blank" rel="noopener noreferrer">📂 Drive</a>'
+          : '';
+
+        return '<div class="p-card">'
+          + '<div class="p-head">'
+          + '<div class="p-foto">' + fotoHtml + '</div>'
+          + '<div style="flex:1;min-width:0;">'
+          + '<div style="font-size:13.5px;font-weight:900;color:#022c22;line-height:1.25;">' + esc_(item.nama) + '</div>'
+          + '<div style="font-size:11px;font-weight:700;color:#047857;margin-top:2px;">' + esc_(item.noReg) + ' • NISN ' + esc_(item.nisn) + '</div>'
+          + '<div class="p-tags">'
+          + '<span class="p-tag">' + esc_(item.asalSekolah) + '</span>'
+          + '<span class="p-tag">' + esc_(item.jk) + '</span>'
+          + '<span class="p-tag">Seragam ' + esc_(item.ukuranSeragam) + '</span>'
+          + migTag
+          + '</div>'
+          + '</div>'
+          + '</div>'
+          + '<div class="p-ctrl">'
+          + '<select id="selOp_' + regSafe + '">' + optHtml + '</select>'
+          + '<input type="text" id="catOp_' + regSafe + '" value="' + esc_(item.catatan || '') + '" placeholder="Catatan panitia..." />'
+          + '</div>'
+          + '<div class="p-acts">'
+          + '<button type="button" class="p-btn save" onclick="simpanStatusOp_(\'' + esc_(item.noReg) + '\', \'' + regSafe + '\', this)">💾 Simpan</button>'
+          + '<button type="button" class="p-btn det" onclick="bukaDetailOp_(\'' + esc_(item.noReg) + '\')">👁️ Detail</button>'
+          + btnDrive
+          + '<button type="button" class="p-btn wa" onclick="kirimWaOp_(\'' + esc_(item.noReg) + '\', \'' + regSafe + '\')">📲 WA</button>'
+          + '<button type="button" class="p-btn del" onclick="hapusPendaftarOp_(\'' + esc_(item.noReg) + '\', \'' + esc_(item.nama) + '\', this)" title="Hapus Pendaftar">🗑️</button>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    function bukaDetailOp_(noReg) {
+      const d = stateOp.pendaftar.find(function(x) { return x.noReg === noReg; });
+      if (!d) return;
+      document.getElementById('detTitle').textContent = 'Detail • ' + d.noReg;
+      const fotoHtml = d.linkFoto
+        ? '<img src="' + esc_(d.linkFoto) + '" alt="Pas Foto" style="width:96px;height:128px;object-fit:cover;object-position:top center;border-radius:12px;border:2px solid #059669;" referrerpolicy="no-referrer" />'
+        : '<div style="width:96px;height:128px;border-radius:12px;background:#ecfdf5;border:2px solid #059669;display:flex;align-items:center;justify-content:center;font-size:28px;">👤</div>';
+
+      const rows = [
+        ['No. Registrasi', d.noReg],
+        ['Waktu Daftar', d.waktuDaftar],
+        ['Status', d.status],
+        ['NISN', d.nisn],
+        ['NIK', d.nik],
+        ['Nama Lengkap', d.nama],
+        ['Jenis Kelamin', d.jk],
+        ['Tempat, Tgl Lahir', d.ttl],
+        ['Asal SD / MI', d.asalSekolah],
+        ['Ukuran Seragam', d.ukuranSeragam],
+        ['Alamat Lengkap', d.alamat],
+        ['Nama Ayah', d.namaAyah],
+        ['Pekerjaan Ayah', d.kerjaAyah || '-'],
+        ['Nama Ibu', d.namaIbu],
+        ['Pekerjaan Ibu', d.kerjaIbu || '-'],
+        ['Nama Wali', d.namaWali || '-'],
+        ['No. WhatsApp', d.noWa || '-'],
+        ['Berkas Terunggah', d.berkas],
+        ['Catatan Panitia', d.catatan || '-'],
+        ['Status Migrasi', d.migrasi || 'BELUM']
+      ];
+
+      const driveBtn = d.linkFolder
+        ? '<a href="' + esc_(d.linkFolder) + '" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;margin-top:12px;text-decoration:none;">📂 Buka Folder Berkas Asli (KK, Akta, SKL) di Google Drive</a>'
+        : '';
+
+      document.getElementById('detBody').innerHTML =
+        '<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #cbd5e1;">'
+        + fotoHtml
+        + '<div><div style="font-size:16px;font-weight:900;color:#022c22;">' + esc_(d.nama) + '</div>'
+        + '<div style="font-size:12px;font-weight:700;color:#047857;margin-top:2px;">' + esc_(d.noReg) + ' • ' + esc_(d.status) + '</div>'
+        + '<div style="font-size:11.5px;color:#64748b;margin-top:4px;">' + esc_(d.asalSekolah) + '</div></div>'
+        + '</div>'
+        + '<table class="detail-table">'
+        + rows.map(function(r) { return '<tr><td class="dk">' + esc_(r[0]) + '</td><td class="dv">' + esc_(r[1]) + '</td></tr>'; }).join('')
+        + '</table>'
+        + driveBtn;
+
+      document.getElementById('modalDetailOp').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+    }
+
+    function tutupModalDetailOp_() {
+      document.getElementById('modalDetailOp').classList.remove('open');
+      document.documentElement.classList.remove('modal-open');
+    }
+
+    async function simpanStatusOp_(noReg, regSafe, btnEl) {
+      const st = document.getElementById('selOp_' + regSafe).value;
+      const cat = document.getElementById('catOp_' + regSafe).value.trim();
+      const txt = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = '⏳...';
+      try {
+        const res = await callApiOp_('spmb_panitia_update', { noReg: noReg, status: st, catatan: cat });
+        if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menyimpan status.');
+        showToast_(res.message || 'Status tersimpan.');
+        await muatDashboardOp_(false);
+      } catch (e) {
+        showToast_(e.message || 'Gagal memperbarui status.');
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = txt;
+      }
+    }
+
+    function kirimWaOp_(noReg, regSafe) {
+      const d = stateOp.pendaftar.find(function(x) { return x.noReg === noReg; });
+      if (!d || !d.noWa) { showToast_('Nomor WA tidak tersedia.'); return; }
+      const st = document.getElementById('selOp_' + regSafe).value;
+      const cat = document.getElementById('catOp_' + regSafe).value.trim();
+      let wa = String(d.noWa).replace(/[^0-9]/g, '');
+      if (wa.indexOf('0') === 0) wa = '62' + wa.slice(1);
+      const du = (stateOp.pengaturan && stateOp.pengaturan.tglDaftarUlang) || 'Sesuai Jadwal Madrasah';
+
+      let pesan = "Assalamu'alaikum Bapak/Ibu Orang Tua dari *" + d.nama + "* (No. Reg: *" + d.noReg + "*).\n\n"
+        + "Panitia SPMB *MTs Ittifaq Pinggir* menginformasikan bahwa status pendaftaran saat ini: *" + st + "*.";
+      if (st === 'DITERIMA') {
+        pesan += "\n\nAlhamdulillah, ananda dinyatakan *DITERIMA* sebagai calon murid baru Kelas VII. "
+          + "Silakan unduh & cetak *Bukti Pendaftaran* melalui tombol *PENDAFTAR* di " + CONFIG_OP.URL_SPMB_PUBLIK
+          + " lalu bawa bersama kelengkapan berkas saat *Daftar Ulang (" + du + ")* di Sekretariat MTs Ittifaq Pinggir.";
+      } else if (st === 'TERVERIFIKASI') {
+        pesan += "\n\nBerkas pendaftaran telah *TERVERIFIKASI*. Mohon menunggu penetapan kelulusan resmi dari Panitia.";
+      }
+      if (cat) pesan += "\n\n*Catatan Panitia:* " + cat;
+      pesan += "\n\nTerima kasih. Wassalamu'alaikum Warahmatullahi Wabarakatuh.";
+
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(pesan), '_blank', 'noopener,noreferrer');
+    }
+
+    async function hapusPendaftarOp_(noReg, nama, btnEl) {
+      if (!confirm('Hapus permanen data pendaftar ' + nama + ' (' + noReg + ') dari sheet SPMB_Pendaftar?')) return;
+      btnEl.disabled = true;
+      try {
+        const res = await callApiOp_('spmb_op_hapus_pendaftar', { noReg: noReg });
+        if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menghapus data.');
+        showToast_(res.message || 'Data pendaftar dihapus.');
+        await muatDashboardOp_(false);
+      } catch (e) {
+        showToast_(e.message || 'Gagal menghapus pendaftar.');
+      } finally {
+        btnEl.disabled = false;
+      }
+    }
+
+    async function jalankanMigrasiOp_() {
+      const kls = (stateOp.pengaturan && stateOp.pengaturan.kelasMigrasi) || '7A';
+      if (!confirm('Pindahkan seluruh pendaftar berstatus DITERIMA (yang belum dimigrasi) langsung ke Kelas ' + kls + ' pada sheet peserta CBT & Siswa Bendahara?')) return;
+      const btn = document.getElementById('btnMigrasiOp');
+      btn.disabled = true;
+      btn.textContent = '⏳ Memigrasi...';
+      try {
+        const res = await callApiOp_('spmb_op_migrasi', {});
+        if (!res || !res.success) throw new Error((res && res.message) || 'Migrasi belum berhasil.');
+        showToast_(res.message || 'Migrasi selesai.');
+        await muatDashboardOp_(false);
+      } catch (e) {
+        showToast_(e.message || 'Gagal menjalankan migrasi.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Migrasi DITERIMA';
+      }
+    }
+
+    // ================= TAB 2: PENGATURAN SPMB_Pengaturan =================
+    function isiFormPengaturanOp_(p) {
+      if (!p) return;
+      const b = p.biaya || {};
+      document.getElementById('setStatusBuka').value = (p.statusBuka === false) ? 'TUTUP' : 'BUKA';
+      document.getElementById('setTa').value         = p.tahunAjaran || '2027/2028';
+      document.getElementById('setKuota').value      = p.kuota || 40;
+      document.getElementById('setGelombang').value  = p.gelombang || 'Gelombang I';
+      document.getElementById('setJadwal').value     = p.jadwalInfo || '';
+      document.getElementById('setTglAkhir').value   = p.tglAkhirDaftar || '';
+      document.getElementById('setTglDu').value      = p.tglDaftarUlang || '';
+      document.getElementById('setFeeForm').value    = b.formulir || 0;
+      document.getElementById('setFeePemb').value    = b.pembangunan || 0;
+      document.getElementById('setFeeMelayu').value  = b.melayu || 0;
+      document.getElementById('setFeeOlah').value    = b.olahraga || 0;
+      document.getElementById('setFeeJilbab').value  = b.jilbab || 0;
+      document.getElementById('setFeeSpp').value     = b.spp || 50000;
+      document.getElementById('setBiayaInfo').value  = p.biayaInfo || '';
+      document.getElementById('setWaPanitia').value  = p.waPanitia || '';
+      document.getElementById('setEmailNotif').value = p.emailNotif || '';
+      document.getElementById('setKelasMig').value   = p.kelasMigrasi || '7A';
+      document.getElementById('setPinBaru').value    = '';
+      hitungPreviewTotalBiaya_();
+    }
+
+    function hitungPreviewTotalBiaya_() {
+      const f = parseInt(document.getElementById('setFeeForm').value, 10) || 0;
+      const p = parseInt(document.getElementById('setFeePemb').value, 10) || 0;
+      const m = parseInt(document.getElementById('setFeeMelayu').value, 10) || 0;
+      const o = parseInt(document.getElementById('setFeeOlah').value, 10) || 0;
+      const j = parseInt(document.getElementById('setFeeJilbab').value, 10) || 0;
+      document.getElementById('prevTotL').textContent = fmtRp_(f + p + m + o);
+      document.getElementById('prevTotP').textContent = fmtRp_(f + p + m + o + j);
+    }
+
+    async function simpanPengaturanOp_(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('btnSimpanSet');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyimpan Pengaturan...';
+
+      const payloadSet = {
+        statusBuka:     document.getElementById('setStatusBuka').value === 'BUKA',
+        tahunAjaran:    document.getElementById('setTa').value.trim(),
+        kuota:          parseInt(document.getElementById('setKuota').value, 10) || 40,
+        gelombang:      document.getElementById('setGelombang').value.trim(),
+        jadwalInfo:     document.getElementById('setJadwal').value.trim(),
+        tglAkhirDaftar: document.getElementById('setTglAkhir').value.trim(),
+        tglDaftarUlang: document.getElementById('setTglDu').value.trim(),
+        biaya: {
+          formulir:    parseInt(document.getElementById('setFeeForm').value, 10) || 0,
+          pembangunan: parseInt(document.getElementById('setFeePemb').value, 10) || 0,
+          melayu:      parseInt(document.getElementById('setFeeMelayu').value, 10) || 0,
+          olahraga:    parseInt(document.getElementById('setFeeOlah').value, 10) || 0,
+          jilbab:      parseInt(document.getElementById('setFeeJilbab').value, 10) || 0,
+          spp:         parseInt(document.getElementById('setFeeSpp').value, 10) || 0
+        },
+        biayaInfo:    document.getElementById('setBiayaInfo').value.trim(),
+        waPanitia:    document.getElementById('setWaPanitia').value.replace(/[^0-9]/g, ''),
+        emailNotif:   document.getElementById('setEmailNotif').value.trim(),
+        kelasMigrasi: document.getElementById('setKelasMig').value.trim().toUpperCase() || '7A',
+        pinPanitia:   document.getElementById('setPinBaru').value.replace(/[^0-9]/g, '')
+      };
+
+      try {
+        const res = await callApiOp_('spmb_op_save_settings', { pengaturan: payloadSet });
+        if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menyimpan pengaturan.');
+        if (res.pinBaru) {
+          sessionStorage.setItem(CONFIG_OP.KEY_PIN, res.pinBaru);
+        }
+        showToast_(res.message || 'Pengaturan tersimpan!');
+        await muatDashboardOp_(false);
+      } catch (e) {
+        showToast_(e.message || 'Gagal menyimpan pengaturan.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Simpan Seluruh Pengaturan ke Spreadsheet';
+      }
+    }
+
+    // ================= TAB 3: KELOLA GALERI_WEB =================
+    function renderGaleriOp_() {
+      const box = document.getElementById('gridGaleriOp');
+      if (!stateOp.galeri.length) {
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:26px;color:#64748b;font-size:12.5px;font-weight:700;background:#f8fafc;border-radius:14px;border:1.5px dashed #cbd5e1;">Sheet Galeri_Web masih kosong. Tekan <b>+ Tambah Foto</b> untuk mengunggah dokumentasi pertama.</div>';
+        return;
+      }
+
+      box.innerHTML = stateOp.galeri.map(function(g, idx) {
+        const isArs = (g.status === 'ARSIP');
+        const katCls = g.kategori === 'PRESTASI' ? 'gb-pre' : (g.kategori === 'FASILITAS' ? 'gb-fas' : 'gb-keg');
+        const thumbHtml = g.gambar
+          ? '<img src="' + esc_(g.gambar) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'🖼️\'" />'
+          : '🖼️';
+
+        return '<div class="g-card' + (isArs ? ' arsip' : '') + '">'
+          + '<div class="g-thumb">' + thumbHtml + '</div>'
+          + '<div class="g-info">'
+          + '<div style="margin-bottom:4px;">'
+          + '<span class="g-badge ' + katCls + '">' + esc_(g.kategori) + '</span>'
+          + '<span class="g-badge ' + (isArs ? 'gb-ars' : 'gb-keg') + '">' + esc_(g.status) + '</span>'
+          + '</div>'
+          + '<div style="font-size:13px;font-weight:800;color:#022c22;line-height:1.28;">' + esc_(g.judul) + '</div>'
+          + '<div style="font-size:11px;color:#64748b;margin:3px 0 8px;line-height:1.35;">' + esc_(g.ket || '-') + '</div>'
+          + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
+          + '<button type="button" class="p-btn det" style="flex:0 1 auto;padding:6px 10px;" onclick="bukaModalGaleri_(' + idx + ')">✏️ Edit</button>'
+          + '<button type="button" class="p-btn save" style="flex:0 1 auto;padding:6px 10px;" onclick="toggleStatusGaleri_(' + idx + ', this)">' + (isArs ? '✓ Aktifkan' : '📦 Arsip') + '</button>'
+          + '<button type="button" class="p-btn del" style="padding:6px 9px;" onclick="hapusGaleriOp_(' + g.rowIdx + ', \'' + esc_(g.judul) + '\', this)">🗑️</button>'
+          + '</div>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    function bukaModalGaleri_(idx) {
+      galeriBase64Siap = '';
+      if (idx === null || idx === undefined) {
+        document.getElementById('galModalTitle').textContent = 'Tambah Foto Galeri';
+        document.getElementById('galRowIdx').value   = '0';
+        document.getElementById('galKategori').value = 'KEGIATAN';
+        document.getElementById('galStatus').value   = 'AKTIF';
+        document.getElementById('galJudul').value    = '';
+        document.getElementById('galKet').value      = '';
+        document.getElementById('galLinkFoto').value = '';
+        document.getElementById('galPrevBox').textContent = 'Belum ada pratinjau foto';
+      } else {
+        const g = stateOp.galeri[idx];
+        if (!g) return;
+        document.getElementById('galModalTitle').textContent = 'Edit Foto Galeri';
+        document.getElementById('galRowIdx').value   = String(g.rowIdx || 0);
+        document.getElementById('galKategori').value = g.kategori || 'KEGIATAN';
+        document.getElementById('galStatus').value   = g.status || 'AKTIF';
+        document.getElementById('galJudul').value    = g.judul || '';
+        document.getElementById('galKet').value      = g.ket || '';
+        document.getElementById('galLinkFoto').value = g.linkAsli || '';
+        document.getElementById('galPrevBox').innerHTML = g.gambar
+          ? '<img src="' + esc_(g.gambar) + '" alt="Pratinjau" referrerpolicy="no-referrer" />'
+          : 'Belum ada foto';
+      }
+      document.getElementById('modalGaleriOp').classList.add('open');
+      document.documentElement.classList.add('modal-open');
+    }
+
+    function tutupModalGaleriOp_() {
+      document.getElementById('modalGaleriOp').classList.remove('open');
+      document.documentElement.classList.remove('modal-open');
+    }
+
+    function previewLinkGaleriManual_() {
+      const u = document.getElementById('galLinkFoto').value.trim();
+      if (!u) return;
+      galeriBase64Siap = '';
+      document.getElementById('galPrevBox').innerHTML = '<img src="' + esc_(u) + '" alt="Pratinjau" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'Tautan belum bisa dipratinjau\'" />';
+    }
+
+    function prosesKompresGaleri_(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const box = document.getElementById('galPrevBox');
+      box.textContent = 'Mengompresi foto galeri...';
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 1280;
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const sc = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * sc);
+            h = Math.round(h * sc);
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let out = cv.toDataURL('image/jpeg', 0.8);
+          if (out.length > 620000) out = cv.toDataURL('image/jpeg', 0.65);
+          galeriBase64Siap = out;
+          document.getElementById('galLinkFoto').value = '';
+          box.innerHTML = '<img src="' + out + '" alt="Pratinjau" />';
+          const kb = Math.max(1, Math.round((out.length * 3 / 4) / 1024));
+          showToast_('Foto galeri siap diunggah (' + kb + ' KB).');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    async function simpanGaleriOp_(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('btnSimpanGal');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyimpan ke Drive & Sheets...';
+
+      const item = {
+        rowIdx:     parseInt(document.getElementById('galRowIdx').value, 10) || 0,
+        kategori:   document.getElementById('galKategori').value,
+        status:     document.getElementById('galStatus').value,
+        judul:      document.getElementById('galJudul').value.trim(),
+        ket:        document.getElementById('galKet').value.trim(),
+        linkFoto:   document.getElementById('galLinkFoto').value.trim(),
+        fotoBase64: galeriBase64Siap
+      };
+
+      try {
+        const res = await callApiOp_('spmb_op_galeri_save', { item: item });
+        if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menyimpan item galeri.');
+        stateOp.galeri = Array.isArray(res.galeri) ? res.galeri : stateOp.galeri;
+        renderGaleriOp_();
+        tutupModalGaleriOp_();
+        showToast_(res.message || 'Galeri tersimpan!');
+      } catch (e) {
+        showToast_(e.message || 'Gagal menyimpan foto galeri.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Simpan ke Galeri_Web';
+      }
+    }
+
+    async function toggleStatusGaleri_(idx, btnEl) {
+      const g = stateOp.galeri[idx];
+      if (!g) return;
+      const stBaru = (g.status === 'ARSIP') ? 'AKTIF' : 'ARSIP';
+      btnEl.disabled = true;
+      try {
+        const res = await callApiOp_('spmb_op_galeri_save', {
+          item: { rowIdx: g.rowIdx, kategori: g.kategori, judul: g.judul, ket: g.ket, linkFoto: g.linkAsli, status: stBaru }
+        });
+        if (!res || !res.success) throw new Error((res && res.message) || 'Gagal mengubah status.');
+        stateOp.galeri = Array.isArray(res.galeri) ? res.galeri : stateOp.galeri;
+        renderGaleriOp_();
+        showToast_('Status galeri diubah menjadi ' + stBaru + '.');
+      } catch (e) {
+        showToast_(e.message || 'Gagal memperbarui galeri.');
+      } finally {
+        btnEl.disabled = false;
+      }
+    }
+
+    async function hapusGaleriOp_(rowIdx, judul, btnEl) {
+      if (!confirm('Hapus foto "' + judul + '" dari Galeri_Web?')) return;
+      btnEl.disabled = true;
+      try {
+        const res = await callApiOp_('spmb_op_galeri_delete', { rowIdx: rowIdx });
+        if (!res || !res.success) throw new Error((res && res.message) || 'Gagal menghapus galeri.');
+        stateOp.galeri = Array.isArray(res.galeri) ? res.galeri : [];
+        renderGaleriOp_();
+        showToast_(res.message || 'Item galeri dihapus.');
+      } catch (e) {
+        showToast_(e.message || 'Gagal menghapus galeri.');
+      } finally {
+        btnEl.disabled = false;
+      }
+    }
+
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape') {
+        tutupModalDetailOp_();
+        tutupModalGaleriOp_();
+      }
+    });
+
+    // Auto-buka jika PIN sesi masih tersimpan di browser OP
+    (function initOpPanel_() {
+      const savedPin = sessionStorage.getItem(CONFIG_OP.KEY_PIN) || '';
+      if (savedPin) {
+        document.getElementById('inpPinOp').value = savedPin;
+        masukPanelOp_();
+      }
+    })();
+  </script>
+</body>
+</html>
